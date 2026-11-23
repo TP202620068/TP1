@@ -47,6 +47,8 @@
     <string name="indexing_incomplete_title">Indexación incompleta</string>
     <string name="indexing_incomplete">No se pudo completar la búsqueda de documentos</string>
     <string name="indexing_failed">No se pudo indexar el documento.</string>
+    <string name="indexing_ocr_empty">No se encontró texto legible en la imagen.</string>
+    <string name="indexing_ocr_error">No se pudo reconocer el texto de la imagen.</string>
     <string name="indexing_model_blocked">Falta el modelo local Jina o no se pudo cargar.</string>
     <string name="indexing_storage_blocked">No se pudo acceder al almacenamiento.</string>
     <string name="indexing_omitted">Omitidos: %1$d</string>

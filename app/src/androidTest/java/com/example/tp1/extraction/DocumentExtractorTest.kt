@@ -4,8 +4,11 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import android.media.ExifInterface
+import android.media.Image
 import android.net.Uri
 import android.os.Bundle
 import android.provider.DocumentsContract.Document
@@ -16,24 +19,36 @@ import com.example.tp1.browser.DocumentBrowser
 import com.example.tp1.sources.SelectedSource
 import com.example.tp1.sources.SourceKind
 import com.example.tp1.sources.SourceStore
+import com.google.android.gms.common.Feature
+import com.google.android.gms.tasks.CancellationTokenSource
+import com.google.android.gms.tasks.Task
+import com.google.android.gms.tasks.TaskCompletionSource
+import com.google.android.odml.image.MlImage
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.Text
+import com.google.mlkit.vision.text.TextRecognizer
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
+import java.nio.ByteBuffer
 import java.security.MessageDigest
+import java.util.Base64
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONArray
 import org.junit.After
 import org.junit.Assert.*
@@ -58,7 +73,7 @@ class DocumentExtractorTest {
     }
 
     private fun configure(bytes: ByteArray = "name,value\nTP1,fixture\n".toByteArray(), name: String = "fixture.csv",
-                          mime: String = "text/csv", size: Long = -1, slow: Boolean = false): Uri {
+                          mime: String? = "text/csv", size: Long = -1, slow: Boolean = false): Uri {
         val result = fixtureCall("fixture-extraction", Bundle().apply {
             putByteArray("bytes", bytes)
             putString("name", name)
@@ -88,6 +103,149 @@ class DocumentExtractorTest {
     private suspend fun failure(block: suspend () -> Unit): ExtractionFailure {
         try { block() } catch (error: ExtractionFailure) { return error }
         error("Expected extraction failure")
+    }
+
+    @Test fun bundledOcrReadsSpanishStillImagesRegardlessOfProviderMetadata() = runBlocking {
+        val extractor = DocumentExtractor(context) { _, _, _, _ -> error("Image reached AnyDoc") }
+        val image = spanishOcrBitmap()
+        try {
+            val webp = image.encodeOcrFixture(Bitmap.CompressFormat.WEBP_LOSSLESS)
+            val rotated = orientedJpeg(image, Matrix().apply { setRotate(270f) }, ExifInterface.ORIENTATION_ROTATE_90)
+            val mirrored = orientedJpeg(image, Matrix().apply { setScale(-1f, 1f) }, ExifInterface.ORIENTATION_FLIP_HORIZONTAL)
+            val sampledPng = Bitmap.createBitmap(4000, 2100, Bitmap.Config.ARGB_8888).let {
+                try {
+                    Canvas(it).apply { drawColor(Color.WHITE); drawBitmap(image, 0f, 0f, null) }
+                    it.encodeOcrFixture(Bitmap.CompressFormat.PNG)
+                } finally { it.recycle() }
+            }
+            val fixtures = listOf(
+                Triple("no-extension", null, sampledPng),
+                Triple("wrong.pdf", "application/pdf", webp),
+                Triple("rotated.jpg", "image/jpeg", rotated),
+                Triple("mirrored.jpg", "image/jpeg", mirrored)
+            )
+            for ((name, mime, bytes) in fixtures) {
+                configure(bytes, name, mime)
+                val extracted = extractor.extract(source, entry)
+                assertTrue(name, extracted.markdown.contains("Mañana vence la factura", ignoreCase = true))
+                assertTrue(name, extracted.markdown.contains("47826 soles", ignoreCase = true))
+                assertEquals(name, extracted.displayName)
+                assertEquals(MessageDigest.getInstance("SHA-256").digest(bytes).hex(), extracted.inputSha256)
+                assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
+            }
+        } finally { image.recycle() }
+    }
+
+    @Test fun blankImagesAndDecodeErrorsAreDifferentAndLeaveNoStaging() = runBlocking {
+        configure(spanishOcrPng(blank = true), "blank.png")
+        assertEquals(OCR_EMPTY, failure { DocumentExtractor(context).extract(source, entry) }.code)
+        val oversized = Bitmap.createBitmap(8193, 32, Bitmap.Config.ARGB_8888).let {
+            try { it.encodeOcrFixture(Bitmap.CompressFormat.PNG) } finally { it.recycle() }
+        }
+        val badImages = listOf(
+            byteArrayOf(-1, -40, -1),
+            spanishOcrPng().let { it.copyOf(it.size / 2) },
+            oversized,
+            // Two-frame WebP and APNG fixtures.
+            Base64.getDecoder().decode("UklGRoQAAABXRUJQVlA4WAoAAAACAAAAAQAAAQAAQU5JTQYAAAD/////AABBTk1GKgAAAAAAAAAAAAEAAAEAAGQAAABWUDhMEQAAAC8BQAAAB9D//ve//4GI6H8AAEFOTUYmAAAAAAAAAAAAAQAAAQAAZAAAAFZQOEwOAAAALwFAAAAHEBH9D0RE/wM="),
+            Base64.getDecoder().decode("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAAAAABX3VL4AAAACGFjVEwAAAACAAAAAPONk3AAAAAaZmNUTAAAAAAAAAACAAAAAgAAAAAAAAAAAAEACgAA6FTcAAAAAA5JREFUeJxj+P+f4f9/AAv6A/3gJYoQAAAAGmZjVEwAAAABAAAAAgAAAAIAAAAAAAAAAAABAAoAAHMnNtQAAAAPZmRBVAAAAAJ4nGNgAAEAAAYAAXgtqlcAAAAASUVORK5CYII=")
+        )
+        for (bytes in badImages) {
+            configure(bytes, "bad-image")
+            val extractor = DocumentExtractor(context, openRecognizer = { throw AssertionError("Bad image reached OCR") }) {
+                _, _, _, _ -> throw AssertionError("Bad image reached AnyDoc")
+            }
+            assertEquals(OCR_ERROR, failure { extractor.extract(source, entry) }.code)
+            assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
+        }
+        configure(spanishOcrPng())
+        val output = TaskCompletionSource<Text>().apply { setResult(Text("ñ", emptyList<Text.TextBlock>())) }
+        val extractor = DocumentExtractor(context, ExtractionLimits(outputBytes = 1), openRecognizer = { GatedRecognizer(output) })
+        assertEquals(OCR_ERROR, failure { extractor.extract(source, entry) }.code)
+        assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
+    }
+
+    @Test fun cancellationAndRemovalKeepOcrResourcesUntilTheTaskTerminates() = runBlocking {
+        for (removeSource in listOf(false, true)) {
+            select(configure(spanishOcrPng()))
+            val task = TaskCompletionSource<Text>()
+            val recognizer = GatedRecognizer(task)
+            val extractor = DocumentExtractor(context, openRecognizer = { recognizer })
+            val pending = async(Dispatchers.IO) { extractor.extract(source, entry) }
+            try {
+                val bitmap = withTimeout(5_000) { recognizer.submitted.await() }
+                if (removeSource) {
+                    store.remove(store.restore().sources, source.record.uri)
+                    select(configure())
+                } else pending.cancel()
+                assertNull(withTimeoutOrNull(150) { pending.join() })
+                assertFalse(bitmap.isRecycled)
+                assertFalse(recognizer.closed.get())
+                assertTrue(ExtractionWork.permit.isLocked)
+                assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().any { File(it, "input").isFile })
+                if (removeSource) task.setResult(Text("Must not be returned", emptyList<Text.TextBlock>()))
+                else task.setException(IOException("Recognition failed after cancellation"))
+                assertNull(try { withTimeout(5_000) { pending.await() } }
+                    catch (error: CancellationException) {
+                        assertTrue(pending.isCompleted)
+                        null
+                    })
+                assertTrue(recognizer.closed.get())
+                assertTrue(bitmap.isRecycled)
+                assertFalse(ExtractionWork.permit.isLocked)
+                assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
+            } finally {
+                task.trySetException(IOException("Test finished"))
+                pending.cancelAndJoin()
+            }
+        }
+    }
+
+    @Test fun independentlyCancelledRecognizerIsAnOcrError() = runBlocking {
+        configure(spanishOcrPng())
+        val cancellation = CancellationTokenSource()
+        val recognizer = GatedRecognizer(TaskCompletionSource(cancellation.token))
+        val extractor = DocumentExtractor(context, openRecognizer = { recognizer })
+        val result = async(Dispatchers.IO) { failure { extractor.extract(source, entry) } }
+        val bitmap = try { withTimeout(5_000) { recognizer.submitted.await() } }
+        finally { cancellation.cancel() }
+        assertEquals(OCR_ERROR, withTimeout(5_000) { result.await() }.code)
+        assertTrue(recognizer.closed.get())
+        assertTrue(bitmap.isRecycled)
+        assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
+    }
+
+    private fun orientedJpeg(image: Bitmap, transform: Matrix, orientation: Int): ByteArray {
+        val encoded = Bitmap.createBitmap(image, 0, 0, image.width, image.height, transform, true)
+        val file = File.createTempFile("ocr-exif", ".jpg", context.cacheDir)
+        return try {
+            file.writeBytes(encoded.encodeOcrFixture(Bitmap.CompressFormat.JPEG))
+            ExifInterface(file.absolutePath).apply {
+                setAttribute(ExifInterface.TAG_ORIENTATION, orientation.toString())
+                saveAttributes()
+            }
+            file.readBytes()
+        } finally { file.delete(); encoded.recycle() }
+    }
+
+    private class GatedRecognizer(private val completion: TaskCompletionSource<Text>) : TextRecognizer {
+        val submitted = CompletableDeferred<Bitmap>()
+        val closed = AtomicBoolean(false)
+
+        override fun process(image: InputImage): Task<Text> {
+            submitted.complete(checkNotNull(image.bitmapInternal))
+            return completion.task
+        }
+
+        override fun process(image: MlImage): Task<Text> = error("Expected bitmap input")
+        override fun process(image: Bitmap, rotationDegrees: Int): Task<Text> = error("Expected InputImage")
+        override fun process(image: Image, rotationDegrees: Int): Task<Text> = error("Expected InputImage")
+        override fun process(image: Image, rotationDegrees: Int, matrix: Matrix): Task<Text> = error("Expected InputImage")
+        override fun process(buffer: ByteBuffer, width: Int, height: Int, rotationDegrees: Int, format: Int): Task<Text> =
+            error("Expected InputImage")
+        override fun getDetectorType(): Int = error("Detector type not used")
+        override fun getOptionalFeatures(): Array<Feature> = emptyArray()
+        override fun close() { closed.set(true) }
     }
 
     @Test fun nativeCsvOfficeAndTextPdfReturnReadableUnicodeAndInputIdentityWithoutFiles() = runBlocking<Unit> {

@@ -91,7 +91,9 @@ internal fun IndexingStatus(
                 summary.failure != null -> {
                     val reason = stringResource(when (summary.failure.problem) {
                         IndexingProblem.Discovery -> R.string.indexing_incomplete
-                        IndexingProblem.Access -> R.string.browser_access
+                         IndexingProblem.Access -> R.string.browser_access
+                        IndexingProblem.OcrEmpty -> R.string.indexing_ocr_empty
+                        IndexingProblem.OcrError -> R.string.indexing_ocr_error
                         else -> R.string.indexing_failed
                     })
                     if (summary.failure.name.isBlank()) reason
@@ -125,7 +127,7 @@ internal fun IndexingStatus(
 @Composable
 private fun IndexingStatusPreview() {
     val source = SourceIndexingState(discovering = false, pending = 6, running = true,
-        failures = listOf(IndexingFailure("image.png", IndexingProblem.Unsupported)))
+        failures = listOf(IndexingFailure("archive.zip", IndexingProblem.Unsupported)))
     TP1Theme {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             IndexingStatus(IndexingState(mapOf("source" to source)), {})

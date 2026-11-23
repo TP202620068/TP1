@@ -29,14 +29,14 @@ internal fun IndexingState.statusSummary(sourceUri: String? = null): IndexingSta
     val active = blocked == null && values.any { it.running || it.discovering || it.waitingForChat || it.pending > 0 }
     return IndexingStatusSummary(
         completed = completed,
-        total = completed + values.sumOf { it.pending } + errors.count { it.problem == IndexingProblem.Document },
+        total = completed + values.sumOf { it.pending } + errors.count { it.isFileFailure() },
         omitted = failures.size - errors.size,
         active = active,
         discovering = values.any { it.discovering },
         waitingForChat = active && values.none { it.running } && values.any { it.waitingForChat },
         blocked = blocked,
         incomplete = values.any { it.incomplete },
-        failure = errors.firstOrNull { it.problem != IndexingProblem.Document } ?: errors.firstOrNull(),
+        failure = errors.firstOrNull { !it.isFileFailure() } ?: errors.firstOrNull(),
         retrySources = if (active) emptyList() else sources.filterValues { source ->
             blocked != null || source.incomplete || source.failures.any { !it.isOmission() }
         }.keys.toList()
@@ -44,3 +44,8 @@ internal fun IndexingState.statusSummary(sourceUri: String? = null): IndexingSta
 }
 
 private fun IndexingFailure.isOmission() = problem == IndexingProblem.Unsupported || problem == IndexingProblem.NeedsOcr
+
+private fun IndexingFailure.isFileFailure() = when (problem) {
+    IndexingProblem.Document, IndexingProblem.OcrEmpty, IndexingProblem.OcrError -> true
+    else -> false
+}

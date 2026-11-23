@@ -7,6 +7,8 @@ import com.example.tp1.browser.BrowserFolder
 import com.example.tp1.browser.DirectoryListing
 import com.example.tp1.browser.DocumentBrowser
 import com.example.tp1.extraction.ExtractionFailure
+import com.example.tp1.extraction.OCR_EMPTY
+import com.example.tp1.extraction.OCR_ERROR
 import com.example.tp1.extraction.ExtractionWork
 import com.example.tp1.sources.SelectedSource
 import com.example.tp1.sources.SourceKind
@@ -29,7 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
-internal enum class IndexingProblem { Document, Unsupported, NeedsOcr, Discovery, Model, Storage, Access }
+internal enum class IndexingProblem { Document, Unsupported, NeedsOcr, OcrEmpty, OcrError, Discovery, Model, Storage, Access }
 internal data class IndexingFailure(val name: String, val problem: IndexingProblem)
 internal data class SourceIndexingState(
     val discovering: Boolean = true,
@@ -212,6 +214,8 @@ internal class IndexingCoordinator(
                         "storage" -> IndexingProblem.Storage
                         "needsOcr" -> IndexingProblem.NeedsOcr
                         "unsupported" -> IndexingProblem.Unsupported
+                        OCR_EMPTY -> IndexingProblem.OcrEmpty
+                        OCR_ERROR -> IndexingProblem.OcrError
                         else -> IndexingProblem.Document
                     }
                     else -> IndexingProblem.Document

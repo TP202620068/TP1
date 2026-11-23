@@ -19,6 +19,7 @@ import com.example.tp1.extraction.DocumentExtractor
 import com.example.tp1.extraction.ExtractionWork
 import com.example.tp1.extraction.MarkdownChunk
 import com.example.tp1.extraction.hex
+import com.example.tp1.extraction.spanishOcrPng
 import com.example.tp1.inference.ManualInference
 import com.example.tp1.inference.Model
 import com.example.tp1.inference.ModelAcquisition
@@ -67,6 +68,7 @@ class AutomaticIndexingTest {
     private var opens = 0
     private var extracts = 0
     private var realExtraction = false
+    private var refreshIndex = false
     private var beforeEmbed: suspend () -> Unit = {}
     private var acquireModel: suspend () -> Unit = {}
     private val selected = mutableSetOf<String>()
@@ -77,9 +79,12 @@ class AutomaticIndexingTest {
         finally { instrumentation.uiAutomation.dropShellPermissionIdentity() }
     }
 
-    private fun document(id: String): String = fixture("fixture-retrieval", "r-auto-$id", Bundle().apply {
-        putByteArray("bytes", ("{\\rtf1\\ansi " + "Warranty coverage lasts two years. Keep the receipt.\\par ".repeat(2) + "}").toByteArray())
-        putString("name", "$id.rtf")
+    private fun document(
+        id: String, name: String = "$id.rtf",
+        bytes: ByteArray = ("{\\rtf1\\ansi " + "Warranty coverage lasts two years. Keep the receipt.\\par ".repeat(2) + "}").toByteArray()
+    ): String = fixture("fixture-retrieval", "r-auto-$id", Bundle().apply {
+        putByteArray("bytes", bytes)
+        putString("name", name)
     }).getString("uri")!!
 
     private fun folder(id: String, children: List<String>, root: Boolean = false, state: String = "ready"): String =
@@ -122,7 +127,7 @@ class AutomaticIndexingTest {
                     opens++
                     IndexEmbeddings({ text -> listOf(MarkdownChunk(text, 0, text.toByteArray().size, 0, text.toByteArray().size, text.length, 8)) },
                         { beforeEmbed(); FloatArray(512).apply { this[0] = 1f } }, {})
-                }).index(source, entry, refresh = false)
+                }).index(source, entry, refresh = refreshIndex)
             }, { source -> ExtractionWork.requireSavedRead(application, source.record) })
         IndexingCoordinator.replaceForTests(work)
         newOwner()
@@ -152,6 +157,54 @@ class AutomaticIndexingTest {
             model.state.value.sources.forEach { source -> assertNotNull(store.read(source, browser.root(source))) }
         }
         assertNotNull(model.state.value.message)
+    }
+
+    @Test fun imageOcrFeedsBothRetrievalPathsAndFailuresPreserveTheActiveGeneration() = runBlocking {
+        realExtraction = true
+        val image = document("invoice", "factura.png", spanishOcrPng())
+        add(listOf(image))
+        assertEquals(1, finished(image).sources.getValue(image).completed)
+        val browser = DocumentBrowser(resolver)
+        val source = model.state.value.sources.single()
+        val entry = browser.root(source)
+        val original = IndexStore(application).use { checkNotNull(it.read(source, entry)) }
+        val retriever = DocumentRetriever(application, acquireModel = {}, openEmbeddings = {
+            RetrievalEmbeddings({ FloatArray(512).apply { this[0] = 1f } }, {})
+        })
+        val query = "¿Cuál es el importe de la factura?"
+        for (result in listOf(retriever.searchFiles(query, minScore = 0.5), retriever.retrieve(query))) {
+            val match = (result as RetrievalResult.Complete).matches.single()
+            assertEquals(image, match.documentUri)
+            assertTrue(match.text.contains("47826 soles", ignoreCase = true))
+        }
+
+        refreshIndex = true
+        val blank = spanishOcrPng(blank = true)
+        val corrupt = byteArrayOf(-1, -40, -1)
+        for ((bytes, expected) in listOf(blank to IndexingProblem.OcrEmpty, corrupt to IndexingProblem.OcrError)) {
+            assertEquals(image, document("invoice", "factura.png", bytes))
+            withContext(Dispatchers.Main) { model.retryIndexing(image).join() }
+            assertEquals(expected, finished(image).sources.getValue(image).failures.single().problem)
+            val after = IndexStore(application).use { checkNotNull(it.read(source, entry)) }
+            assertEquals(original.generation, after.generation)
+            assertEquals(original.chunks.single().text, after.chunks.single().text)
+        }
+
+        val newBlank = document("empty", "empty.png", blank)
+        val newCorrupt = document("broken", "broken.jpg", corrupt)
+        val healthy = document("after-ocr-errors")
+        add(listOf(newBlank, newCorrupt, healthy))
+        assertEquals(IndexingProblem.OcrEmpty, finished(newBlank).sources.getValue(newBlank).failures.single().problem)
+        assertEquals(IndexingProblem.OcrError, finished(newCorrupt).sources.getValue(newCorrupt).failures.single().problem)
+        assertEquals(1, finished(healthy).sources.getValue(healthy).completed)
+        assertNull(work.state.value.blocked)
+        assertEquals(2, opens)
+        IndexStore(application).use { store ->
+            model.state.value.sources.filter { it.record.uri in listOf(newBlank, newCorrupt) }.forEach {
+                assertNull(store.read(it, browser.root(it)))
+            }
+        }
+        assertTrue(ExtractionWork.operations(application).listFiles().orEmpty().isEmpty())
     }
 
     @Test fun pendingAcquisitionWaitsWithoutNativeOwnershipAndRespectsRemoval() = runBlocking {

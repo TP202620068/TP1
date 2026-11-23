@@ -231,7 +231,7 @@ public class BrowserFixtureProvider extends DocumentsProvider {
         if (method.equals("fixture-extraction")) {
             extractionBytes = extras.getByteArray("bytes");
             extractionName = extras.getString("name", "fixture.csv");
-            extractionMime = extras.getString("mime", "text/csv");
+            extractionMime = extras.containsKey("mime") ? extras.getString("mime") : "text/csv";
             extractionSize = extras.getLong("size", -1);
             extractionSlow = extras.getBoolean("slow", false);
             android.net.Uri uri = DocumentsContract.buildDocumentUri("com.example.tp1.test.documents", "extract");

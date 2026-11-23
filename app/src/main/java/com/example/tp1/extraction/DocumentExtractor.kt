@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.tp1.browser.BrowserEntry
 import com.example.tp1.browser.DocumentBrowser
 import com.example.tp1.sources.SelectedSource
+import com.google.mlkit.vision.text.TextRecognizer
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -33,10 +34,11 @@ internal class ExtractionFailure(
 
 internal data class ExtractedDocument(val markdown: String, val displayName: String, val inputSha256: String)
 
-/** One concrete extractor. The function parameter lets instrumentation control the native-call boundary. */
+/** Instrumentation can control the conversion and recognition boundaries. */
 internal class DocumentExtractor(
     context: Context,
     private val limits: ExtractionLimits = ExtractionLimits(),
+    private val openRecognizer: () -> TextRecognizer = ::openImageRecognizer,
     private val convert: (File, String?, File, ExtractionLimits) -> NativeConversion = { input, hint, output, bounds ->
         AnyDocNative.convert(input.absolutePath, hint, output.absolutePath, bounds)
     }
@@ -82,18 +84,21 @@ internal class DocumentExtractor(
                 }
                 operationContext.ensureActive()
                 ExtractionWork.checkCurrent(context, ticket)
-                val hint = metadata.name.substringAfterLast('.', "").lowercase(Locale.ROOT)
-                    .takeIf { it.length in 1..8 && it.all { char -> char in 'a'..'z' || char in '0'..'9' } }
-                // Cancellation cannot interrupt this synchronous call. Keep the permit and files until it returns.
-                val result = convert(input, hint, output, limits)
-                operationContext.ensureActive()
-                if (result.code != "ok") throw ExtractionFailure(result.code, result.detail, result.format, result.ocrPages, result.pageCount)
-                if (result.format == null || !output.isFile) throw ExtractionFailure("native", "Conversion returned an incomplete result")
-                if (output.length() > limits.outputBytes) throw ExtractionFailure("resourceLimit", "Markdown exceeds app byte limit")
-                val bytes = localStorage { output.inputStream().use { it.readNBytes(limits.outputBytes.toInt() + 1) } }
-                if (bytes.size.toLong() > limits.outputBytes) throw ExtractionFailure("resourceLimit", "Markdown exceeds app byte limit")
-                val markdown = Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
-                    .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes)).toString()
+                val format = ocrImageFormat(localStorage { input.inputStream().use { it.readNBytes(12) } })
+                val markdown = if (format != null) {
+                    recognizeImage(input, format, limits.outputBytes, openRecognizer) {
+                        operationContext.ensureActive()
+                        ExtractionWork.checkCurrent(context, ticket)
+                    }
+                } else {
+                    val hint = metadata.name.substringAfterLast('.', "").lowercase(Locale.ROOT)
+                        .takeIf { it.length in 1..8 && it.all { char -> char in 'a'..'z' || char in '0'..'9' } }
+                    // Cancellation cannot interrupt this synchronous call. Keep the permit and files until it returns.
+                    val result = convert(input, hint, output, limits)
+                    operationContext.ensureActive()
+                    if (result.code != "ok") throw ExtractionFailure(result.code, result.detail, result.format, result.ocrPages, result.pageCount)
+                    readMarkdown(output, result)
+                }
                 operationContext.ensureActive()
                 ExtractionWork.checkCurrent(context, ticket)
                 ExtractedDocument(markdown, metadata.name, inputHash.digest().hex())
@@ -102,7 +107,14 @@ internal class DocumentExtractor(
             }
         }
     }
-
+    private fun readMarkdown(output: File, result: NativeConversion): String {
+        if (result.format == null || !output.isFile) throw ExtractionFailure("native", "Conversion returned an incomplete result")
+        if (output.length() > limits.outputBytes) throw ExtractionFailure("resourceLimit", "Markdown exceeds app byte limit")
+        val bytes = localStorage { output.inputStream().use { it.readNBytes(limits.outputBytes.toInt() + 1) } }
+        if (bytes.size.toLong() > limits.outputBytes) throw ExtractionFailure("resourceLimit", "Markdown exceeds app byte limit")
+        return Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+            .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes)).toString()
+    }
 }
 
 private inline fun <T> localStorage(block: () -> T): T = try { block() }

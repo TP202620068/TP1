@@ -36,12 +36,12 @@ class IndexingStatusTest {
 
     @Test fun runningWorkShowsProgressAndQuietOmissionsWithoutRetry() {
         var source by mutableStateOf(SourceIndexingState(discovering = false, pending = 6, running = true,
-            failures = listOf(IndexingFailure("image.png", IndexingProblem.Unsupported),
+            failures = listOf(IndexingFailure("archive.zip", IndexingProblem.Unsupported),
                 IndexingFailure("scan.pdf", IndexingProblem.NeedsOcr))))
         compose.setContent { TP1Theme { IndexingStatus(IndexingState(mapOf("source" to source)), {}) } }
         compose.onNodeWithText("Indexando documentos 0/6").assertIsDisplayed()
         compose.onNodeWithText("Omitidos: 2").assertIsDisplayed()
-        compose.onNodeWithText("image.png", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("archive.zip", substring = true).assertDoesNotExist()
         compose.onNodeWithText("scan.pdf", substring = true).assertDoesNotExist()
         compose.onNodeWithContentDescription("Reintentar indexación").assertDoesNotExist()
         compose.onNode(progress).assertRangeInfoEquals(ProgressBarRangeInfo(0f, 0f..1f))
@@ -69,7 +69,7 @@ class IndexingStatusTest {
         compose.setContent { TP1Theme { IndexingStatus(IndexingState(mapOf(
             "broken" to source,
             "omitted" to SourceIndexingState(discovering = false,
-                failures = listOf(IndexingFailure("image.png", IndexingProblem.Unsupported)))
+                failures = listOf(IndexingFailure("archive.zip", IndexingProblem.Unsupported)))
         )), retries::add) } }
         compose.onNodeWithText("Indexando documentos 2/4").assertIsDisplayed()
         compose.onNodeWithText("broken.pdf: No se pudo indexar el documento.").assertIsDisplayed()
@@ -78,6 +78,20 @@ class IndexingStatusTest {
         compose.onNodeWithText("Indexación incompleta").assertIsDisplayed()
         compose.onNodeWithContentDescription("Reintentar indexación").performClick()
         compose.runOnIdle { assertEquals(listOf("broken"), retries) }
+    }
+
+    @Test fun noReadableImageTextAndRecognitionFailureHaveDifferentMessages() {
+        var problem by mutableStateOf(IndexingProblem.OcrEmpty)
+        compose.setContent {
+            TP1Theme {
+                val source = SourceIndexingState(discovering = false,
+                    failures = listOf(IndexingFailure("factura.png", problem)))
+                IndexingStatus(IndexingState(mapOf("source" to source)), {})
+            }
+        }
+        compose.onNodeWithText("factura.png: No se encontró texto legible en la imagen.").assertIsDisplayed()
+        compose.runOnIdle { problem = IndexingProblem.OcrError }
+        compose.onNodeWithText("factura.png: No se pudo reconocer el texto de la imagen.").assertIsDisplayed()
     }
 
     @Test fun incompleteDiscoveryIsStillAnActionableWarning() {
