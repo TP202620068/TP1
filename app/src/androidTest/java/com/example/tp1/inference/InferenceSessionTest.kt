@@ -269,4 +269,25 @@ class InferenceSessionTest {
         } finally { session.close() }
         assertReleased()
     }
+
+    @Test fun floodQuestionGetsADirectPlainTextAnswerInSpanish() = runBlocking<Unit> {
+        val session = InferenceSession.open(models, Model.Test, com.example.tp1.chat.CHAT_SYSTEM_PROMPT)
+        try {
+            val evidence = com.example.tp1.indexing.RetrievalMatch(
+                "Vigilancia de inundación: una inundación es posible. Aviso de inundación: una inundación ya está ocurriendo o es inminente.",
+                1.0, 1, "generation", 0, "inundacion.png", "content://fixture/document/file", "content://fixture/document/file")
+            val request = com.example.tp1.chat.prepareChatRequest(
+                "Según el gráfico, ¿qué indica un aviso de inundación?",
+                emptyList(), listOf(evidence), session::countPassageTokens, session::prepare)
+            val events = session.stream(request.messages).toList()
+            assertEquals(FinishReason.EOG, (events.last() as GenerationEvent.Finished).reason)
+            val answer = events.filterIsInstance<GenerationEvent.Text>().joinToString("") { it.value }.trim()
+            assertTrue("Expected the Spanish warning definition: $answer",
+                Regex("inminente|a punto de ocurrir|ya (está )?ocurre|ya está ocurriendo", RegexOption.IGNORE_CASE)
+                    .containsMatchIn(answer.substringBefore('\n')))
+            assertFalse("Expected only the answer in plain text: $answer",
+                Regex("""\*\*|\\boxed|<think>|the user|the correct answer|el usuario pregunta""", RegexOption.IGNORE_CASE)
+                    .containsMatchIn(answer))
+        } finally { session.close() }
+    }
 }
