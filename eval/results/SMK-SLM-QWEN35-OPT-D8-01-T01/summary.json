@@ -1,0 +1,80 @@
+{
+  "run_id": "SMK-SLM-QWEN35-OPT-D8-01-T01",
+  "code": "QWEN35-OPT",
+  "system_prompt_sha256": "f2f7b793c5e0076d50501fe2add37fdb94b8a289b1b020677981c6f7068ddc7f",
+  "checks": {
+    "loaded": true,
+    "four_generations": true,
+    "non_empty_text": true,
+    "finish_reasons_ok": true,
+    "no_error": true,
+    "no_think_markers": false
+  },
+  "passed": false,
+  "think_markers_found": [
+    "<think>"
+  ],
+  "observed_markers": {
+    "**": 4,
+    "\\boxed": 0,
+    "the user": 4,
+    "el usuario pregunta": 0
+  },
+  "metrics": {
+    "generations": [
+      {
+        "index": 0,
+        "warmup": true,
+        "seed": 7,
+        "input_tokens": 245,
+        "generated_tokens": 256,
+        "finish_reason": "LENGTH",
+        "total_ms": 17182.902128,
+        "ttft_ms": 3767.995571,
+        "prefill_tok_s": 65.02130785015193,
+        "decode_tok_s": 19.008704899769807
+      },
+      {
+        "index": 1,
+        "warmup": false,
+        "seed": 42,
+        "input_tokens": 245,
+        "generated_tokens": 256,
+        "finish_reason": "LENGTH",
+        "total_ms": 14123.219318,
+        "ttft_ms": 3559.125363,
+        "prefill_tok_s": 68.83713694015222,
+        "decode_tok_s": 24.138369185869283
+      },
+      {
+        "index": 2,
+        "warmup": false,
+        "seed": 43,
+        "input_tokens": 245,
+        "generated_tokens": 256,
+        "finish_reason": "LENGTH",
+        "total_ms": 17099.590254,
+        "ttft_ms": 3494.214999,
+        "prefill_tok_s": 70.1158915722461,
+        "decode_tok_s": 18.742592190265906
+      },
+      {
+        "index": 3,
+        "warmup": false,
+        "seed": 44,
+        "input_tokens": 245,
+        "generated_tokens": 256,
+        "finish_reason": "LENGTH",
+        "total_ms": 17222.35791,
+        "ttft_ms": 3492.796352,
+        "prefill_tok_s": 70.1443701003957,
+        "decode_tok_s": 18.57306214206203
+      }
+    ],
+    "t_load_ms": 2379.418176,
+    "ram_peak_vmhwm_mb": 1330.82421875,
+    "ram_baseline_rss_mb": 242.6953125,
+    "ram_peak_delta_mb": 1088.12890625,
+    "system_avail_at_start_mb": 3826.9140625
+  }
+}

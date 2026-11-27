@@ -1,0 +1,96 @@
+{
+  "run_id": "SMK-FTS-D8-01-T01",
+  "phase": "SMK",
+  "device_id": "D8-01",
+  "started": "2026-11-27T18:33:06+01:00",
+  "git": {
+    "head_commit": "7fc99f27b6d299050dfee64d9ea4d90fa87935d0",
+    "branch": "eval",
+    "sut_tree_app_src_main": "a65d2557edc145adb9c937f4528639b8c9edb728",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "?? eval/configs/sessions/SES-D8-01-2026-11-27.json",
+      "?? eval/results/SMK-SETUP-D8-01-T01/"
+    ]
+  },
+  "session": {
+    "session_id": "SES-D8-01-2026-11-27",
+    "file": "eval/configs/sessions/SES-D8-01-2026-11-27.json",
+    "sha256": "78da6032067acdb93f842464f55f4f6f6e4ea02741a993fe3871a7be648b8e7a",
+    "empty_fields": [
+      "environment.ambient_temp_end_c"
+    ],
+    "content": {
+      "session_id": "SES-D8-01-2026-11-27",
+      "device_id": "D8-01",
+      "date": "2026-11-27",
+      "operator": "D.H.M.",
+      "one_ui_version": {
+        "value": "9.0",
+        "path": "Settings > About phone > Software information"
+      },
+      "manual_settings": {
+        "performance_profile": {
+          "value": "Standard",
+          "path": "Settings > Device care > Performance profile"
+        },
+        "battery_protection": {
+          "value": "Off",
+          "path": "Settings > Battery > Battery protection"
+        },
+        "fast_charging": {
+          "value": "Off",
+          "path": "Settings > Battery > Charging settings"
+        },
+        "motion_smoothness": {
+          "value": "Adaptive",
+          "path": "Settings > Display > Motion smoothness"
+        },
+        "auto_optimization_restart": {
+          "value": "Off",
+          "path": "Settings > Device care > Auto optimization > Auto restart"
+        },
+        "ram_plus": {
+          "value": "On / 8 GB",
+          "path": "Settings > Device care > Memory > RAM Plus"
+        },
+        "modes_and_routines_active": {
+          "value": "No modes / No routines",
+          "path": "Settings > Modes and Routines"
+        },
+        "auto_sync": {
+          "value": "Off",
+          "path": "Settings > Accounts and backup > Manage accounts"
+        },
+        "play_store_auto_update": {
+          "value": "Don't auto-update apps",
+          "path": "Play Store > Account > Settings > Network preferences > Auto-update apps"
+        },
+        "software_update_auto_download": {
+          "value": "Never",
+          "path": "Settings > Device care > Software update > Auto download"
+        },
+        "brightness_slider_pct": {
+          "value": "25",
+          "path": "Settings > Display (nivel exacto con QuickStar, Good Lock, Show bar levels)"
+        },
+        "screen_timeout": {
+          "value": "10 minutes",
+          "path": "Settings > Display > Screen timeout"
+        }
+      },
+      "environment": {
+        "ambient_temp_start_c": 20,
+        "ambient_temp_end_c": null,
+        "thermometer": "Termómetro de plástico interior/exterior, junto al soporte del teléfono",
+        "case_removed": true,
+        "surface": "Soporte (phone stand) sobre una superficie plana, lejos del sol y de salidas de aire",
+        "usb_cable_and_pc_port": "Cable USB-A a USB-C de 50 cm; puerto USB-A 3.2 Gen 1 de la PC",
+        "rebooted_before_session": true,
+        "background_apps_closed": true
+      },
+      "notes": "Teléfono sin funda, en soporte sobre superficie plana. Motion smoothness en modo adaptativo (se mantiene igual en todas las sesiones)."
+    }
+  },
+  "test": "com.example.tp1.eval.SqliteFtsProbeTest"
+}

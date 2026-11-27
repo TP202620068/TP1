@@ -1,0 +1,78 @@
+{
+  "run_id": "SMK-SLM-QWEN35-OPT-D8-01-T02",
+  "code": "QWEN35-OPT",
+  "system_prompt_sha256": "f2f7b793c5e0076d50501fe2add37fdb94b8a289b1b020677981c6f7068ddc7f",
+  "checks": {
+    "loaded": true,
+    "four_generations": true,
+    "non_empty_text": true,
+    "finish_reasons_ok": true,
+    "no_error": true,
+    "no_think_markers": true
+  },
+  "passed": true,
+  "think_markers_found": [],
+  "observed_markers": {
+    "**": 0,
+    "\\boxed": 0,
+    "the user": 0,
+    "el usuario pregunta": 0
+  },
+  "metrics": {
+    "generations": [
+      {
+        "index": 0,
+        "warmup": true,
+        "seed": 7,
+        "input_tokens": 249,
+        "generated_tokens": 2,
+        "finish_reason": "EOG",
+        "total_ms": 3840.321613,
+        "ttft_ms": 3778.187863,
+        "prefill_tok_s": 65.90461063052756,
+        "decode_tok_s": 16.09431267225944
+      },
+      {
+        "index": 1,
+        "warmup": false,
+        "seed": 42,
+        "input_tokens": 249,
+        "generated_tokens": 2,
+        "finish_reason": "EOG",
+        "total_ms": 3658.032811,
+        "ttft_ms": 3608.158592,
+        "prefill_tok_s": 69.01027037782711,
+        "decode_tok_s": 20.05043928607684
+      },
+      {
+        "index": 2,
+        "warmup": false,
+        "seed": 43,
+        "input_tokens": 249,
+        "generated_tokens": 2,
+        "finish_reason": "EOG",
+        "total_ms": 3577.097238,
+        "ttft_ms": 3527.049843,
+        "prefill_tok_s": 70.59724446315403,
+        "decode_tok_s": 19.981059953270293
+      },
+      {
+        "index": 3,
+        "warmup": false,
+        "seed": 44,
+        "input_tokens": 249,
+        "generated_tokens": 2,
+        "finish_reason": "EOG",
+        "total_ms": 3597.551925,
+        "ttft_ms": 3546.337863,
+        "prefill_tok_s": 70.21327623571662,
+        "decode_tok_s": 19.525887245577202
+      }
+    ],
+    "t_load_ms": 2368.428228,
+    "ram_peak_vmhwm_mb": 1195.28515625,
+    "ram_baseline_rss_mb": 246.5078125,
+    "ram_peak_delta_mb": 948.77734375,
+    "system_avail_at_start_mb": 3792.53515625
+  }
+}

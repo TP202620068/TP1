@@ -1,0 +1,52 @@
+{
+  "run_id": "SMK-FTS-D8-01-T01",
+  "fts5_available": false,
+  "probes": {
+    "sqlite_version": {
+      "ok": true,
+      "rows": [
+        [
+          "3.50.6"
+        ]
+      ],
+      "error": null
+    },
+    "compile_options": {
+      "ok": true,
+      "rows": [],
+      "error": null
+    },
+    "fts5": {
+      "ok": false,
+      "rows": null,
+      "error": "no such module: fts5 (code 1 SQLITE_ERROR[1])"
+    },
+    "fts4_unicode61_rd2": {
+      "ok": true,
+      "rows": [
+        [
+          "canción"
+        ]
+      ],
+      "error": null
+    },
+    "fts4_unicode61_rd1": {
+      "ok": true,
+      "rows": [
+        [
+          "canción"
+        ]
+      ],
+      "error": null
+    },
+    "fts4_matchinfo": {
+      "ok": true,
+      "rows": [
+        [
+          "0100000001000000010000000300000003000000020000000200000001000000"
+        ]
+      ],
+      "error": null
+    }
+  }
+}

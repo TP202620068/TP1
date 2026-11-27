@@ -1,0 +1,77 @@
+{
+  "run_id": "SMK-SLM-LFM25-REF-D8-01-T01",
+  "code": "LFM25-REF",
+  "system_prompt_sha256": "f2f7b793c5e0076d50501fe2add37fdb94b8a289b1b020677981c6f7068ddc7f",
+  "checks": {
+    "loaded": true,
+    "four_generations": true,
+    "non_empty_text": true,
+    "finish_reasons_ok": true,
+    "no_error": true
+  },
+  "passed": true,
+  "think_markers_found": [],
+  "observed_markers": {
+    "**": 0,
+    "\\boxed": 0,
+    "the user": 0,
+    "el usuario pregunta": 0
+  },
+  "metrics": {
+    "generations": [
+      {
+        "index": 0,
+        "warmup": true,
+        "seed": 7,
+        "input_tokens": 262,
+        "generated_tokens": 15,
+        "finish_reason": "EOG",
+        "total_ms": 468.725104,
+        "ttft_ms": 245.01776,
+        "prefill_tok_s": 1069.3102410208958,
+        "decode_tok_s": 62.58176307345547
+      },
+      {
+        "index": 1,
+        "warmup": false,
+        "seed": 42,
+        "input_tokens": 262,
+        "generated_tokens": 15,
+        "finish_reason": "EOG",
+        "total_ms": 461.141145,
+        "ttft_ms": 235.746458,
+        "prefill_tok_s": 1111.3634631999435,
+        "decode_tok_s": 62.11326534063334
+      },
+      {
+        "index": 2,
+        "warmup": false,
+        "seed": 43,
+        "input_tokens": 262,
+        "generated_tokens": 15,
+        "finish_reason": "EOG",
+        "total_ms": 451.690364,
+        "ttft_ms": 221.528594,
+        "prefill_tok_s": 1182.6915671211275,
+        "decode_tok_s": 60.826782831918614
+      },
+      {
+        "index": 3,
+        "warmup": false,
+        "seed": 44,
+        "input_tokens": 262,
+        "generated_tokens": 15,
+        "finish_reason": "EOG",
+        "total_ms": 452.236249,
+        "ttft_ms": 227.050468,
+        "prefill_tok_s": 1153.9284737347468,
+        "decode_tok_s": 62.170888134362265
+      }
+    ],
+    "t_load_ms": 2255.001249,
+    "ram_peak_vmhwm_mb": 1033.40625,
+    "ram_baseline_rss_mb": 243.05078125,
+    "ram_peak_delta_mb": 790.35546875,
+    "system_avail_at_start_mb": 3853.23046875
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "run_id": "SMK-SLM-QWEN35-OPT-D8-01-T02",
+  "phase": "SMK",
+  "device_id": "D8-01",
+  "started": "2026-11-27T18:53:55+01:00",
+  "git": {
+    "head_commit": "5bc5e004e1c65bbd181818cb6a0a3283d41b6ab0",
+    "branch": "eval",
+    "sut_tree_app_src_main": "35984447c69b7f1826ea3e0ad8a6914201fa9226",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "?? eval/configs/sessions/SES-D8-01-2026-11-27.json",
+      "?? eval/results/SMK-FTS-D8-01-T01/",
+      "?? eval/results/SMK-SETUP-D8-01-T01/",
+      "?? eval/results/SMK-SLM-GEMMA3-OPT-D8-01-T01/",
+      "?? eval/results/SMK-SLM-GEMMA3-REF-D8-01-T01/",
+      "?? eval/results/SMK-SLM-LFM25-OPT-D8-01-T01/",
+      "?? eval/results/SMK-SLM-LFM25-REF-D8-01-T01/",
+      "?? eval/results/SMK-SLM-QWEN35-OPT-D8-01-T01/"
+    ]
+  },
+  "session": {
+    "session_id": "SES-D8-01-2026-11-27",
+    "file": "eval/configs/sessions/SES-D8-01-2026-11-27.json",
+    "sha256": "78da6032067acdb93f842464f55f4f6f6e4ea02741a993fe3871a7be648b8e7a",
+    "empty_fields": [
+      "environment.ambient_temp_end_c"
+    ],
+    "content": {
+      "session_id": "SES-D8-01-2026-11-27",
+      "device_id": "D8-01",
+      "date": "2026-11-27",
+      "operator": "D.H.M.",
+      "one_ui_version": {
+        "value": "9.0",
+        "path": "Settings > About phone > Software information"
+      },
+      "manual_settings": {
+        "performance_profile": {
+          "value": "Standard",
+          "path": "Settings > Device care > Performance profile"
+        },
+        "battery_protection": {
+          "value": "Off",
+          "path": "Settings > Battery > Battery protection"
+        },
+        "fast_charging": {
+          "value": "Off",
+          "path": "Settings > Battery > Charging settings"
+        },
+        "motion_smoothness": {
+          "value": "Adaptive",
+          "path": "Settings > Display > Motion smoothness"
+        },
+        "auto_optimization_restart": {
+          "value": "Off",
+          "path": "Settings > Device care > Auto optimization > Auto restart"
+        },
+        "ram_plus": {
+          "value": "On / 8 GB",
+          "path": "Settings > Device care > Memory > RAM Plus"
+        },
+        "modes_and_routines_active": {
+          "value": "No modes / No routines",
+          "path": "Settings > Modes and Routines"
+        },
+        "auto_sync": {
+          "value": "Off",
+          "path": "Settings > Accounts and backup > Manage accounts"
+        },
+        "play_store_auto_update": {
+          "value": "Don't auto-update apps",
+          "path": "Play Store > Account > Settings > Network preferences > Auto-update apps"
+        },
+        "software_update_auto_download": {
+          "value": "Never",
+          "path": "Settings > Device care > Software update > Auto download"
+        },
+        "brightness_slider_pct": {
+          "value": "25",
+          "path": "Settings > Display (nivel exacto con QuickStar, Good Lock, Show bar levels)"
+        },
+        "screen_timeout": {
+          "value": "10 minutes",
+          "path": "Settings > Display > Screen timeout"
+        }
+      },
+      "environment": {
+        "ambient_temp_start_c": 20,
+        "ambient_temp_end_c": null,
+        "thermometer": "Termómetro de plástico interior/exterior, junto al soporte del teléfono",
+        "case_removed": true,
+        "surface": "Soporte (phone stand) sobre una superficie plana, lejos del sol y de salidas de aire",
+        "usb_cable_and_pc_port": "Cable USB-A a USB-C de 50 cm; puerto USB-A 3.2 Gen 1 de la PC",
+        "rebooted_before_session": true,
+        "background_apps_closed": true
+      },
+      "notes": "Teléfono sin funda, en soporte sobre superficie plana. Motion smoothness en modo adaptativo (se mantiene igual en todas las sesiones)."
+    }
+  },
+  "llama_cpp_revision": "280141e6d4769b1e4424de999437cc72ffac33d6",
+  "artifact": {
+    "code": "QWEN35-OPT",
+    "role": "candidate",
+    "model": "Qwen/Qwen3.5-0.8B",
+    "profile": "OPT",
+    "quant": "Q4_K_M",
+    "repo": "lmstudio-community/Qwen3.5-0.8B-GGUF",
+    "revision": "26bab2c9369648924251c0ebb3dae012f5147707",
+    "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "bytes": 527502816,
+    "sha256": "f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec",
+    "license": "apache-2.0",
+    "require_single_leading_bos": false,
+    "text_only": true
+  },
+  "sha256_local": "f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec",
+  "test_payload": {
+    "run_id": "SMK-SLM-QWEN35-OPT-D8-01-T02",
+    "artifact": {
+      "code": "QWEN35-OPT",
+      "role": "candidate",
+      "model": "Qwen/Qwen3.5-0.8B",
+      "profile": "OPT",
+      "quant": "Q4_K_M",
+      "repo": "lmstudio-community/Qwen3.5-0.8B-GGUF",
+      "revision": "26bab2c9369648924251c0ebb3dae012f5147707",
+      "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "bytes": 527502816,
+      "sha256": "f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec",
+      "license": "apache-2.0",
+      "require_single_leading_bos": false,
+      "text_only": true,
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-0.8B-GGUF/resolve/26bab2c9369648924251c0ebb3dae012f5147707/Qwen3.5-0.8B-Q4_K_M.gguf"
+    },
+    "sampling": {
+      "source": "Lfm25_230M profile (app integration fixture)",
+      "temperature": 0.1,
+      "top_k": 50,
+      "repetition_penalty": 1.05,
+      "repetition_window": 64,
+      "frequency_penalty": 0.0,
+      "presence_penalty": 0.0
+    },
+    "synthetic": {
+      "question": "SINTETICO: ¿Qué color tiene la puerta del almacén según el fragmento?",
+      "evidence": [
+        "SINTETICO. Ficha de prueba de humo. La puerta del almacén es de color verde y se abre a las ocho de la mañana.",
+        "SINTETICO. Ficha de prueba de humo. El almacén cierra a las seis de la tarde los días laborables."
+      ]
+    },
+    "max_new_tokens": 256,
+    "warmup_seed": 7,
+    "measured_seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "cooldown": null,
+  "runtime": {
+    "context": 4096,
+    "threads_max": 4,
+    "backend": "CPU",
+    "mmproj": null
+  }
+}

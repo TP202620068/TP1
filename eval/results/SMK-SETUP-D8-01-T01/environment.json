@@ -1,0 +1,236 @@
+{
+  "run_id": "SMK-SETUP-D8-01-T01",
+  "device_id": "D8-01",
+  "snapshots": [
+    {
+      "label": "start",
+      "time": "2026-11-27T17:55:56+01:00",
+      "props": {
+        "ro.product.model": "SM-S916B",
+        "ro.build.version.release": "17",
+        "ro.build.version.sdk": "37",
+        "ro.build.fingerprint": "samsung/dm2qxxx/dm2q:17/CP2A.260605.016/S916BXXUAGZIF:user/release-keys",
+        "ro.soc.model": "SM8550",
+        "ro.product.cpu.abi": "arm64-v8a"
+      },
+      "meminfo_kb": {
+        "MemTotal": 7242416,
+        "MemFree": 946968,
+        "MemAvailable": 4191676,
+        "SwapTotal": 12582908,
+        "SwapFree": 10781948
+      },
+      "data_storage_kb": {
+        "total": 482768860,
+        "used": 92052188,
+        "available": 390585600
+      },
+      "uptime_s": 808.03,
+      "battery": {
+        "level_pct": 91,
+        "temperature_c": 25.6,
+        "ac_powered": "false",
+        "usb_powered": "true",
+        "status": "2"
+      },
+      "thermal": {
+        "status": 0,
+        "hal_temperatures": [
+          {
+            "name": "AP",
+            "type": "0",
+            "value_c": 25.6,
+            "status": "0"
+          },
+          {
+            "name": "BAT",
+            "type": "2",
+            "value_c": 25.6,
+            "status": "0"
+          },
+          {
+            "name": "MAINBATRAW",
+            "type": "2",
+            "value_c": 25.6,
+            "status": "0"
+          },
+          {
+            "name": "PA",
+            "type": "5",
+            "value_c": 26.6,
+            "status": "0"
+          },
+          {
+            "name": "SKIN",
+            "type": "3",
+            "value_c": 27.7,
+            "status": "0"
+          },
+          {
+            "name": "SUBBAT",
+            "type": "2",
+            "value_c": 0.0,
+            "status": "0"
+          },
+          {
+            "name": "USB",
+            "type": "4",
+            "value_c": 25.4,
+            "status": "0"
+          }
+        ]
+      },
+      "settings": {
+        "system.screen_brightness": "64",
+        "system.screen_brightness_mode": "0",
+        "system.screen_off_timeout": "300000",
+        "global.stay_on_while_plugged_in": "0",
+        "global.airplane_mode_on": "1",
+        "global.wifi_on": "0",
+        "global.bluetooth_on": "0",
+        "global.mobile_data": "0",
+        "global.low_power": "0",
+        "global.adaptive_battery_management_enabled": "0",
+        "global.zen_mode": "1",
+        "secure.location_mode": "0"
+      },
+      "stay_on_while_plugged_in": "0",
+      "app_standby_bucket": null,
+      "settings_dump": [
+        "raw/settings_start_system.txt",
+        "raw/settings_start_global.txt",
+        "raw/settings_start_secure.txt"
+      ],
+      "samsung_settings_observed": {
+        "note": "raw values; meaning not confirmed; null = key absent",
+        "values": {
+          "system.adaptive_fast_charging": "0",
+          "system.super_fast_charging": "0",
+          "system.wireless_fast_charging": "0",
+          "global.protect_battery": "0",
+          "global.battery_protection_default_value": "0",
+          "global.ram_expand_size": "8192",
+          "global.restricted_device_performance": "1, 1",
+          "global.sem_enhanced_cpu_responsiveness": "0",
+          "global.sem_power_mode_refresh_rate": "0,0,-1,1",
+          "global.ota_disable_automatic_update": "1",
+          "global.galaxy_system_update_use_wifi_only": "1",
+          "global.auto_omc_update": "1",
+          "secure.refresh_rate_mode": "1",
+          "secure.screen_extra_brightness": "0"
+        },
+        "dump_sha256": {
+          "raw/settings_start_system.txt": "612f9c1213677507c5e09938f33520f357a08914b9c5aa5a17a06e30238fb8b1",
+          "raw/settings_start_global.txt": "9e4afbd1a90a9f32da806a252efac77b387074dd169b2843e2fe6727ec546144",
+          "raw/settings_start_secure.txt": "30cb0ad0984022eca9eb725bc4bccb91c20b98fea677ea623e5e7fa14b9040c4"
+        }
+      }
+    },
+    {
+      "label": "end",
+      "time": "2026-11-27T19:04:52+01:00",
+      "props": {
+        "ro.product.model": "SM-S916B",
+        "ro.build.version.release": "17",
+        "ro.build.version.sdk": "37",
+        "ro.build.fingerprint": "samsung/dm2qxxx/dm2q:17/CP2A.260605.016/S916BXXUAGZIF:user/release-keys",
+        "ro.soc.model": "SM8550",
+        "ro.product.cpu.abi": "arm64-v8a"
+      },
+      "meminfo_kb": {
+        "MemTotal": 7242416,
+        "MemFree": 1566236,
+        "MemAvailable": 4003056,
+        "SwapTotal": 12582908,
+        "SwapFree": 11177724
+      },
+      "data_storage_kb": {
+        "total": 482768860,
+        "used": 92189088,
+        "available": 390448700
+      },
+      "uptime_s": 4943.43,
+      "battery": {
+        "level_pct": 100,
+        "temperature_c": 24.1,
+        "ac_powered": "false",
+        "usb_powered": "true",
+        "status": "5"
+      },
+      "thermal": {
+        "status": 0,
+        "hal_temperatures": [
+          {
+            "name": "AP",
+            "type": "0",
+            "value_c": 23.8,
+            "status": "0"
+          },
+          {
+            "name": "BAT",
+            "type": "2",
+            "value_c": 24.1,
+            "status": "0"
+          },
+          {
+            "name": "MAINBATRAW",
+            "type": "2",
+            "value_c": 24.0,
+            "status": "0"
+          },
+          {
+            "name": "PA",
+            "type": "5",
+            "value_c": 24.6,
+            "status": "0"
+          },
+          {
+            "name": "SKIN",
+            "type": "3",
+            "value_c": 26.3,
+            "status": "0"
+          },
+          {
+            "name": "SUBBAT",
+            "type": "2",
+            "value_c": 0.0,
+            "status": "0"
+          },
+          {
+            "name": "USB",
+            "type": "4",
+            "value_c": 23.4,
+            "status": "0"
+          }
+        ]
+      },
+      "display": {
+        "display_state": "ON",
+        "display_brightness": 0.2480315,
+        "power_request_policy": "BRIGHT",
+        "brightness_reason": "manual",
+        "use_auto_brightness": "false",
+        "wakefulness": "Awake",
+        "stay_on": "false",
+        "screen_off_timeout_setting_ms": 600000.0,
+        "screen_dim_duration_ms": 200000.0
+      },
+      "settings": {
+        "system.screen_brightness": "64",
+        "system.screen_brightness_mode": "0",
+        "system.screen_off_timeout": "600000",
+        "global.stay_on_while_plugged_in": "0",
+        "global.airplane_mode_on": "1",
+        "global.wifi_on": "0",
+        "global.bluetooth_on": "0",
+        "global.mobile_data": "0",
+        "global.low_power": "0",
+        "global.adaptive_battery_management_enabled": "0",
+        "global.zen_mode": "1",
+        "secure.location_mode": "0"
+      },
+      "stay_on_while_plugged_in": "0",
+      "app_standby_bucket": "5"
+    }
+  ]
+}

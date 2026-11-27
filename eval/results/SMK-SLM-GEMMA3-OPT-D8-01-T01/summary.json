@@ -1,0 +1,77 @@
+{
+  "run_id": "SMK-SLM-GEMMA3-OPT-D8-01-T01",
+  "code": "GEMMA3-OPT",
+  "system_prompt_sha256": "f2f7b793c5e0076d50501fe2add37fdb94b8a289b1b020677981c6f7068ddc7f",
+  "checks": {
+    "loaded": true,
+    "four_generations": true,
+    "non_empty_text": true,
+    "finish_reasons_ok": true,
+    "no_error": true
+  },
+  "passed": true,
+  "think_markers_found": [],
+  "observed_markers": {
+    "**": 0,
+    "\\boxed": 0,
+    "the user": 0,
+    "el usuario pregunta": 0
+  },
+  "metrics": {
+    "generations": [
+      {
+        "index": 0,
+        "warmup": true,
+        "seed": 7,
+        "input_tokens": 240,
+        "generated_tokens": 10,
+        "finish_reason": "EOG",
+        "total_ms": 1157.685729,
+        "ttft_ms": 938.583854,
+        "prefill_tok_s": 255.70437737361718,
+        "decode_tok_s": 41.07678220462513
+      },
+      {
+        "index": 1,
+        "warmup": false,
+        "seed": 42,
+        "input_tokens": 240,
+        "generated_tokens": 10,
+        "finish_reason": "EOG",
+        "total_ms": 1156.961406,
+        "ttft_ms": 896.399948,
+        "prefill_tok_s": 267.7376326666186,
+        "decode_tok_s": 34.540795361990945
+      },
+      {
+        "index": 2,
+        "warmup": false,
+        "seed": 43,
+        "input_tokens": 240,
+        "generated_tokens": 10,
+        "finish_reason": "EOG",
+        "total_ms": 1138.031562,
+        "ttft_ms": 917.643593,
+        "prefill_tok_s": 261.5394493360779,
+        "decode_tok_s": 40.83707491310472
+      },
+      {
+        "index": 3,
+        "warmup": false,
+        "seed": 44,
+        "input_tokens": 240,
+        "generated_tokens": 10,
+        "finish_reason": "EOG",
+        "total_ms": 1110.669062,
+        "ttft_ms": 893.059427,
+        "prefill_tok_s": 268.73911493910026,
+        "decode_tok_s": 41.35846282725487
+      }
+    ],
+    "t_load_ms": 1491.409479,
+    "ram_peak_vmhwm_mb": 849.06640625,
+    "ram_baseline_rss_mb": 244.4765625,
+    "ram_peak_delta_mb": 604.58984375,
+    "system_avail_at_start_mb": 3848.9921875
+  }
+}

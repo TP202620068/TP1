@@ -1,0 +1,78 @@
+{
+  "run_id": "SMK-SLM-QWEN35-REF-D8-01-T02",
+  "code": "QWEN35-REF",
+  "system_prompt_sha256": "f2f7b793c5e0076d50501fe2add37fdb94b8a289b1b020677981c6f7068ddc7f",
+  "checks": {
+    "loaded": true,
+    "four_generations": true,
+    "non_empty_text": true,
+    "finish_reasons_ok": true,
+    "no_error": true,
+    "no_think_markers": true
+  },
+  "passed": true,
+  "think_markers_found": [],
+  "observed_markers": {
+    "**": 0,
+    "\\boxed": 0,
+    "the user": 0,
+    "el usuario pregunta": 0
+  },
+  "metrics": {
+    "generations": [
+      {
+        "index": 0,
+        "warmup": true,
+        "seed": 7,
+        "input_tokens": 249,
+        "generated_tokens": 2,
+        "finish_reason": "EOG",
+        "total_ms": 758.12776,
+        "ttft_ms": 719.429948,
+        "prefill_tok_s": 346.107359989968,
+        "decode_tok_s": 25.84125428073298
+      },
+      {
+        "index": 1,
+        "warmup": false,
+        "seed": 42,
+        "input_tokens": 249,
+        "generated_tokens": 3,
+        "finish_reason": "EOG",
+        "total_ms": 857.446041,
+        "ttft_ms": 789.988072,
+        "prefill_tok_s": 315.1946324576911,
+        "decode_tok_s": 29.648090946823494
+      },
+      {
+        "index": 2,
+        "warmup": false,
+        "seed": 43,
+        "input_tokens": 249,
+        "generated_tokens": 3,
+        "finish_reason": "EOG",
+        "total_ms": 927.535156,
+        "ttft_ms": 833.439791,
+        "prefill_tok_s": 298.7618334147907,
+        "decode_tok_s": 21.255032062418802
+      },
+      {
+        "index": 3,
+        "warmup": false,
+        "seed": 44,
+        "input_tokens": 249,
+        "generated_tokens": 3,
+        "finish_reason": "EOG",
+        "total_ms": 802.428125,
+        "ttft_ms": 717.683489,
+        "prefill_tok_s": 346.94960078703997,
+        "decode_tok_s": 23.600313770891646
+      }
+    ],
+    "t_load_ms": 5978.065623,
+    "ram_peak_vmhwm_mb": 1888.11328125,
+    "ram_baseline_rss_mb": 242.515625,
+    "ram_peak_delta_mb": 1645.59765625,
+    "system_avail_at_start_mb": 3852.9140625
+  }
+}

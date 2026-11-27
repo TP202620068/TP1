@@ -1,0 +1,77 @@
+{
+  "run_id": "SMK-SLM-GEMMA3-REF-D8-01-T01",
+  "code": "GEMMA3-REF",
+  "system_prompt_sha256": "f2f7b793c5e0076d50501fe2add37fdb94b8a289b1b020677981c6f7068ddc7f",
+  "checks": {
+    "loaded": true,
+    "four_generations": true,
+    "non_empty_text": true,
+    "finish_reasons_ok": true,
+    "no_error": true
+  },
+  "passed": true,
+  "think_markers_found": [],
+  "observed_markers": {
+    "**": 0,
+    "\\boxed": 0,
+    "the user": 0,
+    "el usuario pregunta": 0
+  },
+  "metrics": {
+    "generations": [
+      {
+        "index": 0,
+        "warmup": true,
+        "seed": 7,
+        "input_tokens": 240,
+        "generated_tokens": 17,
+        "finish_reason": "EOG",
+        "total_ms": 568.908645,
+        "ttft_ms": 305.090416,
+        "prefill_tok_s": 786.652046126549,
+        "decode_tok_s": 60.647818237002866
+      },
+      {
+        "index": 1,
+        "warmup": false,
+        "seed": 42,
+        "input_tokens": 240,
+        "generated_tokens": 17,
+        "finish_reason": "EOG",
+        "total_ms": 539.56625,
+        "ttft_ms": 280.412813,
+        "prefill_tok_s": 855.8810042678043,
+        "decode_tok_s": 61.73948601731259
+      },
+      {
+        "index": 2,
+        "warmup": false,
+        "seed": 43,
+        "input_tokens": 240,
+        "generated_tokens": 17,
+        "finish_reason": "EOG",
+        "total_ms": 546.660051,
+        "ttft_ms": 294.253385,
+        "prefill_tok_s": 815.6235823761212,
+        "decode_tok_s": 63.38976800240292
+      },
+      {
+        "index": 3,
+        "warmup": false,
+        "seed": 44,
+        "input_tokens": 240,
+        "generated_tokens": 17,
+        "finish_reason": "EOG",
+        "total_ms": 567.418906,
+        "ttft_ms": 318.326615,
+        "prefill_tok_s": 753.9426133124307,
+        "decode_tok_s": 64.23322028861985
+      }
+    ],
+    "t_load_ms": 1907.417343,
+    "ram_peak_vmhwm_mb": 964.90625,
+    "ram_baseline_rss_mb": 243.0625,
+    "ram_peak_delta_mb": 721.84375,
+    "system_avail_at_start_mb": 3823.8515625
+  }
+}
