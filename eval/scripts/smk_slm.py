@@ -78,7 +78,7 @@ def metrics(raw: dict) -> dict:
             "system_avail_at_start_mb": (base.get("system_avail_mem_b") or 0) / 2**20}
 
 
-def run_profile(code: str, cfg: dict, arts: dict, verified: dict, reference_c: float | None) -> dict:
+def run_profile(code: str, cfg: dict, arts: dict, verified: dict, reference_c: float | None, session: dict) -> dict:
     art, rid = arts[code], run_id(code)
     run = c.run_dir(rid)
     local = Path(verified[code]["local_path"])
@@ -89,7 +89,7 @@ def run_profile(code: str, cfg: dict, arts: dict, verified: dict, reference_c: f
                "sampling": cfg["sampling"], "synthetic": cfg["synthetic"], "max_new_tokens": cfg["max_new_tokens"],
                "warmup_seed": cfg["warmup_seed"], "measured_seeds": cfg["measured_seeds"]}
     c.write_json(run / "config.json", {"run_id": rid, "phase": "SMK", "device_id": "D8-01", "started": c.now_iso(),
-                                       "git": c.git_state(), "llama_cpp_revision": c.load_json(c.CONFIGS / "artifacts.json")["llama_cpp_revision"],
+                                       "git": c.git_state(), "session": session, "llama_cpp_revision": c.load_json(c.CONFIGS / "artifacts.json")["llama_cpp_revision"],
                                        "artifact": art, "sha256_local": art["sha256"], "test_payload": payload,
                                        "cooldown": cooldown, "runtime": {"context": 4096, "threads_max": 4, "backend": "CPU", "mmproj": None}})
     device_info.main(rid, "start")
@@ -120,12 +120,13 @@ def run_profile(code: str, cfg: dict, arts: dict, verified: dict, reference_c: f
 
 
 def main(codes: list[str]) -> int:
+    session = c.session_record()
     cfg = c.load_json(c.CONFIGS / "smk_slm.json")
     arts = c.artifacts()
     verified = {a["code"]: a for a in c.load_json(c.RESULTS / "PRE-ART-01-T01" / "artifacts_verified.json")["artifacts"]}
     reference = device_info.battery()["temperature_c"]
     for i, code in enumerate(codes or cfg["order"]):
-        summary = run_profile(code, cfg, arts, verified, reference if i else None)
+        summary = run_profile(code, cfg, arts, verified, reference if i else None, session)
         if code.startswith("QWEN35") and summary.get("think_markers_found"):
             print("STOP: Qwen emitted <think>; propose the llama_jni.cpp change before continuing.")
             return 2

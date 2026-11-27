@@ -1,0 +1,32 @@
+{
+  "_instructions": "Copiar como SES-D8-01-<AAAA-MM-DD>.json (fecha local de la sesión) y llenar a mano. Cada ajuste lleva el valor observado y la ruta real en One UI. null = no anotado. Ver README.md de esta carpeta.",
+  "session_id": "SES-D8-01-AAAA-MM-DD",
+  "device_id": "D8-01",
+  "date": null,
+  "operator": null,
+  "one_ui_version": {"value": null, "path": null},
+  "manual_settings": {
+    "performance_profile": {"value": null, "path": null},
+    "battery_protection": {"value": null, "path": null},
+    "fast_charging": {"value": null, "path": null},
+    "motion_smoothness": {"value": null, "path": null},
+    "auto_optimization_restart": {"value": null, "path": null},
+    "ram_plus": {"value": null, "path": null},
+    "modes_and_routines_active": {"value": null, "path": null},
+    "auto_sync": {"value": null, "path": null},
+    "play_store_auto_update": {"value": null, "path": null},
+    "software_update_auto_download": {"value": null, "path": null},
+    "brightness_slider_pct": {"value": null, "path": null}
+  },
+  "environment": {
+    "ambient_temp_start_c": null,
+    "ambient_temp_end_c": null,
+    "thermometer": null,
+    "case_removed": null,
+    "surface": null,
+    "usb_cable_and_pc_port": null,
+    "rebooted_before_session": null,
+    "background_apps_closed": null
+  },
+  "notes": null
+}

@@ -15,6 +15,7 @@ Commit base del sistema bajo prueba: `a8aa42a1c2f5cdf5fe8a1646c38a9ae25c95213a` 
 | `configs/artifacts.json` | Artefactos fijados: repositorio, revisión, archivo, bytes, SHA-256, licencia |
 | `configs/smk_slm.json` | Parámetros de la prueba de humo de SLM (prompt de la app; evidencia **SINTÉTICA**) |
 | `configs/devices/D8-01.json` | Ficha del dispositivo |
+| `configs/sessions/` | Ficha manual de cada sesión (ajustes no legibles por adb, temperatura ambiente); ver su `README.md` |
 | `corpus/manifest.csv` | `unit_id,ruta,formato,sha256` (sin copiar documentos) |
 | `queries/` | Solo exportado desde el libro de Corpus (ver `queries/README.md`) |
 | `scripts/` | Scripts versionados (biblioteca estándar de Python) |
@@ -50,8 +51,10 @@ python -I eval/scripts/gguf_inspect.py
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 
-# 3. Pantalla encendida durante las corridas (registrar antes el valor previo)
-adb shell settings get global stay_on_while_plugged_in
+# 3. Sesión: llenar configs/sessions/SES-D8-01-<fecha>.json (desde la plantilla) y tomar la captura
+#    inicial (solo lectura; registra stay_on_while_plugged_in previo y vuelca settings list a raw/)
+python -I eval/scripts/device_info.py SMK-SETUP-D8-01-T01 start --settings-dump
+#    Pantalla encendida durante las corridas
 adb shell svc power stayon usb
 
 # 4. FTS en el SQLite del sistema
@@ -61,8 +64,9 @@ python -I eval/scripts/fts_probe.py
 python -I eval/scripts/smk_slm.py
 python -I eval/scripts/report_smk.py
 
-# 6. Restaurar
+# 6. Restaurar (al valor previo registrado en SMK-SETUP) y captura final
 adb shell svc power stayon false
+python -I eval/scripts/device_info.py SMK-SETUP-D8-01-T01 end
 ```
 
 Si un perfil de Qwen genera `<think>`, `smk_slm.py` se detiene. El cambio en `llama_jni.cpp` se decide aparte.

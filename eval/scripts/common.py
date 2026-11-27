@@ -91,6 +91,32 @@ def verify_checksums(run: Path) -> list[str]:
     return bad
 
 
+SESSIONS = CONFIGS / "sessions"
+
+
+def _empty_fields(node, prefix: str = "") -> list[str]:
+    if isinstance(node, dict):
+        return [p for k, v in node.items() if not k.startswith("_") for p in _empty_fields(v, f"{prefix}{k}.")]
+    return [prefix.rstrip(".")] if node is None else []
+
+
+def session_record(device_id: str = "D8-01") -> dict:
+    """Manual session sheet (configs/sessions/SES-<device>-<date>.json), copied with its hash into config.json.
+
+    The session is TP1_SESSION if set, otherwise today's local date. A missing sheet stops the run.
+    """
+    sid = os.environ.get("TP1_SESSION") or f"SES-{device_id}-{_dt.date.today().isoformat()}"
+    path = SESSIONS / f"{sid}.json"
+    if not path.exists():
+        raise SystemExit(f"Missing session sheet {path.relative_to(REPO).as_posix()}: copy the template and fill it in.")
+    content = load_json(path)
+    empty = _empty_fields(content)
+    if empty:
+        print(f"WARNING {sid}: empty fields {empty}")
+    return {"session_id": sid, "file": path.relative_to(REPO).as_posix(), "sha256": sha256_file(path),
+            "empty_fields": empty, "content": content}
+
+
 def adb(*args: str, check: bool = True, binary: bool = False):
     r = subprocess.run(["adb", *args], env=ADB_ENV, capture_output=True, text=not binary)
     if check and r.returncode != 0:

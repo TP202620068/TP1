@@ -16,9 +16,10 @@ RUN_ID = "SMK-FTS-D8-01-T01"
 
 
 def main() -> int:
+    session = c.session_record()
     run = c.run_dir(RUN_ID)
     c.write_json(run / "config.json", {"run_id": RUN_ID, "phase": "SMK", "device_id": "D8-01", "started": c.now_iso(),
-                                       "git": c.git_state(), "test": "com.example.tp1.eval.SqliteFtsProbeTest"})
+                                       "git": c.git_state(), "session": session, "test": "com.example.tp1.eval.SqliteFtsProbeTest"})
     device_info.main(RUN_ID, "start")
     out = d.instrument("com.example.tp1.eval.SqliteFtsProbeTest", {"tp1.runId": RUN_ID})
     (run / "instrumentation.txt").write_text(out, encoding="utf-8", newline="\n")
