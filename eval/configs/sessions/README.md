@@ -23,3 +23,6 @@ Valores recomendados para D8-01 (rutas de One UI 7/8; anotar la ruta real de One
 | play_store_auto_update | Desactivada | Play Store > perfil > Ajustes > Preferencias de red |
 | software_update_auto_download | Desactivada | Ajustes > Actualización de software |
 | brightness_slider_pct | Fijo, bajo (p. ej. 25 %), brillo adaptable desactivado | Ajustes > Pantalla > Brillo |
+| screen_timeout | 10 minutos (con `svc power stayon usb` la pantalla no se apaga, pero el sistema atenúa el brillo antes del tiempo de espera; un valor largo retrasa ese atenuado) | Ajustes > Pantalla > Tiempo de espera de la pantalla (One UI 9: Settings > Display > Screen timeout) |
+
+El brillo efectivo (incluido el atenuado) lo registra `device_info.py` en cada captura, en el bloque `display`.

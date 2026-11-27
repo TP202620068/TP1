@@ -76,6 +76,34 @@ def thermal() -> dict:
     return result
 
 
+def _first(pattern: str, text: str) -> str | None:
+    m = re.search(pattern, text, re.M)
+    return m.group(1) if m else None
+
+
+def display() -> dict:
+    """Effective screen state from dumpsys display/power (fields observed on D8-01, Android 17).
+
+    display_brightness is the float the display is actually driven at (0..1, includes dimming);
+    power_request_policy is BRIGHT, DIM, DOZE or OFF; dimming starts screen_dim_duration_ms before the timeout.
+    """
+    dd = c.adb("shell", "dumpsys", "display", check=False)
+    dp = c.adb("shell", "dumpsys", "power", check=False)
+    num = lambda s: float(s) if s is not None else None  # noqa: E731
+    out = {
+        "display_state": _first(r"^\s*Display State=(\w+)", dd),
+        "display_brightness": num(_first(r"^\s*Display Brightness=([-\d.]+)", dd)),
+        "power_request_policy": _first(r"^\s*mPowerRequest=policy=(\w+)", dd),
+        "brightness_reason": _first(r"^\s*mBrightnessReason=(.+?)\s*$", dd),
+        "use_auto_brightness": _first(r"^\s*mUseAutoBrightness=(\w+)", dd),
+        "wakefulness": _first(r"^\s*mWakefulness=(\w+)", dp),
+        "stay_on": _first(r"^\s*mStayOn=(\w+)", dp),
+        "screen_off_timeout_setting_ms": num(_first(r"^\s*mScreenOffTimeoutSetting=(\d+)", dp)),
+        "screen_dim_duration_ms": num(_first(r"^Screen dim duration: (\d+) ms", dp)),
+    }
+    return out
+
+
 def standby_bucket() -> str | None:
     out = c.adb("shell", "am", "get-standby-bucket", APP, check=False).strip()
     return out or None
@@ -91,7 +119,7 @@ def snapshot() -> dict:
     return {"time": c.now_iso(), "props": props, "meminfo_kb": meminfo,
             "data_storage_kb": {"total": int(df[1]), "used": int(df[2]), "available": int(df[3])},
             "uptime_s": float(uptime[0]) if uptime else None,
-            "battery": battery(), "thermal": thermal(), "settings": st,
+            "battery": battery(), "thermal": thermal(), "display": display(), "settings": st,
             "stay_on_while_plugged_in": st["global.stay_on_while_plugged_in"],
             "app_standby_bucket": standby_bucket()}
 

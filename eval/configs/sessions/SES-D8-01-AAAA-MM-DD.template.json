@@ -16,7 +16,8 @@
     "auto_sync": {"value": null, "path": null},
     "play_store_auto_update": {"value": null, "path": null},
     "software_update_auto_download": {"value": null, "path": null},
-    "brightness_slider_pct": {"value": null, "path": null}
+    "brightness_slider_pct": {"value": null, "path": null},
+    "screen_timeout": {"value": null, "path": null}
   },
   "environment": {
     "ambient_temp_start_c": null,
