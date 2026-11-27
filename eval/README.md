@@ -1,0 +1,68 @@
+# TP1 eval: reproducción
+
+Herramientas de experimentación de TP202620068. Siguen el brief `EXPERIMENTACION_Adenda_y_Brief.md`, que prevalece sobre los anexos.
+
+Reglas:
+- Toda cifra reportada sale de un archivo de `results/<run_id>/` generado por un script de `scripts/`.
+- Nada de `app/src/main/` se modifica desde aquí.
+- `config.json` registra el HEAD y `sut_tree_app_src_main` (`git rev-parse HEAD:app/src/main`). Ese hash no cambia con commits que solo tocan `eval/` o `androidTest/`, así que demuestra que el sistema bajo prueba es el mismo.
+
+Commit base del sistema bajo prueba: `a8aa42a1c2f5cdf5fe8a1646c38a9ae25c95213a` (árbol `app/src/main` = `a65d2557edc145adb9c937f4528639b8c9edb728`).
+
+## Estructura
+| Ruta | Contenido |
+|---|---|
+| `configs/artifacts.json` | Artefactos fijados: repositorio, revisión, archivo, bytes, SHA-256, licencia |
+| `configs/smk_slm.json` | Parámetros de la prueba de humo de SLM (prompt de la app; evidencia **SINTÉTICA**) |
+| `configs/devices/D8-01.json` | Ficha del dispositivo |
+| `corpus/manifest.csv` | `unit_id,ruta,formato,sha256` (sin copiar documentos) |
+| `queries/` | Solo exportado desde el libro de Corpus (ver `queries/README.md`) |
+| `scripts/` | Scripts versionados (biblioteca estándar de Python) |
+| `results/<run_id>/` | `config.json`, `environment.json`, `raw/`, `summary.json`, `events.log`, `checksums.txt` |
+| `incidencias.csv` | Formato de la hoja `Incidencias` |
+| `../app/src/androidTest/java/com/example/tp1/eval/` | Pruebas instrumentadas (`@ManualInference`, excluidas por defecto) |
+
+Los GGUF se descargan en `eval/.cache/` (ignorado por git). Otra ruta: `TP1_EVAL_CACHE`.
+
+## Relevancia por solapamiento de offsets (acuerdo del equipo)
+- Los juicios se registran sobre la **unidad** (`unit_id`) y un **pasaje fuente**, expresado como rango de bytes UTF-8 semiabierto `[start, end)` sobre el **Markdown canónico** que produce la extracción de la app. No son bytes del archivo original.
+- Un fragmento exportado (`document_id`, `ordinal`, `start_byte`, `end_byte`) es relevante para la consulta si su rango **se solapa** con algún pasaje juzgado de esa unidad: `chunk.start < passage.end && passage.start < chunk.end`.
+- El grado del fragmento es el máximo grado (0/1/2) de los pasajes que solapa. Para Recall@5, Precision@5 y MRR@10 es relevante si el grado es ≥ 1; nDCG@10 usa los grados con ganancia lineal (hoja `Reglas`).
+- No se usa el `generation` (UUID) de la app como identificador: cambia en cada reindexación. Los offsets se mantienen mientras la extracción y la fragmentación (`markdown-token-v2`, D2) no cambien.
+
+## Recuperación
+- **R0:** BM25 en la PC con SQLite FTS5 de Python (`unicode61 remove_diacritics 2`) sobre los fragmentos exportados.
+- **R1:** el ranking exportado del dispositivo, sin recalcular.
+- **R2:** RRF (k = 60) con 20 candidatos por recuperador y lista final de 10.
+
+Si R2 gana, se decide cómo implementarlo en la app. El SQLite del sistema Android no trae FTS5 (`results/SMK-FTS-D8-01-T01/`).
+
+## T1 paso a paso
+Requisitos en Windows: Python 3.14, adb, Git y el toolchain de la app (NDK 30.0.16248370, CMake 3.31.6, Rust con `aarch64-linux-android`, cargo-ndk 4.1.2, `local.properties`). Desde `TP1/`:
+
+```powershell
+# 1. Artefactos (PRE-ART-01): descarga ~2,5 GB, verifica bytes y SHA-256, guarda licencias
+python -I eval/scripts/fetch_artifacts.py
+python -I eval/scripts/gguf_inspect.py
+
+# 2. Compilar e instalar app y pruebas (debug)
+.\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+
+# 3. Pantalla encendida durante las corridas (registrar antes el valor previo)
+adb shell settings get global stay_on_while_plugged_in
+adb shell svc power stayon usb
+
+# 4. FTS en el SQLite del sistema
+python -I eval/scripts/fts_probe.py
+
+# 5. Prueba de humo de SLM: un proceso por perfil, espera de temperatura entre perfiles
+python -I eval/scripts/smk_slm.py
+python -I eval/scripts/report_smk.py
+
+# 6. Restaurar
+adb shell svc power stayon false
+```
+
+Si un perfil de Qwen genera `<think>`, `smk_slm.py` se detiene. El cambio en `llama_jni.cpp` se decide aparte.

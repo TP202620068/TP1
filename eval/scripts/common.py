@@ -1,0 +1,98 @@
+"""Shared helpers for eval scripts. Standard library only."""
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import json
+import os
+import subprocess
+from pathlib import Path
+
+EVAL = Path(__file__).resolve().parents[1]
+REPO = EVAL.parent
+CONFIGS = EVAL / "configs"
+RESULTS = EVAL / "results"
+CACHE = Path(os.environ.get("TP1_EVAL_CACHE", EVAL / ".cache"))
+ADB_ENV = {**os.environ, "MSYS_NO_PATHCONV": "1"}
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", "-C", str(REPO), *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+def git_state() -> dict:
+    """SUT identity: HEAD plus the tree hash of app/src/main, which eval-only commits do not change."""
+    return {
+        "head_commit": git("rev-parse", "HEAD"),
+        "branch": git("rev-parse", "--abbrev-ref", "HEAD"),
+        "sut_tree_app_src_main": git("rev-parse", "HEAD:app/src/main"),
+        "sut_dirty_app_src_main": bool(git("status", "--porcelain", "--", "app/src/main")),
+        "dirty_paths": git("status", "--porcelain").splitlines(),
+    }
+
+
+def sha256_file(path: Path, chunk: int = 1 << 20) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while block := f.read(chunk):
+            h.update(block)
+    return h.hexdigest()
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def load_json(path: Path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2, sort_keys=False)
+        f.write("\n")
+
+
+def now_iso() -> str:
+    return _dt.datetime.now(_dt.timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def artifacts() -> dict[str, dict]:
+    return {a["code"]: a for a in load_json(CONFIGS / "artifacts.json")["artifacts"]}
+
+
+def run_dir(run_id: str) -> Path:
+    d = RESULTS / run_id
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def log_event(run: Path, message: str) -> None:
+    with open(run / "events.log", "a", encoding="utf-8", newline="\n") as f:
+        f.write(f"{now_iso()} {message}\n")
+
+
+def write_checksums(run: Path) -> None:
+    lines = []
+    for p in sorted(run.rglob("*")):
+        if p.is_file() and p.name != "checksums.txt":
+            lines.append(f"{sha256_file(p)}  {p.relative_to(run).as_posix()}")
+    (run / "checksums.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def verify_checksums(run: Path) -> list[str]:
+    bad = []
+    for line in (run / "checksums.txt").read_text(encoding="utf-8").splitlines():
+        digest, rel = line.split("  ", 1)
+        if sha256_file(run / rel) != digest:
+            bad.append(rel)
+    return bad
+
+
+def adb(*args: str, check: bool = True, binary: bool = False):
+    r = subprocess.run(["adb", *args], env=ADB_ENV, capture_output=True, text=not binary)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"adb {' '.join(args)} failed: {r.stderr}")
+    return r.stdout

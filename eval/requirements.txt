@@ -1,0 +1,2 @@
+# T1 scripts use only the Python standard library (tested with Python 3.14.5, SQLite 3.50.4 with FTS5).
+# openpyxl will be added, pinned, when export_queries.py (T2+) reads the Corpus workbook.

@@ -1,0 +1,14 @@
+{
+  "device_id": "D8-01",
+  "_source": "Brief A5 (ficha) plus getprop read on 2026-11-20; device_info.py writes per-run environment.json with live values.",
+  "model": "SM-S916B",
+  "android": "17",
+  "api_level": 37,
+  "build_fingerprint": "samsung/dm2qxxx/dm2q:17/CP2A.260605.016/S916BXXUAGZIF:user/release-keys",
+  "soc": "QTI SM8550, arm64-v8a, 8 cores",
+  "ram_total_kb": 7242416,
+  "storage_data_gb": 460,
+  "screen": "1080x2340",
+  "acceleration_path": "CPU (llama.cpp GGML_CPU, KleidiAI); no GPU/NNAPI",
+  "notes": "RAM budgets use 7.2 GB; available RAM recorded at start of each run. HW6/HW12 not executed (D13)."
+}

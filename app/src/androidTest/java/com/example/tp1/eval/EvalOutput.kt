@@ -1,0 +1,53 @@
+package com.example.tp1.eval
+
+import android.app.ActivityManager
+import android.content.Context
+import android.os.Debug
+import android.os.SystemClock
+import android.util.Base64
+import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
+import org.json.JSONObject
+
+/** Raw evaluation output. Scripts on the PC compute every reported figure from these files. */
+internal object EvalOutput {
+    val context: Context get() = InstrumentationRegistry.getInstrumentation().targetContext
+
+    fun argument(name: String): String = checkNotNull(InstrumentationRegistry.getArguments().getString(name)) {
+        "Missing instrumentation argument -e $name (run through eval/scripts)"
+    }
+
+    /** JSON payloads travel base64-encoded to avoid adb shell quoting. */
+    fun jsonArgument(name: String): JSONObject = JSONObject(String(Base64.decode(argument(name), Base64.DEFAULT), Charsets.UTF_8))
+
+    fun runDirectory(runId: String): File {
+        require(runId.matches(Regex("[A-Z0-9-]+"))) { "Invalid run id" }
+        return File(context.filesDir, "eval/$runId").also { it.mkdirs() }
+    }
+
+    fun write(runId: String, name: String, json: JSONObject) {
+        val file = File(runDirectory(runId), name)
+        val staged = File(file.parentFile, "$name.part")
+        staged.writeText(json.toString(2), Charsets.UTF_8)
+        check(staged.renameTo(file)) { "Cannot publish $name" }
+    }
+
+    fun nanos(): Long = SystemClock.elapsedRealtimeNanos()
+
+    /** VmHWM/VmRSS/RssAnon/RssFile in kB from /proc/self/status, plus native heap and system availability. */
+    fun memory(label: String): JSONObject {
+        val status = File("/proc/self/status").readLines().associate { line ->
+            line.substringBefore(':') to line.substringAfter(':').trim()
+        }
+        fun kb(key: String) = status[key]?.substringBefore(' ')?.toLongOrNull()
+        val info = ActivityManager.MemoryInfo().also {
+            (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it)
+        }
+        return JSONObject()
+            .put("label", label).put("t_ns", nanos())
+            .put("vm_hwm_kb", kb("VmHWM")).put("vm_rss_kb", kb("VmRSS"))
+            .put("rss_anon_kb", kb("RssAnon")).put("rss_file_kb", kb("RssFile"))
+            .put("native_heap_allocated_b", Debug.getNativeHeapAllocatedSize())
+            .put("system_avail_mem_b", info.availMem).put("system_low_memory", info.lowMemory)
+    }
+}

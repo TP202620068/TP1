@@ -1,0 +1,24 @@
+{
+  "_note": "SMK only. The evidence and question below are SYNTHETIC smoke inputs written to exercise the runtime; they are NOT evaluation data and must never be copied into eval/queries/.",
+  "system_prompt": "app constant com.example.tp1.chat.CHAT_SYSTEM_PROMPT (not copied; its SHA-256 is recorded per run)",
+  "user_template": "app function com.example.tp1.chat.prepareChatRequest (not copied)",
+  "synthetic": {
+    "question": "SINTETICO: ¿Qué color tiene la puerta del almacén según el fragmento?",
+    "evidence": [
+      "SINTETICO. Ficha de prueba de humo. La puerta del almacén es de color verde y se abre a las ocho de la mañana.",
+      "SINTETICO. Ficha de prueba de humo. El almacén cierra a las seis de la tarde los días laborables."
+    ]
+  },
+  "max_new_tokens": 256,
+  "warmup_seed": 7,
+  "measured_seeds": [42, 43, 44],
+  "sampling": {"source": "Lfm25_230M profile (app integration fixture)", "temperature": 0.1, "top_k": 50,
+               "repetition_penalty": 1.05, "repetition_window": 64, "frequency_penalty": 0.0, "presence_penalty": 0.0},
+  "order": ["GEMMA3-OPT", "GEMMA3-REF", "LFM25-OPT", "LFM25-REF", "QWEN35-OPT", "QWEN35-REF"],
+  "cooldown": {"battery_temp_tolerance_c": 2.0, "poll_seconds": 30, "max_wait_seconds": 1800},
+  "pass_criteria": {
+    "loads": true, "non_empty_text": true, "finish_reasons": ["EOG", "LENGTH"], "no_oom_or_crash": true,
+    "qwen_forbidden_markers": ["<think>", "</think>"]
+  },
+  "observed_markers": ["**", "\\boxed", "the user", "el usuario pregunta"]
+}
