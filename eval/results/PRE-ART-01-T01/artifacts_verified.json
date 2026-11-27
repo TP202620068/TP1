@@ -1,0 +1,103 @@
+{
+  "finished": "2026-11-27T07:21:24+01:00",
+  "artifacts": [
+    {
+      "code": "LFM25-REF",
+      "repo": "LiquidAI/LFM2.5-350M-GGUF",
+      "revision": "657e078c94084481950a2d555a941481f715536b",
+      "file": "LFM2.5-350M-Q8_0.gguf",
+      "url": "https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/657e078c94084481950a2d555a941481f715536b/LFM2.5-350M-Q8_0.gguf",
+      "local_path": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache\\LiquidAI__LFM2.5-350M-GGUF\\657e078c94084481950a2d555a941481f715536b\\LFM2.5-350M-Q8_0.gguf",
+      "bytes_expected": 379217632,
+      "bytes_actual": 379217632,
+      "sha256_expected": "be036a757295e550098b85e13f6af2735d0fa73b41e1156a40c7d8e8e32a5766",
+      "sha256_actual": "be036a757295e550098b85e13f6af2735d0fa73b41e1156a40c7d8e8e32a5766",
+      "verified": true,
+      "license_files": [
+        "LICENSE",
+        "README.md"
+      ]
+    },
+    {
+      "code": "LFM25-OPT",
+      "repo": "LiquidAI/LFM2.5-350M-GGUF",
+      "revision": "657e078c94084481950a2d555a941481f715536b",
+      "file": "LFM2.5-350M-Q4_K_M.gguf",
+      "url": "https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/657e078c94084481950a2d555a941481f715536b/LFM2.5-350M-Q4_K_M.gguf",
+      "local_path": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache\\LiquidAI__LFM2.5-350M-GGUF\\657e078c94084481950a2d555a941481f715536b\\LFM2.5-350M-Q4_K_M.gguf",
+      "bytes_expected": 229312224,
+      "bytes_actual": 229312224,
+      "sha256_expected": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "sha256_actual": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+      "verified": true,
+      "license_files": [
+        "LICENSE",
+        "README.md"
+      ]
+    },
+    {
+      "code": "QWEN35-REF",
+      "repo": "lmstudio-community/Qwen3.5-0.8B-GGUF",
+      "revision": "26bab2c9369648924251c0ebb3dae012f5147707",
+      "file": "Qwen3.5-0.8B-Q8_0.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-0.8B-GGUF/resolve/26bab2c9369648924251c0ebb3dae012f5147707/Qwen3.5-0.8B-Q8_0.gguf",
+      "local_path": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache\\lmstudio-community__Qwen3.5-0.8B-GGUF\\26bab2c9369648924251c0ebb3dae012f5147707\\Qwen3.5-0.8B-Q8_0.gguf",
+      "bytes_expected": 811843040,
+      "bytes_actual": 811843040,
+      "sha256_expected": "091d8deba394f428b67aa42c100ee145fcbecac5a79621935d3655016ca737e5",
+      "sha256_actual": "091d8deba394f428b67aa42c100ee145fcbecac5a79621935d3655016ca737e5",
+      "verified": true,
+      "license_files": [
+        "README.md"
+      ]
+    },
+    {
+      "code": "QWEN35-OPT",
+      "repo": "lmstudio-community/Qwen3.5-0.8B-GGUF",
+      "revision": "26bab2c9369648924251c0ebb3dae012f5147707",
+      "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/lmstudio-community/Qwen3.5-0.8B-GGUF/resolve/26bab2c9369648924251c0ebb3dae012f5147707/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "local_path": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache\\lmstudio-community__Qwen3.5-0.8B-GGUF\\26bab2c9369648924251c0ebb3dae012f5147707\\Qwen3.5-0.8B-Q4_K_M.gguf",
+      "bytes_expected": 527502816,
+      "bytes_actual": 527502816,
+      "sha256_expected": "f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec",
+      "sha256_actual": "f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec",
+      "verified": true,
+      "license_files": [
+        "README.md"
+      ]
+    },
+    {
+      "code": "GEMMA3-REF",
+      "repo": "unsloth/gemma-3-270m-it-GGUF",
+      "revision": "c90975dbd40c0c7b275fefaae758c3415c906238",
+      "file": "gemma-3-270m-it-Q8_0.gguf",
+      "url": "https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/c90975dbd40c0c7b275fefaae758c3415c906238/gemma-3-270m-it-Q8_0.gguf",
+      "local_path": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache\\unsloth__gemma-3-270m-it-GGUF\\c90975dbd40c0c7b275fefaae758c3415c906238\\gemma-3-270m-it-Q8_0.gguf",
+      "bytes_expected": 291546144,
+      "bytes_actual": 291546144,
+      "sha256_expected": "d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698",
+      "sha256_actual": "d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698",
+      "verified": true,
+      "license_files": [
+        "README.md"
+      ]
+    },
+    {
+      "code": "GEMMA3-OPT",
+      "repo": "unsloth/gemma-3-270m-it-GGUF",
+      "revision": "c90975dbd40c0c7b275fefaae758c3415c906238",
+      "file": "gemma-3-270m-it-Q4_K_M.gguf",
+      "url": "https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/c90975dbd40c0c7b275fefaae758c3415c906238/gemma-3-270m-it-Q4_K_M.gguf",
+      "local_path": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache\\unsloth__gemma-3-270m-it-GGUF\\c90975dbd40c0c7b275fefaae758c3415c906238\\gemma-3-270m-it-Q4_K_M.gguf",
+      "bytes_expected": 253115424,
+      "bytes_actual": 253115424,
+      "sha256_expected": "b1baabd6b729e4041822220d3e648e00d99cac5df86b10dffb77bcccf0688e39",
+      "sha256_actual": "b1baabd6b729e4041822220d3e648e00d99cac5df86b10dffb77bcccf0688e39",
+      "verified": true,
+      "license_files": [
+        "README.md"
+      ]
+    }
+  ]
+}

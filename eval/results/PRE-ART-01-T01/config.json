@@ -1,0 +1,22 @@
+{
+  "run_id": "PRE-ART-01-T01",
+  "started": "2026-11-27T07:02:23+01:00",
+  "git": {
+    "head_commit": "a8aa42a1c2f5cdf5fe8a1646c38a9ae25c95213a",
+    "branch": "eval",
+    "sut_tree_app_src_main": "a65d2557edc145adb9c937f4528639b8c9edb728",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "?? eval/"
+    ]
+  },
+  "codes": [
+    "LFM25-REF",
+    "LFM25-OPT",
+    "QWEN35-REF",
+    "QWEN35-OPT",
+    "GEMMA3-REF",
+    "GEMMA3-OPT"
+  ],
+  "cache_dir": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache"
+}

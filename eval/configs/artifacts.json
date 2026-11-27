@@ -32,7 +32,7 @@
      "file": "gemma-3-270m-it-Q4_K_M.gguf", "bytes": 253115424,
      "sha256": "b1baabd6b729e4041822220d3e648e00d99cac5df86b10dffb77bcccf0688e39",
      "license": "gemma", "require_single_leading_bos": true,
-     "note": "imatrix (unsloth calibration) in OPT only; declared limitation"},
+     "note": "Both GEMMA3 profiles carry quantize.imatrix metadata (unsloth calibration), see results/PRE-ART-01-T01/gguf_metadata.json; LFM25 and QWEN35 carry none"},
     {"code": "JINA5N", "role": "embedding (frozen, D1)", "model": "jinaai/jina-embeddings-v5-text-nano-retrieval", "quant": "IQ4_NL",
      "repo": "jinaai/jina-embeddings-v5-text-nano-retrieval", "revision": "ac5d898c8d382b17167c33e5c8af644a3519b47d",
      "file": "v5-nano-retrieval-IQ4_NL.gguf", "bytes": 152405056,

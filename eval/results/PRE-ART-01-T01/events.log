@@ -1,0 +1,13 @@
+2026-11-27T07:02:24+01:00 download LFM25-REF https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/657e078c94084481950a2d555a941481f715536b/LFM2.5-350M-Q8_0.gguf
+2026-11-27T07:06:19+01:00 verify LFM25-REF bytes=379217632 sha256=be036a757295e550098b85e13f6af2735d0fa73b41e1156a40c7d8e8e32a5766 ok=True
+2026-11-27T07:06:20+01:00 download LFM25-OPT https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/657e078c94084481950a2d555a941481f715536b/LFM2.5-350M-Q4_K_M.gguf
+2026-11-27T07:09:12+01:00 verify LFM25-OPT bytes=229312224 sha256=7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4 ok=True
+2026-11-27T07:09:13+01:00 download QWEN35-REF https://huggingface.co/lmstudio-community/Qwen3.5-0.8B-GGUF/resolve/26bab2c9369648924251c0ebb3dae012f5147707/Qwen3.5-0.8B-Q8_0.gguf
+2026-11-27T07:14:42+01:00 verify QWEN35-REF bytes=811843040 sha256=091d8deba394f428b67aa42c100ee145fcbecac5a79621935d3655016ca737e5 ok=True
+2026-11-27T07:14:43+01:00 download QWEN35-OPT https://huggingface.co/lmstudio-community/Qwen3.5-0.8B-GGUF/resolve/26bab2c9369648924251c0ebb3dae012f5147707/Qwen3.5-0.8B-Q4_K_M.gguf
+2026-11-27T07:19:25+01:00 verify QWEN35-OPT bytes=527502816 sha256=f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec ok=True
+2026-11-27T07:19:26+01:00 download GEMMA3-REF https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/c90975dbd40c0c7b275fefaae758c3415c906238/gemma-3-270m-it-Q8_0.gguf
+2026-11-27T07:20:31+01:00 verify GEMMA3-REF bytes=291546144 sha256=d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698 ok=True
+2026-11-27T07:20:32+01:00 download GEMMA3-OPT https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/c90975dbd40c0c7b275fefaae758c3415c906238/gemma-3-270m-it-Q4_K_M.gguf
+2026-11-27T07:21:23+01:00 verify GEMMA3-OPT bytes=253115424 sha256=b1baabd6b729e4041822220d3e648e00d99cac5df86b10dffb77bcccf0688e39 ok=True
+2026-11-27T07:34:31+01:00 gguf_inspect done
