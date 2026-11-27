@@ -217,7 +217,12 @@ std::string format(Owner & value, const std::string & system, const std::vector<
         tmpl, messages.data(), messages.size(), true, result.data(), static_cast<int>(result.size())
     );
     if (count != needed) throw std::runtime_error("Chat template size changed");
-    return std::string(result.data(), static_cast<size_t>(count));
+    std::string prompt(result.data(), static_cast<size_t>(count));
+    char architecture[32]{};
+    llama_model_meta_val_str(value.model.get(), "general.architecture", architecture, sizeof(architecture));
+    // Qwen3.5 non-thinking mode, as rendered by the model's own chat template (enable_thinking=false).
+    if (std::string(architecture) == "qwen35") prompt += "<think>\n\n</think>\n\n";
+    return prompt;
 }
 
 std::vector<llama_token> tokenize(const llama_vocab * vocab, const std::string & prompt, bool parse_special = true) {
