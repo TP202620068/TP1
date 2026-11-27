@@ -28,6 +28,16 @@ SETTINGS = [
     ("secure", "location_mode"),
 ]
 TEMP_RE = re.compile(r"Temperature\{([^}]*)\}")
+# Samsung keys observed in the SMK-SETUP-D8-01-T01 settings dump (not guessed). Stored raw: their meaning is
+# not confirmed (e.g. refresh_rate_mode, restricted_device_performance), so they are never interpreted here.
+SAMSUNG_OBSERVED = [
+    ("global", "protect_battery"), ("global", "battery_protection_default_value"), ("global", "ram_expand_size"),
+    ("global", "restricted_device_performance"), ("global", "sem_enhanced_cpu_responsiveness"),
+    ("global", "sem_power_mode_refresh_rate"), ("global", "ota_disable_automatic_update"),
+    ("global", "galaxy_system_update_use_wifi_only"), ("global", "auto_omc_update"),
+    ("system", "adaptive_fast_charging"), ("system", "super_fast_charging"), ("system", "wireless_fast_charging"),
+    ("secure", "refresh_rate_mode"), ("secure", "screen_extra_brightness"),
+]
 
 
 def battery() -> dict:
@@ -98,14 +108,35 @@ def dump_settings(run: Path, label: str) -> list[str]:
     return names
 
 
-def main(run_id: str, label: str = "start", settings_dump: bool = False) -> int:
+def observed_from_dump(run: Path, label: str) -> dict:
+    """Allowlisted keys from the local dump plus the dump files' SHA-256. The dump itself is not versioned
+    (eval/.gitignore): it holds personal data (device and account names, android_id, Bluetooth MAC)."""
+    values, files = {}, {}
+    for ns in ("system", "global", "secure"):
+        rel = f"raw/settings_{label}_{ns}.txt"
+        path = run / rel
+        files[rel] = c.sha256_file(path)
+        pairs = dict(line.split("=", 1) for line in path.read_text(encoding="utf-8").splitlines() if "=" in line)
+        for kns, key in SAMSUNG_OBSERVED:
+            if kns == ns:
+                values[f"{ns}.{key}"] = pairs.get(key)
+    return {"note": "raw values; meaning not confirmed; null = key absent", "values": values,
+            "dump_sha256": files}
+
+
+def main(run_id: str, label: str = "start", settings_dump: bool = False, extract_only: bool = False) -> int:
     run = c.run_dir(run_id)
     path = run / "environment.json"
     env = c.load_json(path) if path.exists() else {"run_id": run_id, "device_id": "D8-01", "snapshots": []}
-    snap = {"label": label, **snapshot()}
-    if settings_dump:
-        snap["settings_dump"] = dump_settings(run, label)
-    env["snapshots"].append(snap)
+    if extract_only:  # no adb: add the extract to an existing snapshot taken with --settings-dump
+        snap = next(s for s in env["snapshots"] if s["label"] == label and "settings_dump" in s)
+        snap["samsung_settings_observed"] = observed_from_dump(run, label)
+    else:
+        snap = {"label": label, **snapshot()}
+        if settings_dump:
+            snap["settings_dump"] = dump_settings(run, label)
+            snap["samsung_settings_observed"] = observed_from_dump(run, label)
+        env["snapshots"].append(snap)
     c.write_json(path, env)
     print(snap)
     return 0
@@ -113,7 +144,8 @@ def main(run_id: str, label: str = "start", settings_dump: bool = False) -> int:
 
 if __name__ == "__main__":
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
-    unknown = flags - {"--settings-dump"}
+    unknown = flags - {"--settings-dump", "--extract-from-dump"}
     if unknown:
         sys.exit(f"unknown flags: {sorted(unknown)}")
-    sys.exit(main(*[a for a in sys.argv[1:] if not a.startswith("--")], settings_dump="--settings-dump" in flags))
+    sys.exit(main(*[a for a in sys.argv[1:] if not a.startswith("--")], settings_dump="--settings-dump" in flags,
+                  extract_only="--extract-from-dump" in flags))

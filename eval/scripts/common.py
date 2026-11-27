@@ -74,10 +74,15 @@ def log_event(run: Path, message: str) -> None:
         f.write(f"{now_iso()} {message}\n")
 
 
+def unversioned(p: Path) -> bool:
+    """Local-only files (see eval/.gitignore): full settings dumps; their hashes live in environment.json."""
+    return p.parent.name == "raw" and p.name.startswith("settings_") and p.suffix == ".txt"
+
+
 def write_checksums(run: Path) -> None:
     lines = []
     for p in sorted(run.rglob("*")):
-        if p.is_file() and p.name != "checksums.txt":
+        if p.is_file() and p.name != "checksums.txt" and not unversioned(p):
             lines.append(f"{sha256_file(p)}  {p.relative_to(run).as_posix()}")
     (run / "checksums.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
