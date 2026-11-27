@@ -1,6 +1,6 @@
-"""SMK-SLM-<CODE>-D8-01-T01: load and generate with each candidate GGUF profile on the device.
+"""SMK-SLM-<CODE>-D8-01-<TRIAL>: load and generate with each candidate GGUF profile on the device.
 
-Usage: python -I eval/scripts/smk_slm.py [CODE ...]   (default: order in configs/smk_slm.json)
+Usage: python -I eval/scripts/smk_slm.py [--trial T02] [CODE ...]   (default: T01, order in configs/smk_slm.json)
 Requires PRE-ART-01-T01 (verified local GGUF) and installed debug app + test APK.
 Stops after a Qwen profile emits <think> (agreed adjustment 9).
 """
@@ -19,8 +19,8 @@ TEST = "com.example.tp1.eval.SlmSmokeTest"
 STAGING = "/data/local/tmp/tp1-smk"
 
 
-def run_id(code: str) -> str:
-    return f"SMK-SLM-{code}-D8-01-T01"
+def run_id(code: str, trial: str = "T01") -> str:
+    return f"SMK-SLM-{code}-D8-01-{trial}"
 
 
 def wait_for_temperature(reference_c: float, cfg: dict, run: Path) -> dict:
@@ -78,8 +78,11 @@ def metrics(raw: dict) -> dict:
             "system_avail_at_start_mb": (base.get("system_avail_mem_b") or 0) / 2**20}
 
 
-def run_profile(code: str, cfg: dict, arts: dict, verified: dict, reference_c: float | None, session: dict) -> dict:
-    art, rid = arts[code], run_id(code)
+def run_profile(code: str, cfg: dict, arts: dict, verified: dict, reference_c: float | None, session: dict,
+                trial: str = "T01") -> dict:
+    art, rid = arts[code], run_id(code, trial)
+    if (c.RESULTS / rid / "summary.json").exists():
+        raise SystemExit(f"{rid} already exists; use a new --trial")
     run = c.run_dir(rid)
     local = Path(verified[code]["local_path"])
     if c.sha256_file(local) != art["sha256"]:
@@ -119,14 +122,14 @@ def run_profile(code: str, cfg: dict, arts: dict, verified: dict, reference_c: f
     return summary
 
 
-def main(codes: list[str]) -> int:
+def main(codes: list[str], trial: str = "T01") -> int:
     session = c.session_record()
     cfg = c.load_json(c.CONFIGS / "smk_slm.json")
     arts = c.artifacts()
     verified = {a["code"]: a for a in c.load_json(c.RESULTS / "PRE-ART-01-T01" / "artifacts_verified.json")["artifacts"]}
     reference = device_info.battery()["temperature_c"]
     for i, code in enumerate(codes or cfg["order"]):
-        summary = run_profile(code, cfg, arts, verified, reference if i else None, session)
+        summary = run_profile(code, cfg, arts, verified, reference if i else None, session, trial)
         if code.startswith("QWEN35") and summary.get("think_markers_found"):
             print("STOP: Qwen emitted <think>; propose the llama_jni.cpp change before continuing.")
             return 2
@@ -134,4 +137,12 @@ def main(codes: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    argv = sys.argv[1:]
+    trial = "T01"
+    if "--trial" in argv:
+        i = argv.index("--trial")
+        trial = argv[i + 1]
+        del argv[i:i + 2]
+    if not (len(trial) == 3 and trial[0] == "T" and trial[1:].isdigit()):
+        raise SystemExit(f"invalid trial {trial!r}")
+    sys.exit(main(argv, trial))
