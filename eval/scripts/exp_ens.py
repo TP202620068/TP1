@@ -29,7 +29,6 @@ PROVISION = "com.example.tp1.inference.ModelProvisioningTest"
 STAGING = "/data/local/tmp/tp1-ens"
 APKS = {"app": c.REPO / "app/build/outputs/apk/debug/app-debug.apk",
         "test": c.REPO / "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"}
-NOT_PROCESSED = ("ENS10", "ENS11")
 
 
 def run_id(trial: str) -> str:
@@ -211,6 +210,8 @@ def summarize(rid: str, instrumentation_ok: bool | None = None) -> dict:
             norm_errors.append(f"{u}#{f['ordinal']}")
 
     # R1: determinism, exclusions, score reproduction, latency and RAM.
+    # Exclusion uses the observed indexing status, not assumptions about formats (INC-0009, INC-0010).
+    indexed_units = {doc["unit_id"] for doc in docs if doc.get("status") == "indexed"}
     per_query, lat_rows = [], []
     score_errors, excluded_hits = [], []
     for qid in dict.fromkeys(r["query_id"] for r in r1):
@@ -219,8 +220,8 @@ def summarize(rid: str, instrumentation_ok: bool | None = None) -> dict:
         lists = [[(x["document_id"], x["ordinal"], x["score"]) for x in r.get("results", [])] for r in recs]
         for r in measured:
             for x in r.get("results", []):
-                if x.get("unit_id") in NOT_PROCESSED:
-                    excluded_hits.append(f"{qid}:{x['unit_id']}")
+                if x.get("unit_id") not in indexed_units:
+                    excluded_hits.append(f"{qid}:{x.get('unit_id') or x['document_id']}")
         first = recs[0].get("results", [])
         for x in first:
             v = vecs.get((x.get("unit_id"), x["ordinal"]))
@@ -254,16 +255,25 @@ def summarize(rid: str, instrumentation_ok: bool | None = None) -> dict:
         "vectors_unit_norm": not norm_errors,
         "scores_reproduced_from_vectors": not score_errors,
         "identical_topk_across_reps": all(q["identical_topk_across_reps"] for q in per_query),
-        "ens10_ens11_absent_from_r1": not excluded_hits,
+        "only_indexed_documents_in_r1": not excluded_hits,
         "all_queries_complete": all(s == "complete" for q in per_query for s in q["statuses"]),
     }
     summary = {"run_id": rid, "checks": checks,
                "passed": all(v is True or v == "not rechecked" for v in checks.values()),
+               "not_indexed_units": sorted(u["unit_id"] for u in docs if u.get("status") != "indexed"),
                "documents": doc_rows, "duplicate_groups_by_input_sha256": duplicates, "fragments": len(frags),
                "offset_errors": offset_errors, "norm_errors": norm_errors, "score_errors": score_errors,
                "excluded_hits": excluded_hits, "queries": per_query, "latency_rows": lat_rows,
                "latency_ms": {k: agg(k) for k in ("acquire_ms", "model_open_ms", "embed_ms", "model_close_ms", "search_ms", "total_ms")},
                "ram_mb": {k: agg(k) for k in ("vm_hwm_mb", "vm_rss_max_mb")}}
+    previous = run / "summary.json"
+    if previous.exists():
+        # Recomputing never discards an earlier summary: it is kept as summary_v<N>.json.
+        n = 1
+        while (kept := run / f"summary_v{n}.json").exists():
+            n += 1
+        previous.replace(kept)
+        summary["supersedes"] = kept.name
     c.write_json(run / "summary.json", summary)
     c.write_checksums(run)
     return summary
