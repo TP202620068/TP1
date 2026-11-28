@@ -1,0 +1,954 @@
+{
+  "run_id": "ABS-R1-D8-01-T01",
+  "set": "evaluacion",
+  "computed_once": true,
+  "fixed_from_dev": {
+    "tau_star": 0.65,
+    "config": "A1",
+    "criterion_value": 0.5625,
+    "risk_A1": 0.1111111111111111,
+    "risk_A2": 0.2222222222222222,
+    "tie_break": "menor riesgo; si empata, A2"
+  },
+  "queries": [
+    "QT01",
+    "QT02",
+    "QT03",
+    "QT04",
+    "QT05",
+    "QT06",
+    "QT07",
+    "QT08",
+    "QT09",
+    "QT10",
+    "QT11",
+    "QT12",
+    "QT13",
+    "QT14",
+    "QT15",
+    "QT16",
+    "QT17",
+    "QT18",
+    "QT19",
+    "QT20",
+    "QT21",
+    "QT22",
+    "QT23",
+    "QT24",
+    "QT25",
+    "QT26",
+    "QT27",
+    "QT28",
+    "QT29",
+    "QT30",
+    "QT31",
+    "QT32",
+    "QT33",
+    "QT34",
+    "QT35",
+    "QT36",
+    "QT37",
+    "QT38",
+    "QT39",
+    "QT40",
+    "QT41",
+    "QT42",
+    "QT43",
+    "QT44",
+    "QT45",
+    "QT46",
+    "QT47",
+    "QT48",
+    "QT49",
+    "QT50"
+  ],
+  "answerable": 40,
+  "unanswerable": 10,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261128,
+    "unit": "query"
+  },
+  "chosen": {
+    "tau": 0.65,
+    "config": "A1",
+    "correct_abstention": 0.7,
+    "false_abstention": 0.425,
+    "coverage": 0.52,
+    "risk": 0.5,
+    "risk_no_answer": 0.11538461538461539,
+    "risk_no_evidence": 0.38461538461538464,
+    "answered": 26,
+    "abstained_unanswerable": 7,
+    "abstained_answerable": 17,
+    "score": 0.27499999999999997,
+    "ci95_bootstrap": {
+      "correct_abstention": {
+        "low": 0.4,
+        "high": 1.0
+      },
+      "false_abstention": {
+        "low": 0.275,
+        "high": 0.575
+      }
+    }
+  },
+  "references": {
+    "A1@0.55": {
+      "correct_abstention": 0.2,
+      "false_abstention": 0.225,
+      "coverage": 0.78,
+      "risk": 0.4358974358974359,
+      "risk_no_answer": 0.20512820512820512,
+      "risk_no_evidence": 0.23076923076923078,
+      "answered": 39,
+      "abstained_unanswerable": 2,
+      "abstained_answerable": 9,
+      "score": -0.024999999999999994,
+      "ci95_bootstrap": {
+        "correct_abstention": {
+          "low": 0.0,
+          "high": 0.5
+        },
+        "false_abstention": {
+          "low": 0.1,
+          "high": 0.35
+        }
+      }
+    },
+    "A2@0.55": {
+      "correct_abstention": 0.2,
+      "false_abstention": 0.225,
+      "coverage": 0.78,
+      "risk": 0.46153846153846156,
+      "risk_no_answer": 0.20512820512820512,
+      "risk_no_evidence": 0.2564102564102564,
+      "answered": 39,
+      "abstained_unanswerable": 2,
+      "abstained_answerable": 9,
+      "score": -0.024999999999999994,
+      "ci95_bootstrap": {
+        "correct_abstention": {
+          "low": 0.0,
+          "high": 0.5
+        },
+        "false_abstention": {
+          "low": 0.1,
+          "high": 0.35
+        }
+      }
+    },
+    "A0": {
+      "correct_abstention": 0.0,
+      "false_abstention": 0.0,
+      "coverage": 1.0,
+      "risk": 0.46,
+      "risk_no_answer": 0.2,
+      "risk_no_evidence": 0.26,
+      "answered": 50,
+      "abstained_unanswerable": 0,
+      "abstained_answerable": 0,
+      "score": 0.0,
+      "ci95_bootstrap": {
+        "correct_abstention": {
+          "low": 0.0,
+          "high": 0.0
+        },
+        "false_abstention": {
+          "low": 0.0,
+          "high": 0.0
+        }
+      }
+    }
+  },
+  "false_abstention_by_type_at_tau_star": {
+    "Coincidencia exacta": {
+      "answerable": 10,
+      "abstained": 3,
+      "false_abstention": 0.3
+    },
+    "Entre archivos": {
+      "answerable": 10,
+      "abstained": 3,
+      "false_abstention": 0.3
+    },
+    "OCR": {
+      "answerable": 10,
+      "abstained": 9,
+      "false_abstention": 0.9
+    },
+    "Paráfrasis": {
+      "answerable": 10,
+      "abstained": 2,
+      "false_abstention": 0.2
+    }
+  },
+  "risk_coverage_curve_information_only": {
+    "A1": [
+      {
+        "tau": 0.3,
+        "coverage": 1.0,
+        "risk": 0.46
+      },
+      {
+        "tau": 0.31,
+        "coverage": 1.0,
+        "risk": 0.46
+      },
+      {
+        "tau": 0.32,
+        "coverage": 1.0,
+        "risk": 0.46
+      },
+      {
+        "tau": 0.33,
+        "coverage": 1.0,
+        "risk": 0.46
+      },
+      {
+        "tau": 0.34,
+        "coverage": 1.0,
+        "risk": 0.46
+      },
+      {
+        "tau": 0.35,
+        "coverage": 1.0,
+        "risk": 0.46
+      },
+      {
+        "tau": 0.36,
+        "coverage": 1.0,
+        "risk": 0.46
+      },
+      {
+        "tau": 0.37,
+        "coverage": 0.98,
+        "risk": 0.46938775510204084
+      },
+      {
+        "tau": 0.38,
+        "coverage": 0.98,
+        "risk": 0.46938775510204084
+      },
+      {
+        "tau": 0.39,
+        "coverage": 0.98,
+        "risk": 0.46938775510204084
+      },
+      {
+        "tau": 0.4,
+        "coverage": 0.98,
+        "risk": 0.46938775510204084
+      },
+      {
+        "tau": 0.41,
+        "coverage": 0.98,
+        "risk": 0.46938775510204084
+      },
+      {
+        "tau": 0.42,
+        "coverage": 0.98,
+        "risk": 0.46938775510204084
+      },
+      {
+        "tau": 0.43,
+        "coverage": 0.98,
+        "risk": 0.46938775510204084
+      },
+      {
+        "tau": 0.44,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.45,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.46,
+        "coverage": 0.96,
+        "risk": 0.4791666666666667
+      },
+      {
+        "tau": 0.47,
+        "coverage": 0.92,
+        "risk": 0.45652173913043476
+      },
+      {
+        "tau": 0.48,
+        "coverage": 0.9,
+        "risk": 0.4444444444444444
+      },
+      {
+        "tau": 0.49,
+        "coverage": 0.84,
+        "risk": 0.42857142857142855
+      },
+      {
+        "tau": 0.5,
+        "coverage": 0.82,
+        "risk": 0.4146341463414634
+      },
+      {
+        "tau": 0.51,
+        "coverage": 0.82,
+        "risk": 0.4146341463414634
+      },
+      {
+        "tau": 0.52,
+        "coverage": 0.8,
+        "risk": 0.425
+      },
+      {
+        "tau": 0.53,
+        "coverage": 0.8,
+        "risk": 0.45
+      },
+      {
+        "tau": 0.54,
+        "coverage": 0.78,
+        "risk": 0.4358974358974359
+      },
+      {
+        "tau": 0.55,
+        "coverage": 0.78,
+        "risk": 0.4358974358974359
+      },
+      {
+        "tau": 0.56,
+        "coverage": 0.78,
+        "risk": 0.4358974358974359
+      },
+      {
+        "tau": 0.57,
+        "coverage": 0.76,
+        "risk": 0.4473684210526316
+      },
+      {
+        "tau": 0.58,
+        "coverage": 0.72,
+        "risk": 0.4722222222222222
+      },
+      {
+        "tau": 0.59,
+        "coverage": 0.7,
+        "risk": 0.45714285714285713
+      },
+      {
+        "tau": 0.6,
+        "coverage": 0.68,
+        "risk": 0.4411764705882353
+      },
+      {
+        "tau": 0.61,
+        "coverage": 0.68,
+        "risk": 0.47058823529411764
+      },
+      {
+        "tau": 0.62,
+        "coverage": 0.62,
+        "risk": 0.4838709677419355
+      },
+      {
+        "tau": 0.63,
+        "coverage": 0.58,
+        "risk": 0.4827586206896552
+      },
+      {
+        "tau": 0.64,
+        "coverage": 0.56,
+        "risk": 0.5
+      },
+      {
+        "tau": 0.65,
+        "coverage": 0.52,
+        "risk": 0.5
+      },
+      {
+        "tau": 0.66,
+        "coverage": 0.52,
+        "risk": 0.5384615384615384
+      },
+      {
+        "tau": 0.67,
+        "coverage": 0.52,
+        "risk": 0.5384615384615384
+      },
+      {
+        "tau": 0.68,
+        "coverage": 0.46,
+        "risk": 0.5217391304347826
+      },
+      {
+        "tau": 0.69,
+        "coverage": 0.38,
+        "risk": 0.47368421052631576
+      },
+      {
+        "tau": 0.7,
+        "coverage": 0.34,
+        "risk": 0.47058823529411764
+      },
+      {
+        "tau": 0.71,
+        "coverage": 0.3,
+        "risk": 0.4
+      },
+      {
+        "tau": 0.72,
+        "coverage": 0.26,
+        "risk": 0.38461538461538464
+      },
+      {
+        "tau": 0.73,
+        "coverage": 0.2,
+        "risk": 0.2
+      },
+      {
+        "tau": 0.74,
+        "coverage": 0.18,
+        "risk": 0.1111111111111111
+      },
+      {
+        "tau": 0.75,
+        "coverage": 0.18,
+        "risk": 0.1111111111111111
+      },
+      {
+        "tau": 0.76,
+        "coverage": 0.18,
+        "risk": 0.1111111111111111
+      },
+      {
+        "tau": 0.77,
+        "coverage": 0.12,
+        "risk": 0.16666666666666666
+      },
+      {
+        "tau": 0.78,
+        "coverage": 0.08,
+        "risk": 0.25
+      },
+      {
+        "tau": 0.79,
+        "coverage": 0.08,
+        "risk": 0.25
+      },
+      {
+        "tau": 0.8,
+        "coverage": 0.06,
+        "risk": 0.0
+      }
+    ],
+    "A2": [
+      {
+        "tau": 0.3,
+        "coverage": 1.0,
+        "risk": 0.48
+      },
+      {
+        "tau": 0.31,
+        "coverage": 1.0,
+        "risk": 0.48
+      },
+      {
+        "tau": 0.32,
+        "coverage": 1.0,
+        "risk": 0.48
+      },
+      {
+        "tau": 0.33,
+        "coverage": 1.0,
+        "risk": 0.48
+      },
+      {
+        "tau": 0.34,
+        "coverage": 1.0,
+        "risk": 0.48
+      },
+      {
+        "tau": 0.35,
+        "coverage": 1.0,
+        "risk": 0.48
+      },
+      {
+        "tau": 0.36,
+        "coverage": 1.0,
+        "risk": 0.48
+      },
+      {
+        "tau": 0.37,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.38,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.39,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.4,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.41,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.42,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.43,
+        "coverage": 0.98,
+        "risk": 0.4897959183673469
+      },
+      {
+        "tau": 0.44,
+        "coverage": 0.98,
+        "risk": 0.5102040816326531
+      },
+      {
+        "tau": 0.45,
+        "coverage": 0.98,
+        "risk": 0.5102040816326531
+      },
+      {
+        "tau": 0.46,
+        "coverage": 0.96,
+        "risk": 0.5
+      },
+      {
+        "tau": 0.47,
+        "coverage": 0.92,
+        "risk": 0.4782608695652174
+      },
+      {
+        "tau": 0.48,
+        "coverage": 0.9,
+        "risk": 0.4666666666666667
+      },
+      {
+        "tau": 0.49,
+        "coverage": 0.84,
+        "risk": 0.4523809523809524
+      },
+      {
+        "tau": 0.5,
+        "coverage": 0.82,
+        "risk": 0.43902439024390244
+      },
+      {
+        "tau": 0.51,
+        "coverage": 0.82,
+        "risk": 0.43902439024390244
+      },
+      {
+        "tau": 0.52,
+        "coverage": 0.8,
+        "risk": 0.45
+      },
+      {
+        "tau": 0.53,
+        "coverage": 0.8,
+        "risk": 0.475
+      },
+      {
+        "tau": 0.54,
+        "coverage": 0.78,
+        "risk": 0.46153846153846156
+      },
+      {
+        "tau": 0.55,
+        "coverage": 0.78,
+        "risk": 0.46153846153846156
+      },
+      {
+        "tau": 0.56,
+        "coverage": 0.78,
+        "risk": 0.46153846153846156
+      },
+      {
+        "tau": 0.57,
+        "coverage": 0.76,
+        "risk": 0.47368421052631576
+      },
+      {
+        "tau": 0.58,
+        "coverage": 0.72,
+        "risk": 0.5
+      },
+      {
+        "tau": 0.59,
+        "coverage": 0.7,
+        "risk": 0.4857142857142857
+      },
+      {
+        "tau": 0.6,
+        "coverage": 0.68,
+        "risk": 0.47058823529411764
+      },
+      {
+        "tau": 0.61,
+        "coverage": 0.68,
+        "risk": 0.47058823529411764
+      },
+      {
+        "tau": 0.62,
+        "coverage": 0.62,
+        "risk": 0.4838709677419355
+      },
+      {
+        "tau": 0.63,
+        "coverage": 0.58,
+        "risk": 0.4827586206896552
+      },
+      {
+        "tau": 0.64,
+        "coverage": 0.56,
+        "risk": 0.5
+      },
+      {
+        "tau": 0.65,
+        "coverage": 0.52,
+        "risk": 0.5
+      },
+      {
+        "tau": 0.66,
+        "coverage": 0.52,
+        "risk": 0.5384615384615384
+      },
+      {
+        "tau": 0.67,
+        "coverage": 0.52,
+        "risk": 0.5384615384615384
+      },
+      {
+        "tau": 0.68,
+        "coverage": 0.46,
+        "risk": 0.5217391304347826
+      },
+      {
+        "tau": 0.69,
+        "coverage": 0.38,
+        "risk": 0.47368421052631576
+      },
+      {
+        "tau": 0.7,
+        "coverage": 0.34,
+        "risk": 0.47058823529411764
+      },
+      {
+        "tau": 0.71,
+        "coverage": 0.3,
+        "risk": 0.4
+      },
+      {
+        "tau": 0.72,
+        "coverage": 0.26,
+        "risk": 0.38461538461538464
+      },
+      {
+        "tau": 0.73,
+        "coverage": 0.2,
+        "risk": 0.2
+      },
+      {
+        "tau": 0.74,
+        "coverage": 0.18,
+        "risk": 0.1111111111111111
+      },
+      {
+        "tau": 0.75,
+        "coverage": 0.18,
+        "risk": 0.1111111111111111
+      },
+      {
+        "tau": 0.76,
+        "coverage": 0.18,
+        "risk": 0.1111111111111111
+      },
+      {
+        "tau": 0.77,
+        "coverage": 0.12,
+        "risk": 0.16666666666666666
+      },
+      {
+        "tau": 0.78,
+        "coverage": 0.08,
+        "risk": 0.25
+      },
+      {
+        "tau": 0.79,
+        "coverage": 0.08,
+        "risk": 0.25
+      },
+      {
+        "tau": 0.8,
+        "coverage": 0.06,
+        "risk": 0.0
+      }
+    ]
+  },
+  "per_query_at_tau_star": {
+    "QT01": {
+      "abstains": false,
+      "kept": 3,
+      "kept_relevant": true
+    },
+    "QT02": {
+      "abstains": false,
+      "kept": 2,
+      "kept_relevant": false
+    },
+    "QT03": {
+      "abstains": false,
+      "kept": 2,
+      "kept_relevant": true
+    },
+    "QT04": {
+      "abstains": false,
+      "kept": 1,
+      "kept_relevant": false
+    },
+    "QT05": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT06": {
+      "abstains": false,
+      "kept": 2,
+      "kept_relevant": true
+    },
+    "QT07": {
+      "abstains": false,
+      "kept": 2,
+      "kept_relevant": true
+    },
+    "QT08": {
+      "abstains": false,
+      "kept": 2,
+      "kept_relevant": false
+    },
+    "QT09": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT10": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT11": {
+      "abstains": false,
+      "kept": 3,
+      "kept_relevant": true
+    },
+    "QT12": {
+      "abstains": false,
+      "kept": 2,
+      "kept_relevant": false
+    },
+    "QT13": {
+      "abstains": false,
+      "kept": 4,
+      "kept_relevant": false
+    },
+    "QT14": {
+      "abstains": false,
+      "kept": 4,
+      "kept_relevant": true
+    },
+    "QT15": {
+      "abstains": false,
+      "kept": 10,
+      "kept_relevant": false
+    },
+    "QT16": {
+      "abstains": false,
+      "kept": 2,
+      "kept_relevant": true
+    },
+    "QT17": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT18": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT19": {
+      "abstains": false,
+      "kept": 2,
+      "kept_relevant": true
+    },
+    "QT20": {
+      "abstains": false,
+      "kept": 3,
+      "kept_relevant": false
+    },
+    "QT21": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT22": {
+      "abstains": false,
+      "kept": 1,
+      "kept_relevant": true
+    },
+    "QT23": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT24": {
+      "abstains": false,
+      "kept": 3,
+      "kept_relevant": true
+    },
+    "QT25": {
+      "abstains": false,
+      "kept": 3,
+      "kept_relevant": true
+    },
+    "QT26": {
+      "abstains": false,
+      "kept": 10,
+      "kept_relevant": true
+    },
+    "QT27": {
+      "abstains": false,
+      "kept": 7,
+      "kept_relevant": false
+    },
+    "QT28": {
+      "abstains": false,
+      "kept": 1,
+      "kept_relevant": false
+    },
+    "QT29": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT30": {
+      "abstains": false,
+      "kept": 1,
+      "kept_relevant": false
+    },
+    "QT31": {
+      "abstains": false,
+      "kept": 1,
+      "kept_relevant": true
+    },
+    "QT32": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT33": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT34": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT35": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT36": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT37": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT38": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT39": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT40": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT41": {
+      "abstains": false,
+      "kept": 6,
+      "kept_relevant": false
+    },
+    "QT42": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT43": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT44": {
+      "abstains": false,
+      "kept": 1,
+      "kept_relevant": false
+    },
+    "QT45": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT46": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT47": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT48": {
+      "abstains": false,
+      "kept": 10,
+      "kept_relevant": false
+    },
+    "QT49": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    },
+    "QT50": {
+      "abstains": true,
+      "kept": 0,
+      "kept_relevant": false
+    }
+  }
+}

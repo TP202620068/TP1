@@ -1,0 +1,46 @@
+{
+  "run_id": "ABS-R1-D8-01-T01",
+  "phase": "T4",
+  "decision": "D9",
+  "source_ranking": "REC-R1-D8-01-R01",
+  "qrels_sha256": "a9b537a88671bf6b4b2ddfc6a645a602c733edfdbab625c79ca396c4801cef34",
+  "queries": {
+    "file": "Corpus/consultas_p100.csv",
+    "sha256": "7c4a842174f54f8fd7d400ea6436158d12ee5a5789650c1a00eadf6d478a75f5"
+  },
+  "rule": {
+    "file": "app/src/main/java/com/example/tp1/indexing/RetrievalPolicy.kt",
+    "lines": "10-25",
+    "rag_chunks": 10,
+    "elbow_gap": 0.1,
+    "app_tau": 0.55,
+    "abstention": "empty selection (ChatViewModel.kt:207-210)",
+    "not_reproduced": "abstention when no passage fits the SLM context budget (ChatViewModel.kt:220-226), T5"
+  },
+  "taus": [
+    0.3,
+    0.8,
+    0.01
+  ],
+  "metrics": {
+    "correct_abstention": "abstained unanswerable / unanswerable",
+    "false_abstention": "abstained answerable / answerable",
+    "coverage": "answered / total",
+    "risk": "answered that are unanswerable or keep no relevant fragment / answered",
+    "risk_no_answer": "answered unanswerable / answered",
+    "risk_no_evidence": "answered answerable without a relevant kept fragment / answered"
+  },
+  "criterion": "max correct_abstention - false_abstention on development; ties -> lowest tau; A1 vs A2: lower risk, then A2",
+  "guard": "no automatic tau* if the best value is <= 0, or reached only at the lowest tau without any abstention",
+  "git": {
+    "head_commit": "3d5587f5cfac9a5eb8ee2ebdf7d6bf9a605d5f62",
+    "branch": "eval",
+    "sut_tree_app_src_main": "3fe173f1cba61d5e66e191ce28b25fe0b3d1b67e",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "?? app/src/test/java/com/example/tp1/indexing/RetrievalPolicyParityTest.kt",
+      "?? app/src/test/resources/",
+      "?? eval/scripts/abstention.py"
+    ]
+  }
+}
