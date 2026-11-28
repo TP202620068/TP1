@@ -173,6 +173,8 @@ def summarize(rid: str, instrumentation_ok: bool | None = None) -> dict:
     run = c.RESULTS / rid
     raw = run / "raw"
     cfg = c.load_json(run / "config.json")
+    if instrumentation_ok is None and (run / "instrumentation.txt").exists():
+        instrumentation_ok = d.instrument_ok((run / "instrumentation.txt").read_text(encoding="utf-8"))
     docs = c.load_json(raw / "documents.json")["documents"]
     frags = c.load_json(raw / "fragments.json")["fragments"]
     vecs = {(v["unit_id"], v["ordinal"]): v["vector"] for v in c.load_json(raw / "vectors.json")["vectors"]}
