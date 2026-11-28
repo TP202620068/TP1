@@ -96,8 +96,12 @@ internal class DocumentExtractor(
                     // Cancellation cannot interrupt this synchronous call. Keep the permit and files until it returns.
                     val result = convert(input, hint, output, limits)
                     operationContext.ensureActive()
-                    if (result.code != "ok") throw ExtractionFailure(result.code, result.detail, result.format, result.ocrPages, result.pageCount)
-                    readMarkdown(output, result)
+                    if (result.code == "unsupported" && result.format == null && isPlainText(hint, metadata.mimeType)) {
+                        plainTextMarkdown(localStorage { input.readBytes() }, limits.outputBytes)
+                    } else {
+                        if (result.code != "ok") throw ExtractionFailure(result.code, result.detail, result.format, result.ocrPages, result.pageCount)
+                        readMarkdown(output, result)
+                    }
                 }
                 operationContext.ensureActive()
                 ExtractionWork.checkCurrent(context, ticket)

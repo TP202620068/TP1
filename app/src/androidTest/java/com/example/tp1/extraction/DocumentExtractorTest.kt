@@ -275,6 +275,42 @@ class DocumentExtractorTest {
         assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
     }
 
+    @Test fun plainTextFallsBackOnlyAfterAnyDocAndKeepsBytesUnchanged() = runBlocking<Unit> {
+        val extractor = DocumentExtractor(context)
+        val text = "Línea uno — Español 日本語\r\n# no es título\nNOAA maneja muchas especies de peces\n"
+        val bytes = text.toByteArray(Charsets.UTF_8)
+        for ((name, mime) in listOf("nota.txt" to "text/plain", "suffixless" to "text/plain", "nota.txt" to null)) {
+            configure(bytes, name, mime)
+            val extracted = extractor.extract(source, entry)
+            assertEquals(text, extracted.markdown)
+            assertEquals(MessageDigest.getInstance("SHA-256").digest(bytes).hex(), extracted.inputSha256)
+            assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
+        }
+        configure(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + bytes, "bom.txt", "text/plain")
+        assertEquals(text, extractor.extract(source, entry).markdown)
+        val pdf = PdfDocument()
+        val pdfBytes = try {
+            val page = pdf.startPage(PdfDocument.PageInfo.Builder(300, 300, 1).create())
+            page.canvas.drawText("TP1 signature wins", 20f, 50f, Paint().apply { textSize = 16f })
+            pdf.finishPage(page)
+            ByteArrayOutputStream().use { stream -> pdf.writeTo(stream); stream.toByteArray() }
+        } finally { pdf.close() }
+        configure(pdfBytes, "falso.txt", "text/plain")
+        assertTrue(extractor.extract(source, entry).markdown.contains("TP1 signature wins"))
+        configure(bytes, "datos.log", "text/plain")
+        assertEquals("unsupported", failure { extractor.extract(source, entry) }.code)
+        assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
+    }
+
+    @Test fun plainTextWithInvalidUtf8IsAnEncodingFailureAndLeavesNoFiles() = runBlocking<Unit> {
+        val extractor = DocumentExtractor(context)
+        configure("Informaci".toByteArray() + byteArrayOf(0xF3.toByte()) + "n".toByteArray(), "latin1.txt", "text/plain")
+        assertEquals(TEXT_ENCODING, failure { extractor.extract(source, entry) }.code)
+        configure("a".toByteArray() + byteArrayOf(0) + "b".toByteArray(), "nul.txt", "text/plain")
+        assertEquals(TEXT_ENCODING, failure { extractor.extract(source, entry) }.code)
+        assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
+    }
+
     @Test fun nativeMixedPdfRequiresOcrWithOneBasedPageNumbers() = runBlocking<Unit> {
         val pdf = PdfDocument()
         val scan = Bitmap.createBitmap(300, 300, Bitmap.Config.ARGB_8888)
