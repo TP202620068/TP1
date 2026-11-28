@@ -1,0 +1,1003 @@
+{
+  "run_id": "GEN-F1-D8-01-R01",
+  "definition": "per generated answerable query: included documents that are expected documents (T3 qrels, document level) / included documents; mean over those queries",
+  "note": "the app's cited documents are the documents of the included fragments (PreparedChatRequest.documents); the model emits no citations of its own",
+  "identical_across_profiles": true,
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261128,
+    "unit": "query"
+  },
+  "profiles": {
+    "LFM25-REF": {
+      "n": 31,
+      "mean": 0.6415770609318997,
+      "ci95_bootstrap": {
+        "low": 0.5039426523297491,
+        "high": 0.7782258064516129
+      },
+      "per_query": {
+        "QT01": {
+          "cited_documents": 4,
+          "expected_cited": 1,
+          "accuracy": 0.25
+        },
+        "QT02": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT03": {
+          "cited_documents": 6,
+          "expected_cited": 1,
+          "accuracy": 0.16666666666666666
+        },
+        "QT04": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT05": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT06": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT07": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT08": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT09": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT10": {
+          "cited_documents": 1,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        },
+        "QT11": {
+          "cited_documents": 9,
+          "expected_cited": 2,
+          "accuracy": 0.2222222222222222
+        },
+        "QT12": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT13": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT14": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT15": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT16": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT17": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT19": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT20": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT21": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT22": {
+          "cited_documents": 4,
+          "expected_cited": 2,
+          "accuracy": 0.5
+        },
+        "QT23": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT24": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT25": {
+          "cited_documents": 5,
+          "expected_cited": 3,
+          "accuracy": 0.6
+        },
+        "QT26": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT27": {
+          "cited_documents": 6,
+          "expected_cited": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "QT28": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT30": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT31": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT32": {
+          "cited_documents": 2,
+          "expected_cited": 1,
+          "accuracy": 0.5
+        },
+        "QT36": {
+          "cited_documents": 2,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "QWEN35-OPT": {
+      "n": 31,
+      "mean": 0.6415770609318997,
+      "ci95_bootstrap": {
+        "low": 0.5039426523297491,
+        "high": 0.7782258064516129
+      },
+      "per_query": {
+        "QT01": {
+          "cited_documents": 4,
+          "expected_cited": 1,
+          "accuracy": 0.25
+        },
+        "QT02": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT03": {
+          "cited_documents": 6,
+          "expected_cited": 1,
+          "accuracy": 0.16666666666666666
+        },
+        "QT04": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT05": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT06": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT07": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT08": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT09": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT10": {
+          "cited_documents": 1,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        },
+        "QT11": {
+          "cited_documents": 9,
+          "expected_cited": 2,
+          "accuracy": 0.2222222222222222
+        },
+        "QT12": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT13": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT14": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT15": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT16": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT17": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT19": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT20": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT21": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT22": {
+          "cited_documents": 4,
+          "expected_cited": 2,
+          "accuracy": 0.5
+        },
+        "QT23": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT24": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT25": {
+          "cited_documents": 5,
+          "expected_cited": 3,
+          "accuracy": 0.6
+        },
+        "QT26": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT27": {
+          "cited_documents": 6,
+          "expected_cited": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "QT28": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT30": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT31": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT32": {
+          "cited_documents": 2,
+          "expected_cited": 1,
+          "accuracy": 0.5
+        },
+        "QT36": {
+          "cited_documents": 2,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "GEMMA3-REF": {
+      "n": 31,
+      "mean": 0.6415770609318997,
+      "ci95_bootstrap": {
+        "low": 0.5039426523297491,
+        "high": 0.7782258064516129
+      },
+      "per_query": {
+        "QT01": {
+          "cited_documents": 4,
+          "expected_cited": 1,
+          "accuracy": 0.25
+        },
+        "QT02": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT03": {
+          "cited_documents": 6,
+          "expected_cited": 1,
+          "accuracy": 0.16666666666666666
+        },
+        "QT04": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT05": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT06": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT07": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT08": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT09": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT10": {
+          "cited_documents": 1,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        },
+        "QT11": {
+          "cited_documents": 9,
+          "expected_cited": 2,
+          "accuracy": 0.2222222222222222
+        },
+        "QT12": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT13": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT14": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT15": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT16": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT17": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT19": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT20": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT21": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT22": {
+          "cited_documents": 4,
+          "expected_cited": 2,
+          "accuracy": 0.5
+        },
+        "QT23": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT24": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT25": {
+          "cited_documents": 5,
+          "expected_cited": 3,
+          "accuracy": 0.6
+        },
+        "QT26": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT27": {
+          "cited_documents": 6,
+          "expected_cited": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "QT28": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT30": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT31": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT32": {
+          "cited_documents": 2,
+          "expected_cited": 1,
+          "accuracy": 0.5
+        },
+        "QT36": {
+          "cited_documents": 2,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "LFM25-OPT": {
+      "n": 31,
+      "mean": 0.6415770609318997,
+      "ci95_bootstrap": {
+        "low": 0.5039426523297491,
+        "high": 0.7782258064516129
+      },
+      "per_query": {
+        "QT01": {
+          "cited_documents": 4,
+          "expected_cited": 1,
+          "accuracy": 0.25
+        },
+        "QT02": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT03": {
+          "cited_documents": 6,
+          "expected_cited": 1,
+          "accuracy": 0.16666666666666666
+        },
+        "QT04": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT05": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT06": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT07": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT08": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT09": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT10": {
+          "cited_documents": 1,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        },
+        "QT11": {
+          "cited_documents": 9,
+          "expected_cited": 2,
+          "accuracy": 0.2222222222222222
+        },
+        "QT12": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT13": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT14": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT15": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT16": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT17": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT19": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT20": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT21": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT22": {
+          "cited_documents": 4,
+          "expected_cited": 2,
+          "accuracy": 0.5
+        },
+        "QT23": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT24": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT25": {
+          "cited_documents": 5,
+          "expected_cited": 3,
+          "accuracy": 0.6
+        },
+        "QT26": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT27": {
+          "cited_documents": 6,
+          "expected_cited": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "QT28": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT30": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT31": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT32": {
+          "cited_documents": 2,
+          "expected_cited": 1,
+          "accuracy": 0.5
+        },
+        "QT36": {
+          "cited_documents": 2,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "QWEN35-REF": {
+      "n": 31,
+      "mean": 0.6415770609318997,
+      "ci95_bootstrap": {
+        "low": 0.5039426523297491,
+        "high": 0.7782258064516129
+      },
+      "per_query": {
+        "QT01": {
+          "cited_documents": 4,
+          "expected_cited": 1,
+          "accuracy": 0.25
+        },
+        "QT02": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT03": {
+          "cited_documents": 6,
+          "expected_cited": 1,
+          "accuracy": 0.16666666666666666
+        },
+        "QT04": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT05": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT06": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT07": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT08": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT09": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT10": {
+          "cited_documents": 1,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        },
+        "QT11": {
+          "cited_documents": 9,
+          "expected_cited": 2,
+          "accuracy": 0.2222222222222222
+        },
+        "QT12": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT13": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT14": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT15": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT16": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT17": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT19": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT20": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT21": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT22": {
+          "cited_documents": 4,
+          "expected_cited": 2,
+          "accuracy": 0.5
+        },
+        "QT23": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT24": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT25": {
+          "cited_documents": 5,
+          "expected_cited": 3,
+          "accuracy": 0.6
+        },
+        "QT26": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT27": {
+          "cited_documents": 6,
+          "expected_cited": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "QT28": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT30": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT31": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT32": {
+          "cited_documents": 2,
+          "expected_cited": 1,
+          "accuracy": 0.5
+        },
+        "QT36": {
+          "cited_documents": 2,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "GEMMA3-OPT": {
+      "n": 31,
+      "mean": 0.6415770609318997,
+      "ci95_bootstrap": {
+        "low": 0.5039426523297491,
+        "high": 0.7782258064516129
+      },
+      "per_query": {
+        "QT01": {
+          "cited_documents": 4,
+          "expected_cited": 1,
+          "accuracy": 0.25
+        },
+        "QT02": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT03": {
+          "cited_documents": 6,
+          "expected_cited": 1,
+          "accuracy": 0.16666666666666666
+        },
+        "QT04": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT05": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT06": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT07": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT08": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT09": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT10": {
+          "cited_documents": 1,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        },
+        "QT11": {
+          "cited_documents": 9,
+          "expected_cited": 2,
+          "accuracy": 0.2222222222222222
+        },
+        "QT12": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT13": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT14": {
+          "cited_documents": 3,
+          "expected_cited": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "QT15": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT16": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT17": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT19": {
+          "cited_documents": 8,
+          "expected_cited": 1,
+          "accuracy": 0.125
+        },
+        "QT20": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT21": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT22": {
+          "cited_documents": 4,
+          "expected_cited": 2,
+          "accuracy": 0.5
+        },
+        "QT23": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT24": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT25": {
+          "cited_documents": 5,
+          "expected_cited": 3,
+          "accuracy": 0.6
+        },
+        "QT26": {
+          "cited_documents": 2,
+          "expected_cited": 2,
+          "accuracy": 1.0
+        },
+        "QT27": {
+          "cited_documents": 6,
+          "expected_cited": 2,
+          "accuracy": 0.3333333333333333
+        },
+        "QT28": {
+          "cited_documents": 5,
+          "expected_cited": 1,
+          "accuracy": 0.2
+        },
+        "QT30": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT31": {
+          "cited_documents": 1,
+          "expected_cited": 1,
+          "accuracy": 1.0
+        },
+        "QT32": {
+          "cited_documents": 2,
+          "expected_cited": 1,
+          "accuracy": 0.5
+        },
+        "QT36": {
+          "cited_documents": 2,
+          "expected_cited": 0,
+          "accuracy": 0.0
+        }
+      }
+    }
+  }
+}

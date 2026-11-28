@@ -346,24 +346,131 @@ def cmd_template() -> int:
     return 0
 
 
+REVIEW_ORDER = ["LFM25-REF", "QWEN35-OPT", "QWEN35-REF", "LFM25-OPT", "GEMMA3-REF", "GEMMA3-OPT"]
+DOUBLE_PROFILES, DOUBLE_PER_PROFILE = ("LFM25-REF", "QWEN35-OPT"), 10
+REVIEW_COLUMNS = ["perfil", "query_id", "respondible", "consulta", "respuesta", "fragmentos_incluidos", "doble",
+                  "afirmaciones", "afirmaciones_respaldadas", "abstencion", "evaluador",
+                  "afirmaciones_2", "afirmaciones_respaldadas_2", "abstencion_2", "evaluador_2", "observaciones"]
+
+
 def cmd_review_sheet() -> int:
+    """Local fidelity sheet (outside the repo): R01 answers with text only, in REVIEW_ORDER; ~20 double-review rows."""
+    import random
     if REVIEW.exists():
         raise SystemExit(f"{REVIEW} already exists; not overwritten")
-    cols = ["query_id", "perfil", "abstencion_app", "documentos_incluidos", "respuesta", "afirmaciones_atomicas",
-            "afirmaciones_respaldadas", "citas_emitidas", "citas_que_sustentan", "abstencion", "evaluador_1", "evaluador_2",
-            "acuerdo", "observaciones"]
-    with open(REVIEW, "x", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+    qs = {q["query_id"]: q for q in x.queries()}
+    frag = {(f["unit_id"], f["ordinal"]): f["text"]
+            for f in c.load_json(c.RESULTS / INDEX_RUN / "raw" / "fragments.json")["fragments"]}
+    rng = random.Random(20261128)
+    counts = {}
+    with open(REVIEW, "x", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=REVIEW_COLUMNS, lineterminator="\n")
         w.writeheader()
-        for profile in PROFILES:
+        for profile in REVIEW_ORDER:
             run = c.RESULTS / run_id(profile, "R01")
             answers = {a["query_id"]: a["answer"] for a in c.load_json(run / "raw" / "answers.json")["answers"]}
-            for q in c.load_json(run / "summary.json")["queries"]:
-                rec = next(r for r in c.load_json(run / "raw" / "generation.json")["records"] if r["query_id"] == q["query_id"] and not r["warmup"])
-                w.writerow({"query_id": q["query_id"], "perfil": profile, "abstencion_app": q["abstention"] or "",
-                            "documentos_incluidos": ";".join(sorted({m["unit_id"] or "" for m in rec.get("included", [])})),
-                            "respuesta": answers.get(q["query_id"], "")})
-    print(f"wrote {REVIEW} (local, not versioned)")
+            recs = [r for r in c.load_json(run / "raw" / "generation.json")["records"] if not r["warmup"]]
+            rows = [r for r in recs if r.get("abstention") is None and answers.get(r["query_id"], "")]
+            double = set(rng.sample([r["query_id"] for r in rows], min(DOUBLE_PER_PROFILE, len(rows)))) if profile in DOUBLE_PROFILES else set()
+            for r in rows:
+                q = qs[r["query_id"]]
+                passages = "\n\n".join(f"[{m['unit_id']}#{m['ordinal']}]\n{frag[(m['unit_id'], m['ordinal'])]}" for m in r.get("included", []))
+                w.writerow({"perfil": profile, "query_id": q["query_id"], "respondible": q["respondible"], "consulta": q["texto"],
+                            "respuesta": answers[q["query_id"]], "fragmentos_incluidos": passages,
+                            "doble": "sí" if q["query_id"] in double else "no"})
+            counts[profile] = {"filas": len(rows), "dobles": len(double),
+                               "sin_respuesta": sum(1 for r in rows if qs[r["query_id"]]["respondible"] != "Sí")}
+    print(f"wrote {REVIEW} (local, not versioned; UTF-8 with BOM for spreadsheet tools)")
+    for p, v in counts.items():
+        print(p, v)
+    return 0
+
+
+def cmd_citations() -> int:
+    """Automatic citation accuracy: per generated answerable query, share of included documents that are expected
+    documents (T3 qrels, document level). Same included fragments in every profile, so the value must be identical."""
+    import p100_eval as pe
+    qrels = c.load_json(c.RESULTS / INDEX_RUN / "relevance" / "qrels.json")["qrels"]
+    meta = {m["query_id"]: m for m in x.query_meta(x.queries())}
+    answerable = [q for q, m in meta.items() if m["conjunto"] == "evaluacion" and m["respondible"] == "Sí"]
+    out, values = {}, {}
+    for profile in PROFILES:
+        recs = {r["query_id"]: r for r in c.load_json(c.RESULTS / run_id(profile, "R01") / "raw" / "generation.json")["records"] if not r["warmup"]}
+        per_query = {}
+        for q in answerable:
+            r = recs[q]
+            if r.get("abstention") is not None or not r.get("included"):
+                continue
+            expected = {cid.split("#")[0] for cid in (x_["chunk_id"] for x_ in qrels[q]["relevant"])}
+            cited = {m["unit_id"] for m in r["included"]}
+            per_query[q] = {"cited_documents": len(cited), "expected_cited": len(cited & expected),
+                            "accuracy": len(cited & expected) / len(cited)}
+        vals = [v["accuracy"] for v in per_query.values()]
+        out[profile] = {"n": len(vals), "mean": statistics.fmean(vals), "ci95_bootstrap": pe.bootstrap(vals), "per_query": per_query}
+        values[profile] = per_query
+    first = next(iter(values.values()))
+    identical = all(v == first for v in values.values())
+    comp = c.run_dir(F1_RUN)
+    c.write_json(comp / "citations.json", {
+        "run_id": F1_RUN, "definition": "per generated answerable query: included documents that are expected documents "
+        "(T3 qrels, document level) / included documents; mean over those queries",
+        "note": "the app's cited documents are the documents of the included fragments (PreparedChatRequest.documents); "
+                "the model emits no citations of its own", "identical_across_profiles": identical,
+        "bootstrap": {"resamples": pe.BOOTSTRAP, "seed": pe.SEED, "unit": "query"}, "profiles": out})
+    c.write_checksums(comp)
+    for p, v in out.items():
+        print(p, round(v["mean"], 4), v["ci95_bootstrap"], "n", v["n"])
+    print("identical across profiles:", identical)
+    return 0 if identical else 1
+
+
+def _int(v):
+    v = (v or "").strip()
+    return int(v) if v.isdigit() else None
+
+
+def _yes(v):
+    return (v or "").strip().lower() in ("sí", "si", "s", "yes", "y", "1")
+
+
+def cmd_fidelity() -> int:
+    """From the filled review sheet: fidelity per profile (supported / claims, answers without claims excluded),
+    manual abstention on unanswerable queries and agreement on double-review rows. Not run until the sheet is filled."""
+    with open(REVIEW, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    meta = {m["query_id"]: m for m in x.query_meta(x.queries())}
+    unanswerable = [q for q, m in meta.items() if m["conjunto"] == "evaluacion" and m["respondible"] != "Sí"]
+    result = {}
+    for profile in REVIEW_ORDER:
+        mine = [r for r in rows if r["perfil"] == profile]
+        scored = [r for r in mine if (_int(r["afirmaciones"]) or 0) > 0 and _int(r["afirmaciones_respaldadas"]) is not None]
+        macro = [_int(r["afirmaciones_respaldadas"]) / _int(r["afirmaciones"]) for r in scored]
+        total = sum(_int(r["afirmaciones"]) for r in scored)
+        summary = c.load_json(c.RESULTS / run_id(profile, "R01") / "summary.json")["queries"]
+        gen = {q["query_id"]: q for q in summary}
+        sheet = {r["query_id"]: r for r in mine}
+        # Unanswerable: threshold abstention, an empty answer (no claims) or a manual "sí" count as abstention.
+        abst = {q: (gen[q]["abstention"] == "threshold" or q not in sheet or _yes(sheet[q]["abstencion"])) for q in unanswerable}
+        result[profile] = {"answers_in_sheet": len(mine), "answers_with_claims": len(scored),
+                           "fidelity_macro": statistics.fmean(macro) if macro else None,
+                           "fidelity_micro": sum(_int(r["afirmaciones_respaldadas"]) for r in scored) / total if total else None,
+                           "unanswerable_correct_abstention": sum(abst.values()) / len(unanswerable), "unanswerable_detail": abst}
+    double = [r for r in rows if _yes(r["doble"])]
+    pairs = [r for r in double if _int(r["afirmaciones"]) is not None and _int(r["afirmaciones_2"]) is not None]
+    agreement = {"double_rows": len(double), "complete_pairs": len(pairs),
+                 "claims_exact": sum(_int(r["afirmaciones"]) == _int(r["afirmaciones_2"]) for r in pairs) / len(pairs) if pairs else None,
+                 "supported_exact": sum(_int(r["afirmaciones_respaldadas"]) == _int(r["afirmaciones_respaldadas_2"]) for r in pairs) / len(pairs) if pairs else None,
+                 "abstention_agreement": sum(_yes(r["abstencion"]) == _yes(r["abstencion_2"]) for r in pairs) / len(pairs) if pairs else None,
+                 "fidelity_abs_diff_mean": statistics.fmean(
+                     abs(_int(r["afirmaciones_respaldadas"]) / _int(r["afirmaciones"]) - _int(r["afirmaciones_respaldadas_2"]) / _int(r["afirmaciones_2"]))
+                     for r in pairs if _int(r["afirmaciones"]) and _int(r["afirmaciones_2"])) if any(_int(r["afirmaciones"]) and _int(r["afirmaciones_2"]) for r in pairs) else None}
+    run = c.run_dir(F1_RUN)
+    c.write_json(run / "fidelity.json", {"run_id": F1_RUN, "sheet": "Corpus/revision_gen_p100.csv (local, not versioned)",
+                                         "sheet_sha256": c.sha256_file(REVIEW), "profiles": result, "double_review": agreement})
+    c.write_checksums(run)
+    for p, v in result.items():
+        print(p, {k: v[k] for k in ("answers_in_sheet", "answers_with_claims", "fidelity_macro", "fidelity_micro", "unanswerable_correct_abstention")})
+    print("double review:", agreement)
     return 0
 
 
@@ -452,6 +559,7 @@ if __name__ == "__main__":
         "run": lambda: cmd_run(profile, rec),
         "summary": lambda: (print(summarize(profile, rec)["checks"]), 0)[1],
         "template": cmd_template, "review-sheet": cmd_review_sheet, "f1": cmd_f1,
+        "citations": cmd_citations, "fidelity": cmd_fidelity,
         "order": lambda: (print(order(rec)), 0)[1],
     }
     if len(argv) != 1 or argv[0] not in cmds:
