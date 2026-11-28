@@ -1,0 +1,71 @@
+INSTRUMENTATION_STATUS: class=com.example.tp1.eval.CorpusPhaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.example.tp1.eval.CorpusPhaseTest:
+INSTRUMENTATION_STATUS: test=phase
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.example.tp1.eval.CorpusPhaseTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Provider files [] differ from manifest [D0001.pdf, D0002.pdf, D0003.pdf, D0004.pdf, D0005.pdf, D0006.pdf, D0007.pdf, D0008.pdf, D0009.pdf, D0010.pdf, D0011.pdf, D0012.pdf, D0013.pdf, D0014.pdf, D0015.pdf, D0016.pdf, D0017.pdf, D0018.pdf, D0019.pdf, D0020.pdf, D0021.pdf, D0022.pdf, D0023.pdf, D0024.pdf, D0025.pdf, D0026.pdf, D0027.pdf, D0028.pdf, D0029.pdf, D0030.pdf, D0031.jpg, D0032.jpg, D0033.jpg, D0034.jpg, D0035.png, D0036.jpg, D0037.jpg, D0038.jpg, D0039.jpg, D0040.jpg, D0041.jpg, D0042.jpg, D0043.jpg, D0044.jpg, D0045.jpg, D0046.jpg, D0047.jpg, D0048.jpg, D0049.jpg, D0050.jpg, D0051.docx, D0052.docx, D0053.docx, D0054.docx, D0055.docx, D0056.docx, D0057.docx, D0058.txt, D0059.txt, D0060.txt, D0061.pdf, D0062.png, D0063.pdf, D0064.pdf, D0065.pdf, D0066.pdf, D0067.txt, D0068.pdf, D0069.pdf, D0070.docx, D0071.pdf, D0072.pdf, D0073.docx, D0074.pdf, D0075.pdf, D0076.pdf, D0077.pdf, D0078.pdf, D0079.pdf, D0080.jpg, D0081.pdf, D0082.pdf, D0083.pdf, D0084.pdf, D0085.docx, D0086.pdf, D0087.pdf, D0088.pdf, D0089.pdf, D0090.pdf, D0091.pdf, D0092.pdf, D0093.txt, D0094.pdf, D0095.pdf, D0096.pdf, D0097.pdf, D0098.pdf, D0099.pdf, D0100.pdf]
+	at com.example.tp1.eval.CorpusPhaseTest.corpus(CorpusPhaseTest.kt:110)
+	at com.example.tp1.eval.CorpusPhaseTest.index(CorpusPhaseTest.kt:126)
+	at com.example.tp1.eval.CorpusPhaseTest.access$index(CorpusPhaseTest.kt:53)
+	at com.example.tp1.eval.CorpusPhaseTest$phase$1.invokeSuspend(CorpusPhaseTest.kt:73)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-8d22d06071ec6f6d78bb7e596dad164f0146a339-28194:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-8d22d06071ec6f6d78bb7e596dad164f0146a339-28195:1)
+	at com.example.tp1.eval.CorpusPhaseTest.phase(CorpusPhaseTest.kt:70)
+
+INSTRUMENTATION_STATUS: stream=
+Error in phase(com.example.tp1.eval.CorpusPhaseTest):
+java.lang.IllegalStateException: Provider files [] differ from manifest [D0001.pdf, D0002.pdf, D0003.pdf, D0004.pdf, D0005.pdf, D0006.pdf, D0007.pdf, D0008.pdf, D0009.pdf, D0010.pdf, D0011.pdf, D0012.pdf, D0013.pdf, D0014.pdf, D0015.pdf, D0016.pdf, D0017.pdf, D0018.pdf, D0019.pdf, D0020.pdf, D0021.pdf, D0022.pdf, D0023.pdf, D0024.pdf, D0025.pdf, D0026.pdf, D0027.pdf, D0028.pdf, D0029.pdf, D0030.pdf, D0031.jpg, D0032.jpg, D0033.jpg, D0034.jpg, D0035.png, D0036.jpg, D0037.jpg, D0038.jpg, D0039.jpg, D0040.jpg, D0041.jpg, D0042.jpg, D0043.jpg, D0044.jpg, D0045.jpg, D0046.jpg, D0047.jpg, D0048.jpg, D0049.jpg, D0050.jpg, D0051.docx, D0052.docx, D0053.docx, D0054.docx, D0055.docx, D0056.docx, D0057.docx, D0058.txt, D0059.txt, D0060.txt, D0061.pdf, D0062.png, D0063.pdf, D0064.pdf, D0065.pdf, D0066.pdf, D0067.txt, D0068.pdf, D0069.pdf, D0070.docx, D0071.pdf, D0072.pdf, D0073.docx, D0074.pdf, D0075.pdf, D0076.pdf, D0077.pdf, D0078.pdf, D0079.pdf, D0080.jpg, D0081.pdf, D0082.pdf, D0083.pdf, D0084.pdf, D0085.docx, D0086.pdf, D0087.pdf, D0088.pdf, D0089.pdf, D0090.pdf, D0091.pdf, D0092.pdf, D0093.txt, D0094.pdf, D0095.pdf, D0096.pdf, D0097.pdf, D0098.pdf, D0099.pdf, D0100.pdf]
+	at com.example.tp1.eval.CorpusPhaseTest.corpus(CorpusPhaseTest.kt:110)
+	at com.example.tp1.eval.CorpusPhaseTest.index(CorpusPhaseTest.kt:126)
+	at com.example.tp1.eval.CorpusPhaseTest.access$index(CorpusPhaseTest.kt:53)
+	at com.example.tp1.eval.CorpusPhaseTest$phase$1.invokeSuspend(CorpusPhaseTest.kt:73)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-8d22d06071ec6f6d78bb7e596dad164f0146a339-28194:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-8d22d06071ec6f6d78bb7e596dad164f0146a339-28195:1)
+	at com.example.tp1.eval.CorpusPhaseTest.phase(CorpusPhaseTest.kt:70)
+
+INSTRUMENTATION_STATUS: test=phase
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.216
+There was 1 failure:
+1) phase(com.example.tp1.eval.CorpusPhaseTest)
+java.lang.IllegalStateException: Provider files [] differ from manifest [D0001.pdf, D0002.pdf, D0003.pdf, D0004.pdf, D0005.pdf, D0006.pdf, D0007.pdf, D0008.pdf, D0009.pdf, D0010.pdf, D0011.pdf, D0012.pdf, D0013.pdf, D0014.pdf, D0015.pdf, D0016.pdf, D0017.pdf, D0018.pdf, D0019.pdf, D0020.pdf, D0021.pdf, D0022.pdf, D0023.pdf, D0024.pdf, D0025.pdf, D0026.pdf, D0027.pdf, D0028.pdf, D0029.pdf, D0030.pdf, D0031.jpg, D0032.jpg, D0033.jpg, D0034.jpg, D0035.png, D0036.jpg, D0037.jpg, D0038.jpg, D0039.jpg, D0040.jpg, D0041.jpg, D0042.jpg, D0043.jpg, D0044.jpg, D0045.jpg, D0046.jpg, D0047.jpg, D0048.jpg, D0049.jpg, D0050.jpg, D0051.docx, D0052.docx, D0053.docx, D0054.docx, D0055.docx, D0056.docx, D0057.docx, D0058.txt, D0059.txt, D0060.txt, D0061.pdf, D0062.png, D0063.pdf, D0064.pdf, D0065.pdf, D0066.pdf, D0067.txt, D0068.pdf, D0069.pdf, D0070.docx, D0071.pdf, D0072.pdf, D0073.docx, D0074.pdf, D0075.pdf, D0076.pdf, D0077.pdf, D0078.pdf, D0079.pdf, D0080.jpg, D0081.pdf, D0082.pdf, D0083.pdf, D0084.pdf, D0085.docx, D0086.pdf, D0087.pdf, D0088.pdf, D0089.pdf, D0090.pdf, D0091.pdf, D0092.pdf, D0093.txt, D0094.pdf, D0095.pdf, D0096.pdf, D0097.pdf, D0098.pdf, D0099.pdf, D0100.pdf]
+	at com.example.tp1.eval.CorpusPhaseTest.corpus(CorpusPhaseTest.kt:110)
+	at com.example.tp1.eval.CorpusPhaseTest.index(CorpusPhaseTest.kt:126)
+	at com.example.tp1.eval.CorpusPhaseTest.access$index(CorpusPhaseTest.kt:53)
+	at com.example.tp1.eval.CorpusPhaseTest$phase$1.invokeSuspend(CorpusPhaseTest.kt:73)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:263)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:95)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:69)
+	at kotlinx.coroutines.BuildersKt.runBlocking(dex-id-8d22d06071ec6f6d78bb7e596dad164f0146a339-28194:1)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:47)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(dex-id-8d22d06071ec6f6d78bb7e596dad164f0146a339-28195:1)
+	at com.example.tp1.eval.CorpusPhaseTest.phase(CorpusPhaseTest.kt:70)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

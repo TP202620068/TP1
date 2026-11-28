@@ -1,0 +1,159 @@
+{
+  "run_id": "EXP-P100-D8-01-T02",
+  "samples": [
+    {
+      "label": "baseline",
+      "t_ns": 11322219859117,
+      "vm_hwm_kb": 251836,
+      "vm_rss_kb": 250368,
+      "rss_anon_kb": 45528,
+      "rss_file_kb": 196664,
+      "native_heap_allocated_b": 7949096,
+      "system_avail_mem_b": 4148699136,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_D0094",
+      "t_ns": 11322221339951,
+      "vm_hwm_kb": 251836,
+      "vm_rss_kb": 250448,
+      "rss_anon_kb": 45528,
+      "rss_file_kb": 196664,
+      "native_heap_allocated_b": 7950792,
+      "system_avail_mem_b": 4148699136,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_D0094",
+      "t_ns": 11716227690686,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 325836,
+      "rss_anon_kb": 101352,
+      "rss_file_kb": 214580,
+      "native_heap_allocated_b": 17985744,
+      "system_avail_mem_b": 4080152576,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_D0095",
+      "t_ns": 11716335784071,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 335040,
+      "rss_anon_kb": 110504,
+      "rss_file_kb": 214580,
+      "native_heap_allocated_b": 18125712,
+      "system_avail_mem_b": 4071256064,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_D0095",
+      "t_ns": 11721762109121,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 301984,
+      "rss_anon_kb": 77100,
+      "rss_file_kb": 214928,
+      "native_heap_allocated_b": 20152464,
+      "system_avail_mem_b": 4091539456,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_D0096",
+      "t_ns": 11721766430319,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 302240,
+      "rss_anon_kb": 77356,
+      "rss_file_kb": 214928,
+      "native_heap_allocated_b": 20167440,
+      "system_avail_mem_b": 4091539456,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_D0096",
+      "t_ns": 11728122294588,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 321548,
+      "rss_anon_kb": 96300,
+      "rss_file_kb": 215252,
+      "native_heap_allocated_b": 18275528,
+      "system_avail_mem_b": 4071387136,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_D0097",
+      "t_ns": 11728126892296,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 321800,
+      "rss_anon_kb": 96552,
+      "rss_file_kb": 215252,
+      "native_heap_allocated_b": 18290888,
+      "system_avail_mem_b": 4071387136,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_D0097",
+      "t_ns": 11901020837230,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 350612,
+      "rss_anon_kb": 124964,
+      "rss_file_kb": 215580,
+      "native_heap_allocated_b": 19023568,
+      "system_avail_mem_b": 4013510656,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_D0098",
+      "t_ns": 11901069633272,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 354272,
+      "rss_anon_kb": 128624,
+      "rss_file_kb": 215580,
+      "native_heap_allocated_b": 19079568,
+      "system_avail_mem_b": 4010078208,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_D0098",
+      "t_ns": 12194609581180,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 371508,
+      "rss_anon_kb": 145844,
+      "rss_file_kb": 215580,
+      "native_heap_allocated_b": 21108464,
+      "system_avail_mem_b": 4001173504,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_D0100",
+      "t_ns": 12194701948889,
+      "vm_hwm_kb": 518988,
+      "vm_rss_kb": 336520,
+      "rss_anon_kb": 110852,
+      "rss_file_kb": 215580,
+      "native_heap_allocated_b": 20507888,
+      "system_avail_mem_b": 4037070848,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_D0100",
+      "t_ns": 12376064921267,
+      "vm_hwm_kb": 524096,
+      "vm_rss_kb": 337476,
+      "rss_anon_kb": 111804,
+      "rss_file_kb": 215580,
+      "native_heap_allocated_b": 21309056,
+      "system_avail_mem_b": 4058136576,
+      "system_low_memory": false
+    },
+    {
+      "label": "end",
+      "t_ns": 12376119366684,
+      "vm_hwm_kb": 524096,
+      "vm_rss_kb": 341916,
+      "rss_anon_kb": 116244,
+      "rss_file_kb": 215580,
+      "native_heap_allocated_b": 21363840,
+      "system_avail_mem_b": 4053590016,
+      "system_low_memory": false
+    }
+  ]
+}

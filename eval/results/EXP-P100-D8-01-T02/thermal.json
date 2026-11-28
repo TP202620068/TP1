@@ -1,0 +1,93 @@
+{
+  "t0_by_session": {
+    "SES-D8-01-2026-11-28-P100-S1": {
+      "session_id": "SES-D8-01-2026-11-28-P100-S1",
+      "date": "2026-11-28",
+      "time": "2026-11-28T16:14:26+01:00",
+      "epoch": 1795878866.3360057,
+      "battery_c": 25.0,
+      "battery_level_pct": 100,
+      "usb_powered": "true",
+      "note": "after the 15-minute rest"
+    }
+  },
+  "events": [
+    {
+      "step": "index_L01",
+      "start_battery_c": 25.0,
+      "end_battery_c": 36.1,
+      "end": "2026-11-28T16:36:28+01:00"
+    },
+    {
+      "step": "check_pre_l02",
+      "time": "2026-11-28T16:41:57+01:00",
+      "battery_c": 31.0,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "index_L02",
+      "start": "2026-11-28T16:42:02+01:00",
+      "start_battery_c": 31.0,
+      "start_thermal_status": 0,
+      "end_battery_c": 36.3,
+      "end_thermal_status": 0,
+      "end": "2026-11-28T17:13:31+01:00"
+    },
+    {
+      "step": "check_pre_l03",
+      "time": "2026-11-28T17:18:07+01:00",
+      "battery_c": 31.7,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "index_L03",
+      "start": "2026-11-28T17:18:12+01:00",
+      "start_battery_c": 31.7,
+      "start_thermal_status": 0,
+      "end_battery_c": 36.3,
+      "end_thermal_status": 0,
+      "end": "2026-11-28T17:48:49+01:00"
+    },
+    {
+      "step": "check_pre_l04",
+      "time": "2026-11-28T17:50:07+01:00",
+      "battery_c": 34.8,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "index_L04",
+      "start": "2026-11-28T17:50:14+01:00",
+      "start_battery_c": 34.1,
+      "start_thermal_status": 0,
+      "end_battery_c": 36.3,
+      "end_thermal_status": 0,
+      "end": "2026-11-28T18:07:50+01:00"
+    },
+    {
+      "step": "check_pre_l05",
+      "time": "2026-11-28T18:13:02+01:00",
+      "battery_c": 30.7,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "index_L05",
+      "start": "2026-11-28T18:13:09+01:00",
+      "start_battery_c": 30.7,
+      "start_thermal_status": 0,
+      "end_battery_c": 35.5,
+      "end_thermal_status": 0,
+      "end": "2026-11-28T18:42:11+01:00"
+    }
+  ],
+  "session_sheets": {
+    "SES-D8-01-2026-11-28-P100-S1": {
+      "final_sha256": "351784d4f66d43b73f1fa2c781d688a79282e0bca515464bf7f206d4b2f66ed5",
+      "recorded": "2026-11-28T18:58:05+01:00",
+      "note": "hoja final con ambient_temp_end_c; config.json conserva la copia y el hash del inicio de la corrida"
+    }
+  }
+}

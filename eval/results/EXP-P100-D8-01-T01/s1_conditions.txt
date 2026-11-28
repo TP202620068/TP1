@@ -1,0 +1,6 @@
+﻿2026-11-28T15:08:45.3632079+01:00  airplane_mode_on=1  (settings get global airplane_mode_on; ya activo antes de S1)
+2026-11-28T15:10:47.8475374+01:00  zen_mode=1  (settings get global zen_mode; No molestar activo, se mantiene)
+2026-11-28T15:15:13.1525898+01:00  screen_brightness=62  screen_brightness_mode=0  Display Brightness=0.24015749  (brillo fijado por el operador al 25 %)
+2026-11-28T15:19:04.6114992+01:00  svc power stayon usb -> stay_on_while_plugged_in=2  mStayOn=true
+2026-11-28T15:23:47.3062438+01:00 S5 reposo de 15 min iniciado (aprobado por el operador; sin comandos en el teléfono hasta T0)
+2026-11-28T15:40:07.6392318+01:00 S5 reposo de 15 min cumplido

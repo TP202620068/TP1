@@ -1,0 +1,650 @@
+{
+  "run_id": "EXP-P100-D8-01-T02",
+  "source_uri": "content:\/\/com.example.tp1.eval.corpus\/tree\/ens",
+  "model_sha256": "f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29",
+  "embedding_dims": 512,
+  "units": {
+    "D0001": {
+      "status": "indexed",
+      "document_id": 1,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0002": {
+      "status": "indexed",
+      "document_id": 2,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0003": {
+      "status": "indexed",
+      "document_id": 3,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0004": {
+      "status": "indexed",
+      "document_id": 4,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0005": {
+      "status": "indexed",
+      "document_id": 5,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0006": {
+      "status": "indexed",
+      "document_id": 6,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0007": {
+      "status": "indexed",
+      "document_id": 7,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0008": {
+      "status": "indexed",
+      "document_id": 8,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0009": {
+      "status": "indexed",
+      "document_id": 9,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0010": {
+      "status": "indexed",
+      "document_id": 10,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0011": {
+      "status": "indexed",
+      "document_id": 11,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0012": {
+      "status": "indexed",
+      "document_id": 12,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0013": {
+      "status": "indexed",
+      "document_id": 13,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0014": {
+      "status": "indexed",
+      "document_id": 14,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0015": {
+      "status": "indexed",
+      "document_id": 15,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0016": {
+      "status": "indexed",
+      "document_id": 16,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0017": {
+      "status": "indexed",
+      "document_id": 17,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0018": {
+      "status": "indexed",
+      "document_id": 18,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0019": {
+      "status": "indexed",
+      "document_id": 19,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0020": {
+      "status": "indexed",
+      "document_id": 20,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0021": {
+      "status": "indexed",
+      "document_id": 21,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0022": {
+      "status": "indexed",
+      "document_id": 22,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0023": {
+      "status": "failed",
+      "document_id": null,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0024": {
+      "status": "indexed",
+      "document_id": 23,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0025": {
+      "status": "indexed",
+      "document_id": 24,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0026": {
+      "status": "indexed",
+      "document_id": 25,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0027": {
+      "status": "indexed",
+      "document_id": 26,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0028": {
+      "status": "indexed",
+      "document_id": 27,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0029": {
+      "status": "indexed",
+      "document_id": 28,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0030": {
+      "status": "indexed",
+      "document_id": 29,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0031": {
+      "status": "indexed",
+      "document_id": 30,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0032": {
+      "status": "indexed",
+      "document_id": 31,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0033": {
+      "status": "indexed",
+      "document_id": 32,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0034": {
+      "status": "indexed",
+      "document_id": 33,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0035": {
+      "status": "indexed",
+      "document_id": 34,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0036": {
+      "status": "indexed",
+      "document_id": 35,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0037": {
+      "status": "indexed",
+      "document_id": 36,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0038": {
+      "status": "indexed",
+      "document_id": 37,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0039": {
+      "status": "indexed",
+      "document_id": 38,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0040": {
+      "status": "indexed",
+      "document_id": 39,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0041": {
+      "status": "indexed",
+      "document_id": 40,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0042": {
+      "status": "indexed",
+      "document_id": 41,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0043": {
+      "status": "indexed",
+      "document_id": 42,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0044": {
+      "status": "indexed",
+      "document_id": 43,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0045": {
+      "status": "indexed",
+      "document_id": 44,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0046": {
+      "status": "indexed",
+      "document_id": 45,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0047": {
+      "status": "indexed",
+      "document_id": 46,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0048": {
+      "status": "indexed",
+      "document_id": 47,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0049": {
+      "status": "indexed",
+      "document_id": 48,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0050": {
+      "status": "indexed",
+      "document_id": 49,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0051": {
+      "status": "indexed",
+      "document_id": 50,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0052": {
+      "status": "indexed",
+      "document_id": 51,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0053": {
+      "status": "indexed",
+      "document_id": 52,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0054": {
+      "status": "indexed",
+      "document_id": 53,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0055": {
+      "status": "indexed",
+      "document_id": 54,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0056": {
+      "status": "indexed",
+      "document_id": 55,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0057": {
+      "status": "indexed",
+      "document_id": 56,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0058": {
+      "status": "indexed",
+      "document_id": 57,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0059": {
+      "status": "indexed",
+      "document_id": 58,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0060": {
+      "status": "indexed",
+      "document_id": 59,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0061": {
+      "status": "indexed",
+      "document_id": 60,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0062": {
+      "status": "indexed",
+      "document_id": 61,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0063": {
+      "status": "indexed",
+      "document_id": 62,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0064": {
+      "status": "indexed",
+      "document_id": 63,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0065": {
+      "status": "indexed",
+      "document_id": 64,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0066": {
+      "status": "indexed",
+      "document_id": 65,
+      "batch": "L01",
+      "attempt": 1
+    },
+    "D0067": {
+      "status": "indexed",
+      "document_id": 66,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0068": {
+      "status": "indexed",
+      "document_id": 67,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0069": {
+      "status": "failed",
+      "document_id": null,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0070": {
+      "status": "indexed",
+      "document_id": 68,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0071": {
+      "status": "indexed",
+      "document_id": 69,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0072": {
+      "status": "indexed",
+      "document_id": 70,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0073": {
+      "status": "indexed",
+      "document_id": 71,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0074": {
+      "status": "indexed",
+      "document_id": 72,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0075": {
+      "status": "indexed",
+      "document_id": 73,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0076": {
+      "status": "indexed",
+      "document_id": 74,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0077": {
+      "status": "indexed",
+      "document_id": 75,
+      "batch": "L02",
+      "attempt": 2
+    },
+    "D0078": {
+      "status": "indexed",
+      "document_id": 76,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0079": {
+      "status": "indexed",
+      "document_id": 77,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0080": {
+      "status": "indexed",
+      "document_id": 78,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0081": {
+      "status": "indexed",
+      "document_id": 79,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0082": {
+      "status": "indexed",
+      "document_id": 80,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0083": {
+      "status": "failed",
+      "document_id": null,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0084": {
+      "status": "indexed",
+      "document_id": 81,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0085": {
+      "status": "indexed",
+      "document_id": 82,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0086": {
+      "status": "indexed",
+      "document_id": 83,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0087": {
+      "status": "indexed",
+      "document_id": 84,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0088": {
+      "status": "indexed",
+      "document_id": 85,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0089": {
+      "status": "indexed",
+      "document_id": 86,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0090": {
+      "status": "indexed",
+      "document_id": 87,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0091": {
+      "status": "indexed",
+      "document_id": 88,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0092": {
+      "status": "indexed",
+      "document_id": 89,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0093": {
+      "status": "indexed",
+      "document_id": 90,
+      "batch": "L03",
+      "attempt": 3
+    },
+    "D0094": {
+      "status": "indexed",
+      "document_id": 91,
+      "batch": "L04",
+      "attempt": 4
+    },
+    "D0095": {
+      "status": "failed",
+      "document_id": null,
+      "batch": "L04",
+      "attempt": 4
+    },
+    "D0096": {
+      "status": "failed",
+      "document_id": null,
+      "batch": "L04",
+      "attempt": 4
+    },
+    "D0097": {
+      "status": "indexed",
+      "document_id": 92,
+      "batch": "L04",
+      "attempt": 4
+    },
+    "D0098": {
+      "status": "indexed",
+      "document_id": 93,
+      "batch": "L04",
+      "attempt": 4
+    },
+    "D0100": {
+      "status": "indexed",
+      "document_id": 94,
+      "batch": "L04",
+      "attempt": 4
+    },
+    "D0099": {
+      "status": "indexed",
+      "document_id": 95,
+      "batch": "L05",
+      "attempt": 5
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "batch": "L01",
+      "file": "documents_L01_a1.json",
+      "t_start_ns": 5580055978339,
+      "t_end_ns": 6894398493515,
+      "complete": true
+    },
+    {
+      "attempt": 2,
+      "batch": "L02",
+      "file": "documents_L02_a2.json",
+      "t_start_ns": 7230296149272,
+      "t_end_ns": 9117233083917,
+      "complete": true
+    },
+    {
+      "attempt": 3,
+      "batch": "L03",
+      "file": "documents_L03_a3.json",
+      "t_start_ns": 9400134853757,
+      "t_end_ns": 11235245637901,
+      "complete": true
+    },
+    {
+      "attempt": 4,
+      "batch": "L04",
+      "file": "documents_L04_a4.json",
+      "t_start_ns": 11322214924274,
+      "t_end_ns": 12376123102361,
+      "complete": true
+    },
+    {
+      "attempt": 5,
+      "batch": "L05",
+      "file": "documents_L05_a5.json",
+      "t_start_ns": 12697278215051,
+      "t_end_ns": 14437519772825,
+      "complete": true
+    }
+  ]
+}

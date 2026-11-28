@@ -1,0 +1,34 @@
+2026-11-28T15:58:17+01:00 instrument CorpusPhaseTest preflight
+2026-11-28T15:58:19+01:00 preflight instrumentation ok=True (instrumentation_preflight_1.txt)
+2026-11-28T15:58:19+01:00 pulled 1 files
+2026-11-28T15:58:19+01:00 backup 1 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28
+2026-11-28T15:58:25.4652290+01:00 S5 reposo de 15 min iniciado tras S2-S4 y preflight de T02 (sin comandos en el teléfono hasta T0)
+2026-11-28T16:14:25.9571095+01:00 S5 reposo de 15 min cumplido
+2026-11-28T16:14:32+01:00 instrument CorpusPhaseTest index_L01
+2026-11-28T16:36:28+01:00 index_L01 instrumentation ok=True (instrumentation_index_L01_1.txt)
+2026-11-28T16:36:28+01:00 pulled 134 files
+2026-11-28T16:36:30+01:00 backup 133 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28
+2026-11-28T16:42:03+01:00 instrument CorpusPhaseTest index_L02
+2026-11-28T17:13:31+01:00 index_L02 instrumentation ok=True (instrumentation_index_L02_1.txt)
+2026-11-28T17:13:31+01:00 pulled 156 files
+2026-11-28T17:13:32+01:00 backup 23 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28
+2026-11-28T17:18:13+01:00 instrument CorpusPhaseTest index_L03
+2026-11-28T17:48:49+01:00 index_L03 instrumentation ok=True (instrumentation_index_L03_1.txt)
+2026-11-28T17:48:49+01:00 pulled 188 files
+2026-11-28T17:48:51+01:00 backup 33 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28
+2026-11-28T17:50:15+01:00 instrument CorpusPhaseTest index_L04
+2026-11-28T18:07:50+01:00 index_L04 instrumentation ok=True (instrumentation_index_L04_1.txt)
+2026-11-28T18:07:50+01:00 pulled 198 files
+2026-11-28T18:07:52+01:00 backup 11 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28
+2026-11-28T18:13:10+01:00 instrument CorpusPhaseTest index_L05
+2026-11-28T18:42:11+01:00 index_L05 instrumentation ok=True (instrumentation_index_L05_1.txt)
+2026-11-28T18:42:12+01:00 pulled 202 files
+2026-11-28T18:42:13+01:00 backup 5 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28
+2026-11-28T18:49:20+01:00 instrument CorpusPhaseTest status_after_l05
+2026-11-28T18:49:21+01:00 status_after_l05 instrumentation ok=True (instrumentation_status_after_l05_1.txt)
+2026-11-28T18:49:22+01:00 pulled 203 files
+2026-11-28T18:49:23+01:00 backup 2 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28
+2026-11-28T18:49:29+01:00 instrument CorpusPhaseTest export
+2026-11-28T18:49:36+01:00 export instrumentation ok=True (instrumentation_export_1.txt)
+2026-11-28T18:49:40+01:00 pulled 206 files
+2026-11-28T18:49:41+01:00 backup 4 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28

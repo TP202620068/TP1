@@ -1,0 +1,25 @@
+{
+  "run_id": "EXP-P100-D8-01-T02",
+  "t_ns": 4605202043763,
+  "passed": true,
+  "checks": {
+    "provider_lists_manifest_files": true,
+    "provider_sha256_match_manifest": true,
+    "jina_present_and_verified": true,
+    "no_saved_sources": true,
+    "no_index_database": true,
+    "index_store_opens_empty": true,
+    "probe_removed": true,
+    "real_index_untouched": true
+  },
+  "details": {
+    "provider_files": 100,
+    "provider_ignored_entries": 0,
+    "sha256_mismatch": [],
+    "missing": [],
+    "unexpected": [],
+    "jina_sha256": "f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29",
+    "jina_expected_sha256": "f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29",
+    "saved_sources": 0
+  }
+}

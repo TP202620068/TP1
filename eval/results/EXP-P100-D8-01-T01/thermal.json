@@ -1,0 +1,22 @@
+{
+  "t0_by_session": {
+    "SES-D8-01-2026-11-28-P100-S1": {
+      "session_id": "SES-D8-01-2026-11-28-P100-S1",
+      "date": "2026-11-28",
+      "time": "2026-11-28T15:40:08+01:00",
+      "epoch": 1795876808.0253975,
+      "battery_c": 25.1,
+      "battery_level_pct": 100,
+      "usb_powered": "true",
+      "note": "after the 15-minute rest"
+    }
+  },
+  "events": [
+    {
+      "step": "index_L01",
+      "start_battery_c": 25.1,
+      "end_battery_c": 25.1,
+      "end": "2026-11-28T15:40:15+01:00"
+    }
+  ]
+}
