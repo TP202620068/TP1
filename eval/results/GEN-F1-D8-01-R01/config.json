@@ -1,0 +1,45 @@
+{
+  "run_id": "GEN-F1-D8-01-R01",
+  "phase": "T5",
+  "source_runs": [
+    "GEN-LFM25-REF-D8-01-R01",
+    "GEN-QWEN35-OPT-D8-01-R01",
+    "GEN-GEMMA3-REF-D8-01-R01",
+    "GEN-LFM25-OPT-D8-01-R01",
+    "GEN-QWEN35-REF-D8-01-R01",
+    "GEN-GEMMA3-OPT-D8-01-R01"
+  ],
+  "references": {
+    "file": "Corpus/respuestas_p100.csv (local, not versioned)",
+    "sha256": "61251ba8dd207566333f14149cf0d252a3c32047dba3645fc0269d2a5639298f",
+    "approved_answerable": 40
+  },
+  "normalization": "NFC, casefold, \\w+ tokens; no accent stripping, no stopwords (provisional, pending Propuesta 3.7.1)",
+  "rules": "token-overlap F1; empty answer = 0; threshold abstention on an answerable query = 0; mean over the 40 answerable evaluation queries",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261128,
+    "unit": "query"
+  },
+  "git": {
+    "head_commit": "cf4a6d0df8d36b28b0b7859ff5490a12c73b5def",
+    "branch": "eval",
+    "sut_tree_app_src_main": "3fe173f1cba61d5e66e191ce28b25fe0b3d1b67e",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "M eval/incidencias.csv",
+      " M eval/results/EXP-P100-D8-01-T02/events.log",
+      " M eval/scripts/gen.py",
+      "?? eval/configs/sessions/SES-D8-01-2026-11-28-GEN-S1.json",
+      "?? eval/results/EXP-P100-D8-01-T02/instrumentation_status_gen_s0_1.txt",
+      "?? eval/results/EXP-P100-D8-01-T02/raw/status_gen_s0.json",
+      "?? eval/results/GEN-GEMMA3-OPT-D8-01-R01/",
+      "?? eval/results/GEN-GEMMA3-REF-D8-01-R01/",
+      "?? eval/results/GEN-LFM25-OPT-D8-01-R01/",
+      "?? eval/results/GEN-LFM25-REF-D8-01-R01/",
+      "?? eval/results/GEN-QWEN35-OPT-D8-01-R01/",
+      "?? eval/results/GEN-QWEN35-REF-D8-01-R01/",
+      "?? eval/results/GEN-SETUP-D8-01-T01/"
+    ]
+  }
+}

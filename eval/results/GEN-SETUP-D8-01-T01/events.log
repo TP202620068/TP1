@@ -1,0 +1,24 @@
+2026-11-28T21:37:34+01:00 instrument GenerationTest provision_LFM25-REF
+2026-11-28T21:37:36+01:00 provision_LFM25-REF instrumentation ok=True (instrumentation_provision_LFM25-REF_1.txt)
+2026-11-28T21:37:36+01:00 pulled 1 files
+2026-11-28T21:37:37+01:00 backup 1 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_GEN-SETUP-D8-01-T01_2026-11-28
+2026-11-28T21:37:56+01:00 instrument GenerationTest provision_QWEN35-OPT
+2026-11-28T21:37:58+01:00 provision_QWEN35-OPT instrumentation ok=True (instrumentation_provision_QWEN35-OPT_1.txt)
+2026-11-28T21:37:58+01:00 pulled 2 files
+2026-11-28T21:37:58+01:00 backup 1 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_GEN-SETUP-D8-01-T01_2026-11-28
+2026-11-28T21:38:09+01:00 instrument GenerationTest provision_GEMMA3-REF
+2026-11-28T21:38:10+01:00 provision_GEMMA3-REF instrumentation ok=True (instrumentation_provision_GEMMA3-REF_1.txt)
+2026-11-28T21:38:10+01:00 pulled 3 files
+2026-11-28T21:38:10+01:00 backup 1 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_GEN-SETUP-D8-01-T01_2026-11-28
+2026-11-28T21:38:20+01:00 instrument GenerationTest provision_LFM25-OPT
+2026-11-28T21:38:21+01:00 provision_LFM25-OPT instrumentation ok=True (instrumentation_provision_LFM25-OPT_1.txt)
+2026-11-28T21:38:21+01:00 pulled 4 files
+2026-11-28T21:38:21+01:00 backup 1 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_GEN-SETUP-D8-01-T01_2026-11-28
+2026-11-28T21:38:50+01:00 instrument GenerationTest provision_QWEN35-REF
+2026-11-28T21:38:53+01:00 provision_QWEN35-REF instrumentation ok=True (instrumentation_provision_QWEN35-REF_1.txt)
+2026-11-28T21:38:53+01:00 pulled 5 files
+2026-11-28T21:38:53+01:00 backup 1 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_GEN-SETUP-D8-01-T01_2026-11-28
+2026-11-28T21:39:02+01:00 instrument GenerationTest provision_GEMMA3-OPT
+2026-11-28T21:39:04+01:00 provision_GEMMA3-OPT instrumentation ok=True (instrumentation_provision_GEMMA3-OPT_1.txt)
+2026-11-28T21:39:04+01:00 pulled 6 files
+2026-11-28T21:39:04+01:00 backup 1 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_GEN-SETUP-D8-01-T01_2026-11-28

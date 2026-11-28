@@ -1,0 +1,9 @@
+{
+  "file": "gemma-3-270m-it-Q8_0.gguf",
+  "sha256": "d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698",
+  "already_present": false,
+  "t_provision_ns": 555277552,
+  "device_sha256": "d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698",
+  "verified": true,
+  "bytes": 291546144
+}

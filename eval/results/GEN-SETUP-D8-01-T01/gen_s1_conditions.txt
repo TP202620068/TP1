@@ -1,0 +1,12 @@
+﻿2026-11-28T21:39:36.8388373+01:00  cmd connectivity airplane-mode enable -> airplane_mode_on=1
+2026-11-28T21:39:36.9319296+01:00  zen_mode=1  (solo lectura)
+2026-11-28T21:39:37.1332944+01:00  screen_brightness=62  screen_brightness_mode=0  Display Brightness=0.24015749  (solo lectura)
+2026-11-28T21:39:38.2785740+01:00  svc power stayon usb -> stay_on_while_plugged_in=2
+2026-11-28T21:39:40.3491096+01:00  device_info gen_s1_start (exit 0)
+2026-11-28T21:39:40.7588923+01:00  thermal-check gen_s1_pre_t0 (thermal.json)
+2026-11-28T21:39:40.7607475+01:00  cadena de condiciones GEN-S1 terminada
+2026-11-28T21:40:00+01:00  GEN-S1 reposo iniciado (hora indicada por el operador; acortado a 5 min, INC-0025)
+2026-11-28T21:44:59.6118592+01:00  GEN-S1 reposo de 5 min cumplido; cadena LFM25-REF R01 iniciada
+2026-11-29T00:04:46.6777352+01:00  device_info gen_s1_end (exit 0)
+2026-11-29T00:04:47.8779221+01:00  svc power stayon false -> stay_on_while_plugged_in=0
+2026-11-29T00:04:48.0282880+01:00  cmd connectivity airplane-mode disable -> airplane_mode_on=0

@@ -1,0 +1,9 @@
+{
+  "file": "gemma-3-270m-it-Q4_K_M.gguf",
+  "sha256": "b1baabd6b729e4041822220d3e648e00d99cac5df86b10dffb77bcccf0688e39",
+  "already_present": false,
+  "t_provision_ns": 498742657,
+  "device_sha256": "b1baabd6b729e4041822220d3e648e00d99cac5df86b10dffb77bcccf0688e39",
+  "verified": true,
+  "bytes": 253115424
+}

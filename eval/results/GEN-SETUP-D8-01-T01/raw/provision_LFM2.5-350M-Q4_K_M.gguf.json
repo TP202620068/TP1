@@ -1,0 +1,9 @@
+{
+  "file": "LFM2.5-350M-Q4_K_M.gguf",
+  "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "already_present": false,
+  "t_provision_ns": 507128749,
+  "device_sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
+  "verified": true,
+  "bytes": 229312224
+}

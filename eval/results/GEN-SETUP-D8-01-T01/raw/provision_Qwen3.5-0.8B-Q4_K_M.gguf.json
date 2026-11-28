@@ -1,0 +1,9 @@
+{
+  "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+  "sha256": "f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec",
+  "already_present": false,
+  "t_provision_ns": 877550886,
+  "device_sha256": "f5b14da98939b60bbe1019a964eba656407e1e0b64f1fe3003ff6d650e93bfec",
+  "verified": true,
+  "bytes": 527502816
+}

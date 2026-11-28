@@ -1,0 +1,782 @@
+{
+  "run_id": "GEN-GEMMA3-REF-D8-01-R01",
+  "phase": "T5",
+  "profile": "GEMMA3-REF",
+  "repetition": "R01",
+  "device_id": "D8-01",
+  "started": "2026-11-28T22:43:15+01:00",
+  "git": {
+    "head_commit": "cf4a6d0df8d36b28b0b7859ff5490a12c73b5def",
+    "branch": "eval",
+    "sut_tree_app_src_main": "3fe173f1cba61d5e66e191ce28b25fe0b3d1b67e",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "M eval/incidencias.csv",
+      " M eval/results/EXP-P100-D8-01-T02/events.log",
+      " M eval/scripts/gen.py",
+      "?? eval/configs/sessions/SES-D8-01-2026-11-28-GEN-S1.json",
+      "?? eval/results/EXP-P100-D8-01-T02/instrumentation_status_gen_s0_1.txt",
+      "?? eval/results/EXP-P100-D8-01-T02/raw/status_gen_s0.json",
+      "?? eval/results/GEN-LFM25-REF-D8-01-R01/",
+      "?? eval/results/GEN-QWEN35-OPT-D8-01-R01/",
+      "?? eval/results/GEN-SETUP-D8-01-T01/"
+    ]
+  },
+  "session": {
+    "session_id": "SES-D8-01-2026-11-28-GEN-S1",
+    "file": "eval/configs/sessions/SES-D8-01-2026-11-28-GEN-S1.json",
+    "sha256": "6016aa877db2ca35578044a5786605fdec656d219f2f60463862b92798b9b1b6",
+    "empty_fields": [
+      "environment.ambient_temp_end_c"
+    ],
+    "content": {
+      "session_id": "SES-D8-01-2026-11-28-GEN-S1",
+      "device_id": "D8-01",
+      "date": "2026-11-28",
+      "operator": "D.H.M.",
+      "one_ui_version": {
+        "value": "9.0",
+        "path": "Settings > About phone > Software information"
+      },
+      "manual_settings": {
+        "performance_profile": {
+          "value": "Standard",
+          "path": "Settings > Device care > Performance profile"
+        },
+        "battery_protection": {
+          "value": "Off",
+          "path": "Settings > Battery > Battery protection"
+        },
+        "fast_charging": {
+          "value": "Off",
+          "path": "Settings > Battery > Charging settings"
+        },
+        "motion_smoothness": {
+          "value": "Adaptive",
+          "path": "Settings > Display > Motion smoothness"
+        },
+        "auto_optimization_restart": {
+          "value": "Off",
+          "path": "Settings > Device care > Auto optimization > Auto restart"
+        },
+        "ram_plus": {
+          "value": "On / 8 GB",
+          "path": "Settings > Device care > Memory > RAM Plus"
+        },
+        "modes_and_routines_active": {
+          "value": "Do Not Disturb activo / No routines",
+          "path": "Settings > Modes and Routines"
+        },
+        "auto_sync": {
+          "value": "Off",
+          "path": "Settings > Accounts and backup > Manage accounts"
+        },
+        "play_store_auto_update": {
+          "value": "Don't auto-update apps",
+          "path": "Play Store > Account > Settings > Network preferences > Auto-update apps"
+        },
+        "software_update_auto_download": {
+          "value": "Never",
+          "path": "Settings > Device care > Software update > Auto download"
+        },
+        "brightness_slider_pct": {
+          "value": "25",
+          "path": "Settings > Display (nivel exacto con QuickStar, Good Lock, Show bar levels)"
+        },
+        "screen_timeout": {
+          "value": "10 minutes",
+          "path": "Settings > Display > Screen timeout"
+        }
+      },
+      "environment": {
+        "ambient_temp_start_c": 21,
+        "ambient_temp_end_c": null,
+        "thermometer": "Termómetro de plástico interior/exterior, junto al soporte del teléfono",
+        "case_removed": true,
+        "surface": "Soporte (phone stand) sobre una superficie plana, lejos del sol y de salidas de aire",
+        "usb_cable_and_pc_port": "Cable USB-A a USB-C de 50 cm; puerto USB-A 3.2 Gen 1 de la PC",
+        "rebooted_before_session": true,
+        "background_apps_closed": true
+      },
+      "notes": "T5, sesión 1 (GEN R01, seis perfiles) sobre el índice de EXP-P100-D8-01-T02. Teléfono sin funda, en soporte sobre superficie plana. Motion smoothness en modo adaptativo (se mantiene igual en todas las sesiones). No molestar activo (igual que en las sesiones anteriores); modo avión activo durante las corridas."
+    }
+  },
+  "apks": {
+    "recorded": "2026-11-28T21:26:45+01:00",
+    "git": {
+      "head_commit": "a60c167419ab6301245d0e80ce825379210f5ef5",
+      "branch": "eval",
+      "sut_tree_app_src_main": "3fe173f1cba61d5e66e191ce28b25fe0b3d1b67e",
+      "sut_dirty_app_src_main": false,
+      "dirty_paths": [
+        "M eval/.gitignore",
+        " M eval/README.md",
+        " M eval/incidencias.csv",
+        " M eval/scripts/common.py",
+        " M eval/scripts/exp_p100.py",
+        "?? app/src/androidTest/java/com/example/tp1/eval/GenerationTest.kt",
+        "?? eval/scripts/gen.py"
+      ]
+    },
+    "build": "gradlew clean assembleDebug assembleDebugAndroidTest",
+    "jdk": {
+      "java_home": "C:\\Program Files\\Android\\Android Studio\\jbr",
+      "java_version_output": [
+        "openjdk version \"25.0.4.1\" 2026-08-18",
+        "OpenJDK Runtime Environment (build 25.0.4.1+-16960414-b635.79)",
+        "OpenJDK 64-Bit Server VM (build 25.0.4.1+-16960414-b635.79, mixed mode)"
+      ],
+      "release": {
+        "JAVA_VERSION": "25.0.4.1",
+        "IMPLEMENTOR": "JetBrains s.r.o.",
+        "JAVA_RUNTIME_VERSION": "25.0.4.1+-16960414-b635.79"
+      },
+      "jlink_present": true
+    },
+    "cargo": {
+      "path": "C:\\Users\\Diego\\.cargo\\bin\\cargo.EXE",
+      "version": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+    },
+    "environment_workarounds": [
+      "INC-0007: JAVA_HOME set for the gradlew command",
+      "INC-0008: %USERPROFILE%\\.cargo\\bin prepended to PATH for the gradlew command"
+    ],
+    "app": {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 107278060,
+      "sha256": "1449b71d6811e1cbd07c9526684cea76cbb1230297782ab0b3e572e64e632ad4"
+    },
+    "test": {
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 4168748,
+      "sha256": "5fc8102879ce4af6b015def329f02fe50ec816c865014690ef6247058a639ebf"
+    },
+    "app_matches_t02": true
+  },
+  "gguf": {
+    "code": "GEMMA3-REF",
+    "model": "google/gemma-3-270m-it",
+    "file": "gemma-3-270m-it-Q8_0.gguf",
+    "bytes": 291546144,
+    "sha256": "d156a5159f2f79c1b1d53c7c1cc20f1ff28ab8d00f17a292620aad13399b9698",
+    "quant": "Q8_0"
+  },
+  "embedding_artifact": {
+    "code": "JINA5N",
+    "role": "embedding (frozen, D1)",
+    "model": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+    "quant": "IQ4_NL",
+    "repo": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+    "revision": "ac5d898c8d382b17167c33e5c8af644a3519b47d",
+    "file": "v5-nano-retrieval-IQ4_NL.gguf",
+    "bytes": 152405056,
+    "sha256": "f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29",
+    "license": "cc-by-nc-4.0"
+  },
+  "index_run_id": "EXP-P100-D8-01-T02",
+  "retrieval": "R1, DocumentRetriever k = RAG_CHUNKS (10), selectRagMatches (A2, tau 0.55), unchanged app rule",
+  "generation": {
+    "system_prompt": "com.example.tp1.chat.CHAT_SYSTEM_PROMPT",
+    "sampling": {
+      "source": "app profile Lfm25_230M.kt:16-23 (the app's only sampling profile; same for the 6 candidates, as in T1)",
+      "temperature": 0.1,
+      "top_k": 50,
+      "repetition_penalty": 1.05,
+      "repetition_window": 64,
+      "frequency_penalty": 0.0,
+      "presence_penalty": 0.0
+    },
+    "seed": 42,
+    "seed_note": "fixed seed instead of the app's -1 (random), INC-0023",
+    "max_new_tokens": 256,
+    "context_tokens": 4096,
+    "deadline_ms": 120000,
+    "threads": "availableProcessors().coerceIn(1, 4)",
+    "per_query": "retrieval -> open SLM -> prepareChatRequest -> generate -> close (as ChatViewModel)"
+  },
+  "queries": {
+    "file": "Corpus/consultas_p100.csv",
+    "sha256": "7c4a842174f54f8fd7d400ea6436158d12ee5a5789650c1a00eadf6d478a75f5",
+    "measured": [
+      "QT01",
+      "QT02",
+      "QT03",
+      "QT04",
+      "QT05",
+      "QT06",
+      "QT07",
+      "QT08",
+      "QT09",
+      "QT10",
+      "QT11",
+      "QT12",
+      "QT13",
+      "QT14",
+      "QT15",
+      "QT16",
+      "QT17",
+      "QT18",
+      "QT19",
+      "QT20",
+      "QT21",
+      "QT22",
+      "QT23",
+      "QT24",
+      "QT25",
+      "QT26",
+      "QT27",
+      "QT28",
+      "QT29",
+      "QT30",
+      "QT31",
+      "QT32",
+      "QT33",
+      "QT34",
+      "QT35",
+      "QT36",
+      "QT37",
+      "QT38",
+      "QT39",
+      "QT40",
+      "QT41",
+      "QT42",
+      "QT43",
+      "QT44",
+      "QT45",
+      "QT46",
+      "QT47",
+      "QT48",
+      "QT49",
+      "QT50"
+    ],
+    "warmup": [
+      "QD01",
+      "QD02",
+      "QD03"
+    ],
+    "meta": [
+      {
+        "query_id": "QT01",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT02",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT03",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT04",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT05",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT06",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT07",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT08",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT09",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT10",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT11",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT12",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT13",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT14",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT15",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT16",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT17",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT18",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT19",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT20",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT21",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT22",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT23",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT24",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT25",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT26",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT27",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT28",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT29",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT30",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT31",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT32",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT33",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT34",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT35",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT36",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT37",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT38",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT39",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT40",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT41",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT42",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT43",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT44",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT45",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT46",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT47",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT48",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT49",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT50",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QD01",
+        "conjunto": "desarrollo",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD02",
+        "conjunto": "desarrollo",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD03",
+        "conjunto": "desarrollo",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD04",
+        "conjunto": "desarrollo",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD05",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD06",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD07",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD08",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD09",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD10",
+        "conjunto": "desarrollo",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD11",
+        "conjunto": "desarrollo",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD12",
+        "conjunto": "desarrollo",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD13",
+        "conjunto": "desarrollo",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD14",
+        "conjunto": "desarrollo",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD15",
+        "conjunto": "desarrollo",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD16",
+        "conjunto": "desarrollo",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD17",
+        "conjunto": "desarrollo",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QD18",
+        "conjunto": "desarrollo",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QD19",
+        "conjunto": "desarrollo",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QD20",
+        "conjunto": "desarrollo",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      }
+    ]
+  },
+  "thermal": {
+    "t0": {
+      "session_id": "SES-D8-01-2026-11-28-GEN-S1",
+      "time": "2026-11-28T21:45:00+01:00",
+      "epoch": 1795898700.1684644,
+      "battery_c": 24.7,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    "wait": {
+      "step": "wait_GEMMA3-REF_R01",
+      "session_id": "SES-D8-01-2026-11-28-GEN-S1",
+      "result": "timeout_10min",
+      "t0_c": 24.7,
+      "final_c": 27.0,
+      "started": "2026-11-28T22:24:34+01:00",
+      "last_sample": "2026-11-28T22:40:35+01:00",
+      "waited_s_approx": 960,
+      "samples": [
+        {
+          "time": "2026-11-28T22:24:34+01:00",
+          "battery_c": 36.1
+        },
+        {
+          "time": "2026-11-28T22:25:34+01:00",
+          "battery_c": 34.2
+        },
+        {
+          "time": "2026-11-28T22:26:34+01:00",
+          "battery_c": 33.1
+        },
+        {
+          "time": "2026-11-28T22:27:34+01:00",
+          "battery_c": 32.3
+        },
+        {
+          "time": "2026-11-28T22:28:34+01:00",
+          "battery_c": 31.6
+        },
+        {
+          "time": "2026-11-28T22:29:34+01:00",
+          "battery_c": 30.9
+        },
+        {
+          "time": "2026-11-28T22:30:34+01:00",
+          "battery_c": 30.4
+        },
+        {
+          "time": "2026-11-28T22:31:34+01:00",
+          "battery_c": 29.9
+        },
+        {
+          "time": "2026-11-28T22:32:34+01:00",
+          "battery_c": 29.5
+        },
+        {
+          "time": "2026-11-28T22:33:34+01:00",
+          "battery_c": 29.1
+        },
+        {
+          "time": "2026-11-28T22:34:34+01:00",
+          "battery_c": 28.7
+        },
+        {
+          "time": "2026-11-28T22:35:35+01:00",
+          "battery_c": 28.4
+        },
+        {
+          "time": "2026-11-28T22:36:35+01:00",
+          "battery_c": 28.1
+        },
+        {
+          "time": "2026-11-28T22:37:35+01:00",
+          "battery_c": 27.9
+        },
+        {
+          "time": "2026-11-28T22:38:35+01:00",
+          "battery_c": 27.6
+        },
+        {
+          "time": "2026-11-28T22:39:35+01:00",
+          "battery_c": 27.3
+        },
+        {
+          "time": "2026-11-28T22:40:35+01:00",
+          "battery_c": 27.0
+        }
+      ],
+      "note": "espera de 30 min interrumpida al aprobarse el máximo de 10 min (INC-0026); ya superaba 10 min",
+      "end": "2026-11-28T22:42:56+01:00"
+    },
+    "start_battery_c": 26.5,
+    "start_thermal_status": 0
+  },
+  "session_order": [
+    "LFM25-REF",
+    "QWEN35-OPT",
+    "GEMMA3-REF",
+    "LFM25-OPT",
+    "QWEN35-REF",
+    "GEMMA3-OPT"
+  ]
+}
