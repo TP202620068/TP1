@@ -17,13 +17,24 @@ Commit base del sistema bajo prueba: `a8aa42a1c2f5cdf5fe8a1646c38a9ae25c95213a` 
 | `configs/devices/D8-01.json` | Ficha del dispositivo |
 | `configs/sessions/` | Ficha manual de cada sesión (ajustes no legibles por adb, temperatura ambiente); ver su `README.md` |
 | `corpus/manifest.csv` | `unit_id,ruta,formato,sha256` (sin copiar documentos) |
+| `corpus/p100_manifest.csv` | Manifiesto del corpus P100 (D0001–D0100) sin `nombre_original`; lo escribe `scripts/p100_manifest.py` desde `../Corpus/manifest.csv` (local) |
+| `corpus/p100_manifest.sha256` | SHA-256 de la copia versionada y del manifiesto local |
 | `queries/` | Solo exportado desde el libro de Corpus (ver `queries/README.md`) |
-| `scripts/` | Scripts versionados (biblioteca estándar de Python) |
+| `scripts/` | Scripts versionados (biblioteca estándar de Python; `pypdf` solo para `check_no_corpus_text.py --p100`) |
 | `results/<run_id>/` | `config.json`, `environment.json`, `raw/`, `summary.json`, `events.log`, `checksums.txt` |
 | `incidencias.csv` | Formato de la hoja `Incidencias` |
 | `../app/src/androidTest/java/com/example/tp1/eval/` | Pruebas instrumentadas (`@ManualInference`, excluidas por defecto) |
 
 Los GGUF se descargan en `eval/.cache/` (ignorado por git). Otra ruta: `TP1_EVAL_CACHE`.
+
+## Excepciones de check_no_corpus_text
+`check_no_corpus_text.py --p100` busca en los archivos versionados que se le pasan ventanas de 24 caracteres del texto del corpus P100. Solo se omite una ventana si, sin espacios en los extremos, está dentro de una frase de `P100_ALLOWED`:
+
+| Frase | Motivo |
+|---|---|
+| `de la sede electrónica del` | Forma parte del texto de licencia del BOE (columna `licencia` de `corpus/p100_manifest.csv`, copiada de las fichas de `fuentes`) y aparece impresa en documentos del BOE. Falso positivo aceptado por el equipo. |
+
+Cualquier otra coincidencia se reporta y hace fallar la comprobación. Añadir una frase exige una decisión del equipo y una fila en esta tabla.
 
 ## Relevancia por solapamiento de offsets (acuerdo del equipo)
 - Los juicios se registran sobre la **unidad** (`unit_id`) y un **pasaje fuente**, expresado como rango de bytes UTF-8 semiabierto `[start, end)` sobre el **Markdown canónico** que produce la extracción de la app. No son bytes del archivo original.

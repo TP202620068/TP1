@@ -1,2 +1,4 @@
 # T1 scripts use only the Python standard library (tested with Python 3.14.5, SQLite 3.50.4 with FTS5).
 # openpyxl will be added, pinned, when export_queries.py (T2+) reads the Corpus workbook.
+# pypdf is only needed by check_no_corpus_text.py --p100 (PDF text layer of the P100 corpus).
+pypdf==6.14.0
