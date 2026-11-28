@@ -51,8 +51,34 @@ def queries() -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def toolchain() -> dict:
+    """JDK and cargo the build used: JAVA_HOME and PATH must be the ones set for the gradlew command."""
+    import os
+    import shutil
+    import subprocess
+    home = os.environ.get("JAVA_HOME")
+    if not home:
+        raise SystemExit("set JAVA_HOME to the JDK used for the build before recording")
+    java = Path(home) / "bin" / "java.exe"
+    version = subprocess.run([str(java), "-version"], capture_output=True, text=True).stderr.strip().splitlines()
+    release = {}
+    if (Path(home) / "release").exists():
+        for line in (Path(home) / "release").read_text(encoding="utf-8").splitlines():
+            key, _, value = line.partition("=")
+            if key in ("JAVA_VERSION", "IMPLEMENTOR", "JAVA_RUNTIME_VERSION"):
+                release[key] = value.strip('"')
+    cargo = shutil.which("cargo")
+    cargo_version = subprocess.run([cargo, "--version"], capture_output=True, text=True).stdout.strip() if cargo else None
+    return {"jdk": {"java_home": home, "java_version_output": version, "release": release,
+                    "jlink_present": (Path(home) / "bin" / "jlink.exe").exists()},
+            "cargo": {"path": cargo, "version": cargo_version},
+            "environment_workarounds": ["INC-0007: JAVA_HOME set for the gradlew command",
+                                        "INC-0008: %USERPROFILE%\\.cargo\\bin prepended to PATH for the gradlew command"]}
+
+
 def cmd_apks() -> int:
-    out = {"recorded": c.now_iso(), "git": c.git_state(), "build": "gradlew clean assembleDebug assembleDebugAndroidTest"}
+    out = {"recorded": c.now_iso(), "git": c.git_state(), "build": "gradlew clean assembleDebug assembleDebugAndroidTest",
+           **toolchain()}
     for key, path in APKS.items():
         out[key] = {"path": path.relative_to(c.REPO).as_posix(), "bytes": path.stat().st_size, "sha256": c.sha256_file(path)}
         print(key, out[key])
