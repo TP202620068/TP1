@@ -42,6 +42,8 @@ INDEX_RUN = "EXP-P100-D8-01-T02"
 PROFILES = ["LFM25-REF", "QWEN35-OPT", "GEMMA3-REF", "LFM25-OPT", "QWEN35-REF", "GEMMA3-OPT"]  # R01 order
 RECS = ("R01", "R02", "R03")
 SEED, MAX_NEW_TOKENS = 42, 256
+# INC-0026: maximum wait for T0 +/- 2 C reduced from 30 to 10 min (delivery deadline), from GEMMA3-REF R01 on.
+WAIT_MAX_S = 10 * 60
 WARMUP = ["QD01", "QD02", "QD03"]
 SAMPLING = {"source": "app profile Lfm25_230M.kt:16-23 (the app's only sampling profile; same for the 6 candidates, as in T1)",
             "temperature": 0.1, "top_k": 50, "repetition_penalty": 1.05, "repetition_window": 64,
@@ -190,7 +192,7 @@ def cmd_wait_temp(profile: str, rec: str) -> int:
         if rested and within:
             result = "reached"
             break
-        if now - start >= x.T_WAIT_MAX_S:
+        if now - start >= WAIT_MAX_S:
             result = "timeout"
             break
         time.sleep(x.POLL_S)
@@ -198,7 +200,7 @@ def cmd_wait_temp(profile: str, rec: str) -> int:
                          "final_c": t, "waited_s": round(time.time() - start), "samples": samples, "end": c.now_iso()})
     c.write_json(thermal_path(), th)
     if result == "timeout":
-        print("T0 +/- 2 C not reached in 30 min: the run goes ahead; record the temperature and open an incidencia.")
+        print(f"T0 +/- 2 C not reached in {WAIT_MAX_S // 60} min: the run goes ahead (INC-0026); the temperature is recorded.")
     return 0
 
 
@@ -365,6 +367,75 @@ def cmd_review_sheet() -> int:
     return 0
 
 
+F1_RUN = "GEN-F1-D8-01-R01"
+
+
+def f1_tokens(text: str) -> list[str]:
+    """Provisional normalization (team decision, pending Propuesta 3.7.1): NFC, casefold, \\w+ tokens."""
+    import re
+    import unicodedata
+    return re.findall(r"\w+", unicodedata.normalize("NFC", text).casefold())
+
+
+def token_f1(prediction: str, reference: str) -> float:
+    from collections import Counter
+    p, r = f1_tokens(prediction), f1_tokens(reference)
+    if not p or not r:
+        return 0.0
+    common = sum((Counter(p) & Counter(r)).values())
+    if common == 0:
+        return 0.0
+    precision, recall = common / len(p), common / len(r)
+    return 2 * precision * recall / (precision + recall)
+
+
+def cmd_f1() -> int:
+    """F1 per profile on R01 over the 40 answerable evaluation queries; empty answers and threshold abstentions score 0."""
+    import p100_eval as pe
+    with open(ANSWERS, encoding="utf-8-sig", newline="") as f:
+        refs = {r["query_id"]: r for r in csv.DictReader(f)}
+    meta = {m["query_id"]: m for m in x.query_meta(x.queries())}
+    answerable = [q for q, m in meta.items() if m["conjunto"] == "evaluacion" and m["respondible"] == "Sí"]
+    unanswerable = [q for q, m in meta.items() if m["conjunto"] == "evaluacion" and m["respondible"] != "Sí"]
+    missing = [q for q in answerable if refs.get(q, {}).get("estado") != "aprobada" or not refs[q]["respuesta_referencia"].strip()]
+    if missing:
+        raise SystemExit(f"reference answers not approved for: {missing}")
+    results, per_query = {}, {}
+    for profile in PROFILES:
+        run = c.RESULTS / run_id(profile, "R01")
+        answers = {a["query_id"]: a["answer"] for a in c.load_json(run / "raw" / "answers.json")["answers"]}
+        rows = {q["query_id"]: q for q in c.load_json(run / "summary.json")["queries"]}
+        scores = {q: (0.0 if rows[q]["abstention"] else token_f1(answers.get(q, ""), refs[q]["respuesta_referencia"])) for q in answerable}
+        generated = [q for q in answerable if rows[q]["abstention"] is None]
+        by_type = {}
+        for t in sorted({meta[q]["tipo"] for q in answerable}):
+            qs = [q for q in answerable if meta[q]["tipo"] == t]
+            by_type[t] = {"n": len(qs), "mean": statistics.fmean(scores[q] for q in qs),
+                          "ci95_bootstrap": pe.bootstrap([scores[q] for q in qs])}
+        results[profile] = {
+            "f1_mean": statistics.fmean(scores.values()), "ci95_bootstrap": pe.bootstrap(list(scores.values())), "n": len(scores),
+            "f1_generated_only": {"n": len(generated), "mean": statistics.fmean(scores[q] for q in generated) if generated else None},
+            "threshold_abstentions_answerable": sum(1 for q in answerable if rows[q]["abstention"] == "threshold"),
+            "empty_answers_answerable": sum(1 for q in generated if not answers.get(q, "")),
+            "by_type": by_type,
+            "unanswerable_with_generated_text": sum(1 for q in unanswerable if rows[q]["abstention"] is None and answers.get(q, "")),
+            "unanswerable_total": len(unanswerable)}
+        per_query[profile] = scores
+    run = c.run_dir(F1_RUN)
+    c.write_json(run / "config.json", {
+        "run_id": F1_RUN, "phase": "T5", "source_runs": [run_id(p, "R01") for p in PROFILES],
+        "references": {"file": "Corpus/respuestas_p100.csv (local, not versioned)", "sha256": c.sha256_file(ANSWERS),
+                       "approved_answerable": len(answerable)},
+        "normalization": "NFC, casefold, \\w+ tokens; no accent stripping, no stopwords (provisional, pending Propuesta 3.7.1)",
+        "rules": "token-overlap F1; empty answer = 0; threshold abstention on an answerable query = 0; mean over the 40 answerable evaluation queries",
+        "bootstrap": {"resamples": pe.BOOTSTRAP, "seed": pe.SEED, "unit": "query"}, "git": c.git_state()})
+    c.write_json(run / "f1.json", {"run_id": F1_RUN, "profiles": results, "per_query": per_query})
+    c.write_checksums(run)
+    for p, r in results.items():
+        print(p, round(r["f1_mean"], 4), r["ci95_bootstrap"], "generated-only", r["f1_generated_only"], "unans-with-text", r["unanswerable_with_generated_text"])
+    return 0
+
+
 if __name__ == "__main__":
     argv = sys.argv[1:]
 
@@ -380,7 +451,7 @@ if __name__ == "__main__":
         "temp-baseline": cmd_temp_baseline, "wait-temp": lambda: cmd_wait_temp(profile, rec),
         "run": lambda: cmd_run(profile, rec),
         "summary": lambda: (print(summarize(profile, rec)["checks"]), 0)[1],
-        "template": cmd_template, "review-sheet": cmd_review_sheet,
+        "template": cmd_template, "review-sheet": cmd_review_sheet, "f1": cmd_f1,
         "order": lambda: (print(order(rec)), 0)[1],
     }
     if len(argv) != 1 or argv[0] not in cmds:
