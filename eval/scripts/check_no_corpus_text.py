@@ -15,6 +15,7 @@ P100_ALLOWED (README, "Excepciones de check_no_corpus_text"); every other hit is
 from __future__ import annotations
 
 import csv
+import html
 import json
 import re
 import sys
@@ -86,7 +87,8 @@ def p100_texts(corpus: Path) -> list[tuple[str, str]]:
         elif ext == ".docx":
             with zipfile.ZipFile(p) as z:
                 xml = z.read("word/document.xml").decode("utf-8")
-            texts.append((p.stem, re.sub(r"<[^>]+>", "", re.sub(r"</w:p>|<w:br/>|<w:tab/>", "\n", xml))))
+            body = re.sub(r"<[^>]+>", "", re.sub(r"</w:p>|<w:br/>|<w:tab/>", "\n", xml))
+            texts.append((p.stem, html.unescape(body)))  # XML entities: &amp; -> &, etc.
         elif ext == ".pdf":
             texts.append((p.stem, "\n".join(pg.extract_text() or "" for pg in PdfReader(str(p)).pages)))
     texts += [(f"ocr_referencia/{p.name}", p.read_text(encoding="utf-8"))
