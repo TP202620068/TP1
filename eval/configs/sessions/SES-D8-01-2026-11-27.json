@@ -11,7 +11,7 @@
     "motion_smoothness": {"value": "Adaptive", "path": "Settings > Display > Motion smoothness"},
     "auto_optimization_restart": {"value": "Off", "path": "Settings > Device care > Auto optimization > Auto restart"},
     "ram_plus": {"value": "On / 8 GB", "path": "Settings > Device care > Memory > RAM Plus"},
-    "modes_and_routines_active": {"value": "No modes / No routines", "path": "Settings > Modes and Routines"},
+    "modes_and_routines_active": {"value": "Do Not Disturb activo / No routines", "path": "Settings > Modes and Routines"},
     "auto_sync": {"value": "Off", "path": "Settings > Accounts and backup > Manage accounts"},
     "play_store_auto_update": {"value": "Don't auto-update apps", "path": "Play Store > Account > Settings > Network preferences > Auto-update apps"},
     "software_update_auto_download": {"value": "Never", "path": "Settings > Device care > Software update > Auto download"},
@@ -28,5 +28,5 @@
     "rebooted_before_session": true,
     "background_apps_closed": true
   },
-  "notes": "Teléfono sin funda, en soporte sobre superficie plana. Motion smoothness en modo adaptativo (se mantiene igual en todas las sesiones)."
+  "notes": "Teléfono sin funda, en soporte sobre superficie plana. Motion smoothness en modo adaptativo (se mantiene igual en todas las sesiones). Corregido el 2026-11-28: la etiqueta anterior no reflejaba que No molestar estaba activo; la configuración real no cambió."
 }
