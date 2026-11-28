@@ -11,6 +11,16 @@
                 <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
             </intent-filter>
         </provider>
+        <provider
+            android:name="com.example.tp1.eval.EvalCorpusProvider"
+            android:authorities="com.example.tp1.eval.corpus"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
         <activity android:name="com.example.tp1.ViewerProbeActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

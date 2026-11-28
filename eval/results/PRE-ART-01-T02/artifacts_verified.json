@@ -1,0 +1,21 @@
+{
+  "finished": "2026-11-28T03:59:44+01:00",
+  "artifacts": [
+    {
+      "code": "JINA5N",
+      "repo": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+      "revision": "ac5d898c8d382b17167c33e5c8af644a3519b47d",
+      "file": "v5-nano-retrieval-IQ4_NL.gguf",
+      "url": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-retrieval/resolve/ac5d898c8d382b17167c33e5c8af644a3519b47d/v5-nano-retrieval-IQ4_NL.gguf",
+      "local_path": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache\\jinaai__jina-embeddings-v5-text-nano-retrieval\\ac5d898c8d382b17167c33e5c8af644a3519b47d\\v5-nano-retrieval-IQ4_NL.gguf",
+      "bytes_expected": 152405056,
+      "bytes_actual": 152405056,
+      "sha256_expected": "f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29",
+      "sha256_actual": "f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29",
+      "verified": true,
+      "license_files": [
+        "README.md"
+      ]
+    }
+  ]
+}

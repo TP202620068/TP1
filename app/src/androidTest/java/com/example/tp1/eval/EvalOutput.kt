@@ -32,6 +32,21 @@ internal object EvalOutput {
         check(staged.renameTo(file)) { "Cannot publish $name" }
     }
 
+    /** Large outputs (vectors) are streamed; same staged-then-renamed publication as [write]. */
+    fun writeStream(runId: String, name: String, body: (java.io.Writer) -> Unit) {
+        val file = File(runDirectory(runId), name)
+        val staged = File(file.parentFile, "$name.part")
+        staged.bufferedWriter(Charsets.UTF_8).use(body)
+        check(staged.renameTo(file)) { "Cannot publish $name" }
+    }
+
+    fun writeText(runId: String, name: String, text: String) = writeStream(runId, name) { it.write(text) }
+
+    /** Resets VmHWM of this process (Linux clear_refs "5"). Returns null on success, the error otherwise. */
+    fun resetPeakRss(): String? = try {
+        File("/proc/self/clear_refs").writeText("5"); null
+    } catch (error: Exception) { "${error.javaClass.name}: ${error.message}" }
+
     fun nanos(): Long = SystemClock.elapsedRealtimeNanos()
 
     /** VmHWM/VmRSS/RssAnon/RssFile in kB from /proc/self/status, plus native heap and system availability. */

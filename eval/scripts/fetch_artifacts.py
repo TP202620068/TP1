@@ -1,7 +1,7 @@
 """PRE-ART-01: download pinned GGUF revisions, verify bytes/SHA-256, keep license files.
 
-Usage: python -I eval/scripts/fetch_artifacts.py [CODE ...]   (default: the 6 SLM candidates)
-Writes results/PRE-ART-01-T01/{config.json,artifacts_verified.json,licenses/*,events.log,checksums.txt}.
+Usage: python -I eval/scripts/fetch_artifacts.py [--run PRE-ART-01-Tnn] [CODE ...]   (default: T01, the 6 SLM candidates)
+Writes results/<run>/{config.json,artifacts_verified.json,licenses/*,events.log,checksums.txt}; refuses an existing run.
 """
 from __future__ import annotations
 
@@ -25,11 +25,13 @@ def get(url: str, dest: Path) -> None:
     tmp.replace(dest)
 
 
-def main(codes: list[str]) -> int:
+def main(codes: list[str], run_id: str = "PRE-ART-01-T01") -> int:
     arts = c.artifacts()
     codes = codes or [k for k, a in arts.items() if a["role"] == "candidate"]
-    run = c.run_dir("PRE-ART-01-T01")
-    c.write_json(run / "config.json", {"run_id": "PRE-ART-01-T01", "started": c.now_iso(), "git": c.git_state(),
+    if (c.RESULTS / run_id / "artifacts_verified.json").exists():
+        raise SystemExit(f"{run_id} already exists; use --run with a new trial")
+    run = c.run_dir(run_id)
+    c.write_json(run / "config.json", {"run_id": run_id, "started": c.now_iso(), "git": c.git_state(),
                                        "codes": codes, "cache_dir": str(c.CACHE)})
     out, failed = [], 0
     for code in codes:
@@ -63,4 +65,12 @@ def main(codes: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    argv = sys.argv[1:]
+    run_id = "PRE-ART-01-T01"
+    if "--run" in argv:
+        i = argv.index("--run")
+        run_id = argv[i + 1]
+        del argv[i:i + 2]
+    if not run_id.startswith("PRE-ART-01-T") or not run_id[12:].isdigit():
+        raise SystemExit(f"invalid run id {run_id!r}")
+    sys.exit(main(argv, run_id))

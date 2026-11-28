@@ -1,0 +1,32 @@
+{
+  "recorded": "2026-11-28T04:28:36+01:00",
+  "git": {
+    "head_commit": "043d8d026310a64260673213a12f8aec6e00cd3f",
+    "branch": "eval",
+    "sut_tree_app_src_main": "35984447c69b7f1826ea3e0ad8a6914201fa9226",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "M app/src/androidTest/AndroidManifest.xml",
+      " M app/src/androidTest/java/com/example/tp1/eval/EvalOutput.kt",
+      " M eval/scripts/fetch_artifacts.py",
+      "?? app/src/androidTest/java/com/example/tp1/eval/CorpusExportTest.kt",
+      "?? app/src/androidTest/java/com/example/tp1/eval/EvalCorpusProvider.java",
+      "?? eval/configs/sessions/SES-D8-01-2026-11-28.json",
+      "?? eval/results/PRE-ART-01-T02/",
+      "?? eval/scripts/corpus_manifest.py",
+      "?? eval/scripts/exp_ens.py",
+      "?? eval/scripts/validate_passages.py"
+    ]
+  },
+  "build": "gradlew clean assembleDebug assembleDebugAndroidTest",
+  "app": {
+    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 107278060,
+    "sha256": "e007a92e13bb709777e1597bf631e2f34d26c90dfdf0b3f7e70af55b733e85bc"
+  },
+  "test": {
+    "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "bytes": 4014940,
+    "sha256": "f6a3988788a223b25e3b53880480d334a2d5e15b0eb5879f2b4a0797df2b3be1"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "PRE-ART-01-T02",
+  "started": "2026-11-28T03:55:30+01:00",
+  "git": {
+    "head_commit": "043d8d026310a64260673213a12f8aec6e00cd3f",
+    "branch": "eval",
+    "sut_tree_app_src_main": "35984447c69b7f1826ea3e0ad8a6914201fa9226",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "M eval/scripts/fetch_artifacts.py",
+      "?? eval/configs/sessions/SES-D8-01-2026-11-28.json",
+      "?? eval/scripts/corpus_manifest.py"
+    ]
+  },
+  "codes": [
+    "JINA5N"
+  ],
+  "cache_dir": "C:\\Users\\Diego\\Downloads\\TEMP\\UNI\\TP1-2026_02\\TP1\\eval\\.cache"
+}
