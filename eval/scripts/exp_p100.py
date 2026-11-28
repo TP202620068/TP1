@@ -609,12 +609,13 @@ def cmd_query(trial: str, rec: str) -> int:
         "index_run_id": exp_id(trial), "k": K, "warmup_query_ids": WARMUP,
         "queries": {"file": "Corpus/consultas_p100.csv", "sha256": QUERIES_SHA256, "count": len(qs), "meta": query_meta(qs),
                     "note": "query texts are sent to the device only; they are not versioned"},
-        "thermal": {"t0": t0_rec, "wait": wait, "start_battery_c": battery_c()},
+        "thermal": {"t0": t0_rec, "wait": wait, "start_battery_c": battery_c(), "start_thermal_status": thermal_status()},
         "runtime": exp_cfg["runtime"]})
     payload = {"phase": "query", "index_run_id": exp_id(trial), "rec_run_id": rid, "k": K, "warmup_query_ids": WARMUP,
                "queries": [{"query_id": q["query_id"], "texto": q["texto"]} for q in qs]}
     ok = instrument(run, "query", f"{rid}.json", payload)
-    th["events"].append({"step": f"query_{rec}", "end": c.now_iso(), "end_epoch": time.time(), "end_battery_c": battery_c()})
+    th["events"].append({"step": f"query_{rec}", "session_id": sid, "end": c.now_iso(), "end_epoch": time.time(),
+                         "end_battery_c": battery_c(), "end_thermal_status": thermal_status()})
     c.write_json(thermal_path(trial), th)
     pull(rid, run)
     s = summarize_rec(trial, rec)

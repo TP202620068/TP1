@@ -332,7 +332,21 @@ def cmd_metrics(trial: str) -> int:
             s = c.load_json(p)
             latency[rec] = {"total_ms": s["latency_ms"]["total_ms"], "search_ms": s["latency_ms"]["search_ms"],
                             "embed_ms": s["latency_ms"]["embed_ms"], "index_size": s["index_size"]}
-    out = {}
+    # Same fragments and same queries for R0, R1 and R2.
+    fragment_ids = {chunk_id(u, f["ordinal"]) for u, fs in frags.items() for f in fs}
+    consistency = {
+        "fragments_in_export": len(fragment_ids),
+        "queries_evaluated": used,
+        "all_methods_rank_every_evaluated_query": {n: all(q in r for q in used) for n, r in rankings.items()},
+        "ranked_ids_within_exported_fragments": {n: all(cid in fragment_ids for q in used for cid in r.get(q, [])) for n, r in rankings.items()},
+        "qrels_within_exported_fragments": all(rel["chunk_id"] in fragment_ids for q in used for rel in qrels[q]["relevant"]),
+        "r1_index_size_per_rec": {rec: v["index_size"]["active_chunks"] for rec, v in latency.items()},
+    }
+    consistency["passed"] = (all(consistency["all_methods_rank_every_evaluated_query"].values())
+                             and all(consistency["ranked_ids_within_exported_fragments"].values())
+                             and consistency["qrels_within_exported_fragments"]
+                             and all(n == len(fragment_ids) for n in consistency["r1_index_size_per_rec"].values()))
+    out, comparison = {}, {}
     for name, ranking in rankings.items():
         rows = {q: per_query_metrics(ranking.get(q, []), {r["chunk_id"]: r["grade"] for r in qrels[q]["relevant"]}) for q in used}
         agg = {}
@@ -342,7 +356,9 @@ def cmd_metrics(trial: str) -> int:
         by_type = {}
         for t in sorted({meta[q]["tipo"] for q in used}):
             qs = [q for q in used if meta[q]["tipo"] == t]
-            by_type[t] = {"n": len(qs), **{m: statistics.fmean(rows[q][m] for q in qs) for m in ("recall@5", "precision@5", "mrr@10", "ndcg@10")}}
+            by_type[t] = {"n": len(qs), **{m: {"mean": statistics.fmean(rows[q][m] for q in qs),
+                                                "ci95_bootstrap": bootstrap([rows[q][m] for q in qs])}
+                                            for m in ("recall@5", "precision@5", "mrr@10", "ndcg@10")}}
         # Sensitivity (INC-0016): D0023 is not indexed (needsOcr) and is an expected document of QT23 and QT28.
         reduced = [q for q in used if q not in SENSITIVITY_EXCLUDE]
         sensitivity = {"excluded": [q for q in SENSITIVITY_EXCLUDE if q in used], "queries_evaluated": len(reduced),
@@ -370,9 +386,201 @@ def cmd_metrics(trial: str) -> int:
         c.write_json(run / "metrics.json", result)
         c.write_checksums(run)
         out[name] = {m: round(v["mean"], 4) if v["mean"] is not None else None for m, v in agg.items()}
+        comparison[name] = {"aggregate": agg, "by_type": by_type, "sensitivity_without_d0023_queries": sensitivity}
+
+    # Separate OCR accuracy report (information only; OCR queries are judged at document level).
+    ocr = [{"query_id": e["query_id"], "conjunto": e["conjunto"], "unit_id": p["unit_id"],
+            "passage_in_app_ocr": p.get("located_words_casefold"),
+            **{k: (p.get("ocr_accuracy_vs_reference") or {}).get(k) for k in ("accuracy", "wer", "ref_words", "hyp_words", "edits")}}
+           for e in report["queries"] if e["level"] == "documento" for p in e["passages"]]
+    ev_acc = [o["accuracy"] for o in ocr if o["conjunto"] == "evaluacion" and o["accuracy"] is not None]
+    r1 = c.load_json(c.RESULTS / "REC-R1-D8-01-R01" / "metrics.json")
+    c.write_json(exp / "metrics_comparison.json", {
+        "run_id": x.exp_id(trial), "methods": ["R0", "R1", "R2"], "consistency": consistency,
+        "bootstrap": {"resamples": BOOTSTRAP, "seed": SEED, "unit": "query"}, "relevance": "binary, grade 2 or 0",
+        "comparison": comparison,
+        "latency_r1_vs_index": {"fragments_in_index": len(fragment_ids), "by_rec": latency,
+                                "across_recs": r1.get("latency_across_recs"), "threshold_p95_ms": 1000},
+        "ocr_accuracy": {"note": "word accuracy of the app OCR output vs ocr_referencia; information only",
+                         "evaluation_mean_accuracy": statistics.fmean(ev_acc) if ev_acc else None,
+                         "evaluation_below_0_90": sum(1 for a in ev_acc if a < 0.9), "rows": ocr}})
+    c.write_checksums(exp)
+    print("consistency passed:", consistency["passed"], "| fragments", len(fragment_ids), "| queries", len(used))
     print("queries evaluated:", len(used), "excluded:", excluded)
     for name, v in out.items():
         print(name, v)
+    return 0 if consistency["passed"] else 1
+
+
+def paired_bootstrap(a: list[float], b: list[float]) -> dict:
+    """Mean of a-b and 95 % CI resampling queries (same indices for both methods), fixed seed."""
+    rng = random.Random(SEED)
+    n = len(a)
+    diffs = [x_ - y_ for x_, y_ in zip(a, b)]
+    means = sorted(statistics.fmean(diffs[i] for i in rng.choices(range(n), k=n)) for _ in range(BOOTSTRAP))
+    return {"mean": statistics.fmean(diffs), "ci95_bootstrap": {"low": means[int(0.025 * BOOTSTRAP)], "high": means[int(0.975 * BOOTSTRAP) - 1]},
+            "n": n}
+
+
+def cmd_analysis(trial: str) -> int:
+    """First relevant rank per method (exact-match and OCR queries), R0 top-5 failure causes, paired bootstrap."""
+    exp, raw, frags, summary = load_export(trial)
+    comp_path = exp / "metrics_comparison.json"
+    comp = c.load_json(comp_path)
+    qrels = c.load_json(exp / "relevance" / "qrels.json")["qrels"]
+    report = {e["query_id"]: e for e in c.load_json(exp / "relevance" / "relevance_report.json")["queries"]}
+    qs = {q["query_id"]: q for q in x.queries()}
+    meta = {m["query_id"]: m for m in x.query_meta(list(qs.values()))}
+    manifest = {u["unit_id"]: u for u in x.manifest()}
+    rankings = {
+        "R0": {q: [i["chunk_id"] for i in r] for q, r in c.load_json(c.RESULTS / "REC-R0-D8-01-R01" / "ranking.json")["rankings"].items()},
+        "R1": {q: [i["chunk_id"] for i in r] for q, r in r1_ranking("R01").items()},
+        "R2": {q: [i["chunk_id"] for i in r] for q, r in c.load_json(c.RESULTS / "REC-R2-D8-01-R01" / "ranking.json")["rankings"].items()},
+    }
+    depth = {"R0": x.K, "R1": x.K, "R2": FINAL}
+    canon = {u: (raw / f"canonical_{u}.md").read_text(encoding="utf-8") for u in frags if (raw / f"canonical_{u}.md").exists()}
+    norm = {u: ws_norm(t, True)[0].casefold() for u, t in canon.items()}
+
+    rows = []
+    for t in ("Coincidencia exacta", "OCR"):
+        for qid in sorted(q for q, m in meta.items() if m["tipo"] == t and m["conjunto"] == "evaluacion"):
+            rel = {r["chunk_id"] for r in qrels[qid]["relevant"]}
+            row = {"query_id": qid, "tipo": t, "relevant": len(rel), "documents": report[qid]["documents"]}
+            for name, r in rankings.items():
+                pos = next((i + 1 for i, cid in enumerate(r.get(qid, [])) if cid in rel), None)
+                row[f"first_relevant_{name}"] = pos if pos is not None else f"fuera del top-{depth[name]}"
+            r0_pos = row["first_relevant_R0"]
+            if not isinstance(r0_pos, int) or r0_pos > 5:
+                docs = report[qid]["documents"]
+                top5 = rankings["R0"].get(qid, [])[:5]
+                passages = [p.strip() for p in qs[qid]["pasaje_esperado"].split("|") if p.strip()]
+                elsewhere = sorted({u for p in passages for u, t_ in norm.items()
+                                    if u not in docs and ws_norm(p, True)[0].casefold() in t_})
+                same_doc_top5 = sum(1 for cid in top5 if cid.split("#")[0] in docs)
+                if t == "OCR":
+                    cause = "OCR: la salida de la app difiere de la referencia" if not all(
+                        p.get("located_words_casefold") for p in report[qid]["passages"]) else "OCR: pasaje presente en la salida de la app"
+                elif elsewhere:
+                    cause = "texto repetido en otros documentos"
+                elif same_doc_top5:
+                    cause = "texto repetido dentro del mismo documento (otros fragmentos del documento esperado en el top-5)"
+                else:
+                    cause = "otro: el top-5 de R0 son fragmentos de otros documentos sin el pasaje"
+                row["r0_top5_failure"] = {"cause": cause, "passage_in_other_documents": elsewhere,
+                                          "top5_from_expected_document": same_doc_top5,
+                                          "expected_document_format": [manifest[u]["formato"] for u in docs],
+                                          "expected_document_group": [manifest[u]["grupo"] for u in docs]}
+            rows.append(row)
+    qt15_16 = {q: {"tipo": meta[q]["tipo"], **{f"first_relevant_{n}": next((i + 1 for i, cid in enumerate(r.get(q, []))
+                                                                              if cid in {x_["chunk_id"] for x_ in qrels[q]["relevant"]}), f"fuera del top-{depth[n]}")
+                                               for n, r in rankings.items()}} for q in ("QT15", "QT16")}
+
+    per_query = {n: c.load_json(c.RESULTS / f"REC-{n}-D8-01-R01" / "metrics.json")["per_query"] for n in ("R0", "R1", "R2")}
+    used = comp["consistency"]["queries_evaluated"]
+    reduced = [q for q in used if q not in SENSITIVITY_EXCLUDE]
+    pairs = (("R1", "R0"), ("R1", "R2"), ("R2", "R0"))
+    paired = {}
+    for label, qset in (("global", used), ("sin_QT23_QT28", reduced)):
+        paired[label] = {f"{a}-{b}": {m: paired_bootstrap([per_query[a][q][m] for q in qset], [per_query[b][q][m] for q in qset])
+                                       for m in ("recall@5", "mrr@10", "ndcg@10")} for a, b in pairs}
+    comp["first_relevant_rank"] = {"note": "posición del primer fragmento relevante; R0/R1 hasta top-50, R2 hasta top-10",
+                                   "rows": rows, "qt15_qt16": qt15_16,
+                                   "qt15_qt16_note": "QT15 y QT16 son de paráfrasis, no de coincidencia exacta ni OCR"}
+    comp["paired_bootstrap"] = {"resamples": BOOTSTRAP, "seed": SEED, "unit": "query (mismos índices para ambos métodos)",
+                                "results": paired}
+    c.write_json(comp_path, comp)
+    c.write_checksums(exp)
+    for r in rows:
+        print(r["query_id"], r["tipo"], r["relevant"], r["first_relevant_R0"], r["first_relevant_R1"], r["first_relevant_R2"],
+              (r.get("r0_top5_failure") or {}).get("cause", ""), (r.get("r0_top5_failure") or {}).get("passage_in_other_documents", ""))
+    print("QT15/QT16", qt15_16)
+    for label, d in paired.items():
+        for pair, ms in d.items():
+            print(label, pair, {m: f"{v['mean']:+.3f} [{v['ci95_bootstrap']['low']:+.3f}, {v['ci95_bootstrap']['high']:+.3f}]" for m, v in ms.items()})
+    return 0
+
+
+def cmd_sensitivity(trial: str) -> int:
+    """Post hoc sensitivities (after seeing the results): OCR passages found in text documents, and document-level Recall@5."""
+    exp, raw, frags, summary = load_export(trial)
+    comp_path = exp / "metrics_comparison.json"
+    comp = c.load_json(comp_path)
+    qrels = c.load_json(exp / "relevance" / "qrels.json")["qrels"]
+    report = {e["query_id"]: e for e in c.load_json(exp / "relevance" / "relevance_report.json")["queries"]}
+    qs = {q["query_id"]: q for q in x.queries()}
+    manifest = {u["unit_id"]: u for u in x.manifest()}
+    used = comp["consistency"]["queries_evaluated"]
+    rankings = {
+        "R0": {q: [i["chunk_id"] for i in r] for q, r in c.load_json(c.RESULTS / "REC-R0-D8-01-R01" / "ranking.json")["rankings"].items()},
+        "R1": {q: [i["chunk_id"] for i in r] for q, r in r1_ranking("R01").items()},
+        "R2": {q: [i["chunk_id"] for i in r] for q, r in c.load_json(c.RESULTS / "REC-R2-D8-01-R01" / "ranking.json")["rankings"].items()},
+    }
+    text_units = [u for u in frags if manifest[u]["formato"] in ("pdf", "docx", "txt") and (raw / f"canonical_{u}.md").exists()]
+    canon = {u: (raw / f"canonical_{u}.md").read_text(encoding="utf-8") for u in text_units}
+
+    # 1. OCR passages that also appear verbatim (same rules as the main qrels) in fragments of text documents.
+    ocr_rows, extended = [], {q: {r["chunk_id"]: r["grade"] for r in qrels[q]["relevant"]} for q in qrels}
+    for qid, e in sorted(report.items()):
+        if e["level"] != "documento":
+            continue
+        passages = [p for p in qs[qid]["pasaje_esperado"].split("|") if p.strip()]
+        hits = {}
+        for p in passages:
+            for u in text_units:
+                level, found = locate(p, canon[u])
+                for start, end in found:
+                    for f in frags[u]:
+                        if f["start_byte"] < end and start < f["end_byte"]:
+                            hits.setdefault(u, set()).add(chunk_id(u, f["ordinal"]))
+        for cids in hits.values():
+            for cid in cids:
+                extended[qid][cid] = GRADE
+        ocr_rows.append({"query_id": qid, "conjunto": e["conjunto"], "expected_image": e["documents"],
+                         "text_documents_with_passage": sorted(hits), "added_fragments": sorted(cid for v in hits.values() for cid in v)})
+
+    def aggregate(qset, rel_of):
+        out = {}
+        for name, r in rankings.items():
+            rows = {q: per_query_metrics(r.get(q, []), rel_of(q)) for q in qset}
+            out[name] = {m: statistics.fmean(rows[q][m] for q in qset) for m in ("recall@5", "precision@5", "mrr@10", "ndcg@10")}
+        return out
+    main = aggregate(used, lambda q: {r["chunk_id"]: r["grade"] for r in qrels[q]["relevant"]})
+    ext = aggregate(used, lambda q: extended[q])
+    comp["sensitivity_ocr_passage_in_text_documents"] = {
+        "post_hoc": True,
+        "note": "post hoc, hecha tras ver los resultados; los qrels principales no cambian. Cuenta además como relevantes los "
+                "fragmentos de documentos de texto donde el pasaje de una consulta OCR aparece textualmente (mismas reglas de "
+                "localización que los qrels principales)",
+        "ocr_queries": ocr_rows, "queries_evaluated": len(used),
+        "aggregate_main": main, "aggregate_extended": ext,
+        "difference_extended_minus_main": {n: {m: ext[n][m] - main[n][m] for m in main[n]} for n in main}}
+
+    # 2. Document-level Recall@5: is any fragment of each expected (indexed) document in the top-5?
+    doc_rows, doc_agg = {}, {}
+    for name, r in rankings.items():
+        vals = []
+        for q in used:
+            docs = [u for u in report[q]["documents"] if report[q]["document_status"].get(u) == "indexed"]
+            top5_docs = {cid.split("#")[0] for cid in r.get(q, [])[:5]}
+            v = sum(1 for u in docs if u in top5_docs) / min(len(docs), 5) if docs else None
+            doc_rows.setdefault(q, {})[name] = v
+            if v is not None:
+                vals.append(v)
+        doc_agg[name] = {"mean": statistics.fmean(vals), "ci95_bootstrap": bootstrap(vals), "n": len(vals)}
+    comp["sensitivity_document_level_recall5"] = {
+        "post_hoc": True,
+        "definition": "por consulta: documentos esperados indexados con algún fragmento en el top-5 / min(documentos esperados indexados, 5); "
+                      "D0023 (no indexado, INC-0016) no cuenta en el denominador",
+        "aggregate": doc_agg, "per_query": doc_rows}
+    c.write_json(comp_path, comp)
+    c.write_checksums(exp)
+    for r in ocr_rows:
+        print(r["query_id"], r["conjunto"], r["expected_image"], "text docs:", r["text_documents_with_passage"], "fragments:", r["added_fragments"])
+    for n in main:
+        print(n, "main", {m: round(v, 3) for m, v in main[n].items()}, "| extended", {m: round(v, 3) for m, v in ext[n].items()},
+              "| diff", {m: round(ext[n][m] - main[n][m], 3) for m in main[n]})
+    for n, v in doc_agg.items():
+        print(n, "doc-level Recall@5", round(v["mean"], 3), [round(v["ci95_bootstrap"]["low"], 3), round(v["ci95_bootstrap"]["high"], 3)])
     return 0
 
 
@@ -381,7 +589,8 @@ if __name__ == "__main__":
     if "--trial" not in argv:
         raise SystemExit("--trial is required (e.g. --trial T02)")
     i = argv.index("--trial"); trial = argv[i + 1]; del argv[i:i + 2]
-    commands = {"relevance": cmd_relevance, "rank": cmd_rank, "metrics": cmd_metrics}
+    commands = {"relevance": cmd_relevance, "rank": cmd_rank, "metrics": cmd_metrics, "analysis": cmd_analysis,
+                "sensitivity": cmd_sensitivity}
     if len(argv) != 1 or argv[0] not in commands:
         raise SystemExit(__doc__)
     sys.exit(commands[argv[0]](trial))
