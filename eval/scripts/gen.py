@@ -449,12 +449,24 @@ def cmd_fidelity() -> int:
         summary = c.load_json(c.RESULTS / run_id(profile, "R01") / "summary.json")["queries"]
         gen = {q["query_id"]: q for q in summary}
         sheet = {r["query_id"]: r for r in mine}
-        # Unanswerable: threshold abstention, an empty answer (no claims) or a manual "sí" count as abstention.
-        abst = {q: (gen[q]["abstention"] == "threshold" or q not in sheet or _yes(sheet[q]["abstencion"])) for q in unanswerable}
+        # Unanswerable: only a threshold abstention or a manual "sí" counts as a correct abstention. An empty answer
+        # (generated, no text, so not in the sheet) is reported apart as "vacía" and is not a correct abstention.
+        detail = {}
+        for q in unanswerable:
+            if gen[q]["abstention"] == "threshold":
+                detail[q] = "umbral"
+            elif q not in sheet:
+                detail[q] = "vacía"
+            else:
+                detail[q] = "abstención manual" if _yes(sheet[q]["abstencion"]) else "responde"
+        correct = sum(1 for v in detail.values() if v in ("umbral", "abstención manual"))
         result[profile] = {"answers_in_sheet": len(mine), "answers_with_claims": len(scored),
                            "fidelity_macro": statistics.fmean(macro) if macro else None,
                            "fidelity_micro": sum(_int(r["afirmaciones_respaldadas"]) for r in scored) / total if total else None,
-                           "unanswerable_correct_abstention": sum(abst.values()) / len(unanswerable), "unanswerable_detail": abst}
+                           "unanswerable_correct_abstention": correct / len(unanswerable),
+                           "unanswerable_counts": {k: sum(1 for v in detail.values() if v == k)
+                                                   for k in ("umbral", "abstención manual", "vacía", "responde")},
+                           "unanswerable_detail": detail}
     double = [r for r in rows if _yes(r["doble"])]
     pairs = [r for r in double if _int(r["afirmaciones"]) is not None and _int(r["afirmaciones_2"]) is not None]
     agreement = {"double_rows": len(double), "complete_pairs": len(pairs),
@@ -469,7 +481,8 @@ def cmd_fidelity() -> int:
                                          "sheet_sha256": c.sha256_file(REVIEW), "profiles": result, "double_review": agreement})
     c.write_checksums(run)
     for p, v in result.items():
-        print(p, {k: v[k] for k in ("answers_in_sheet", "answers_with_claims", "fidelity_macro", "fidelity_micro", "unanswerable_correct_abstention")})
+        print(p, {k: v[k] for k in ("answers_in_sheet", "answers_with_claims", "fidelity_macro", "fidelity_micro",
+                                    "unanswerable_correct_abstention", "unanswerable_counts")})
     print("double review:", agreement)
     return 0
 
