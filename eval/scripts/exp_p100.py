@@ -262,6 +262,25 @@ def battery_c() -> float:
     return di.battery()["temperature_c"]
 
 
+def thermal_status() -> int | None:
+    """dumpsys thermalservice status (0 none ... 6 shutdown); read-only."""
+    return di.thermal()["status"]
+
+
+def cmd_thermal_check(trial: str, label: str) -> int:
+    """Read-only battery temperature and thermal status before a batch, recorded in thermal.json."""
+    import re
+    if not re.fullmatch(r"[a-z0-9_]+", label or ""):
+        raise SystemExit("--label must match [a-z0-9_]+ (e.g. pre_l02)")
+    bat, st = di.battery(), thermal_status()
+    th = thermal(trial)
+    th["events"].append({"step": f"check_{label}", "time": c.now_iso(), "battery_c": bat["temperature_c"],
+                         "battery_level_pct": bat["level_pct"], "thermal_status": st})
+    c.write_json(thermal_path(trial), th)
+    print(f"{label}: battery {bat['temperature_c']} C, level {bat['level_pct']} %, thermal status {st}")
+    return 0
+
+
 # ---- EXP: index / status / export -----------------------------------------------------------------------------
 
 def thermal_path(trial: str) -> Path:
@@ -343,13 +362,14 @@ def cmd_index(trial: str, batch: str) -> int:
     units = manifest()
     exp_config(trial, units)
     run = c.run_dir(exp_id(trial))
-    before = battery_c()
+    before, status_before, t_start = battery_c(), thermal_status(), c.now_iso()
     payload = {"phase": "index", "index_run_id": exp_id(trial), "batch": batch, "batch_units": BATCHES[batch],
                "units": payload_units(units)}
     ok = instrument(run, f"index_{batch}", f"{exp_id(trial)}_{batch}.json", payload)
-    after = battery_c()
+    after, status_after = battery_c(), thermal_status()
     th = thermal(trial)
-    th["events"].append({"step": f"index_{batch}", "start_battery_c": before, "end_battery_c": after, "end": c.now_iso()})
+    th["events"].append({"step": f"index_{batch}", "start": t_start, "start_battery_c": before, "start_thermal_status": status_before,
+                         "end_battery_c": after, "end_thermal_status": status_after, "end": c.now_iso()})
     c.write_json(thermal_path(trial), th)
     pull(exp_id(trial), run)
     attempts = sorted((run / "raw").glob(f"documents_{batch}_a*.json"), key=lambda p: int(p.stem.rsplit("_a", 1)[1]))
@@ -705,6 +725,7 @@ if __name__ == "__main__":
         "stage": cmd_stage,
         "temp-baseline": lambda: cmd_temp_baseline(trial),
         "preflight": lambda: cmd_preflight(trial),
+        "thermal-check": lambda: cmd_thermal_check(trial, label or ""),
         "index": lambda: cmd_index(trial, batch or ""),
         "status": lambda: cmd_status(trial, label or ""),
         "export": lambda: cmd_export(trial),

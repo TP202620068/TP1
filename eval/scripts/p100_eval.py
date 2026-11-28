@@ -31,6 +31,7 @@ RRF_K, RRF_CANDIDATES, FINAL = 60, 20, 10
 BOOTSTRAP, SEED = 10_000, 20261128
 OCR_TYPE, NO_ANSWER = "OCR", "Sin respuesta"
 MARKUP = set("*_#|\\`")
+SENSITIVITY_EXCLUDE = ("QT23", "QT28")  # INC-0016
 NOT_EXECUTED = {"R02": "no ejecutada por D8", "R03": "no ejecutada por D8"}
 D8_REASON = ("D8 (adenda): la calidad de recuperación se mide en 1 corrida porque, con la misma configuración, el resultado "
              "es determinista. R0 y R2 se calculan en la PC sobre los mismos fragmentos y la misma lista R1, así que R02 y "
@@ -342,12 +343,18 @@ def cmd_metrics(trial: str) -> int:
         for t in sorted({meta[q]["tipo"] for q in used}):
             qs = [q for q in used if meta[q]["tipo"] == t]
             by_type[t] = {"n": len(qs), **{m: statistics.fmean(rows[q][m] for q in qs) for m in ("recall@5", "precision@5", "mrr@10", "ndcg@10")}}
+        # Sensitivity (INC-0016): D0023 is not indexed (needsOcr) and is an expected document of QT23 and QT28.
+        reduced = [q for q in used if q not in SENSITIVITY_EXCLUDE]
+        sensitivity = {"excluded": [q for q in SENSITIVITY_EXCLUDE if q in used], "queries_evaluated": len(reduced),
+                       "reason": "INC-0016: D0023 needsOcr, expected document of QT23 and QT28",
+                       "aggregate": {m: statistics.fmean(rows[q][m] for q in reduced) if reduced else None
+                                     for m in ("recall@5", "precision@5", "mrr@10", "ndcg@10")}}
         rid = f"REC-{name}-D8-01-R01"
         result = {"run_id": rid, "queries_evaluated": len(used), "excluded_from_aggregate": excluded,
                   "development_queries": "excluded from these metrics (used only to calibrate thresholds, T4)",
                   "no_answer_queries": "excluded (abstention, T4)", "relevance": "binary, grade 2 or 0 (team decision)",
                   "bootstrap": {"resamples": BOOTSTRAP, "seed": SEED, "unit": "query"},
-                  "aggregate": agg, "by_type": by_type, "per_query": rows}
+                  "aggregate": agg, "by_type": by_type, "sensitivity_without_d0023_queries": sensitivity, "per_query": rows}
         if name == "R1":
             result["latency_by_rec"] = latency
             meds = [v["total_ms"]["median"] for v in latency.values() if v["total_ms"]["median"] is not None]
