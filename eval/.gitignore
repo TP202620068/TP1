@@ -8,3 +8,7 @@ results/EXP-P100-*/raw/fragments.json
 results/EXP-P100-*/raw/vectors.json
 results/EXP-P100-*/raw/canonical_*.md
 results/EXP-P100-*/raw/core_*.json
+results/GEN-*/raw/answers.json
+results/GEN-*/raw/prompts.json
+respuestas_p100.csv
+revision_gen_p100.csv

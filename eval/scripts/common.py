@@ -76,8 +76,9 @@ def log_event(run: Path, message: str) -> None:
 
 def corpus_text(p: Path) -> bool:
     """Local-only exports holding corpus text (see eval/.gitignore); hashes go to local_only_sha256.txt.
-    core_<unit>.json (T3: chunk offsets and text hashes per document) stays local with them."""
-    return p.parent.name == "raw" and (p.name in ("fragments.json", "vectors.json")
+    core_<unit>.json (T3: chunk offsets and text hashes per document) stays local with them, and so do the T5
+    answers.json and prompts.json (generated text and formatted prompts with corpus passages)."""
+    return p.parent.name == "raw" and (p.name in ("fragments.json", "vectors.json", "answers.json", "prompts.json")
                                        or (p.name.startswith("canonical_") and p.suffix == ".md")
                                        or (p.name.startswith("core_") and p.suffix == ".json"))
 

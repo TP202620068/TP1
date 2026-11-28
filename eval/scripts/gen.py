@@ -1,0 +1,388 @@
+"""T5 (GEN): generation with the 6 candidate SLM profiles on the T02 index (GenerationTest).
+
+Device steps, one per approval:
+  python -I eval/scripts/gen.py apks                       clean-build APK record -> configs/apk_gen_T01.json (PC)
+  python -I eval/scripts/gen.py install-test               adb install -r -t of the test APK only (index and app kept)
+  python -I eval/scripts/gen.py verify-apks                SHA-256 of both installed base.apk vs the record
+  python -I eval/scripts/gen.py provision --profile CODE   push one GGUF, verify and keep it in noBackupFilesDir/eval-models
+  python -I eval/scripts/gen.py thermal-check --label L    battery temperature and thermal status (read-only)
+  python -I eval/scripts/gen.py temp-baseline              T0 of the current session (TP1_SESSION), after its rest
+  python -I eval/scripts/gen.py wait-temp --profile CODE --rec R0x   >= 5 min since the last run and T0 +/- 2 C (max 30 min)
+  python -I eval/scripts/gen.py run --profile CODE --rec R0x         one GEN-<CODE>-D8-01-R0x run
+PC only:
+  python -I eval/scripts/gen.py summary --profile CODE --rec R0x
+  python -I eval/scripts/gen.py template                   Corpus/respuestas_p100.csv (query_id, respondible; rest empty)
+  python -I eval/scripts/gen.py review-sheet               Corpus/revision_gen_p100.csv from R01 answers (local, not versioned)
+  python -I eval/scripts/gen.py order --rec R0x            profile order of a session (rotated by 2 per repetition)
+Query texts and answers reach the PC only as local files (answers.json, prompts.json are .gitignored); versioned
+files hold ids, timings and SHA-256. Fixed seed 42 (INC-0023); candidates via the ModelManager seam (INC-0024).
+"""
+from __future__ import annotations
+
+import csv
+import json
+import statistics
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import abstention as ab  # noqa: E402
+import common as c  # noqa: E402
+import device_info as di  # noqa: E402
+import device_run as d  # noqa: E402
+import exp_ens  # noqa: E402
+import exp_p100 as x  # noqa: E402
+
+TEST = "com.example.tp1.eval.GenerationTest"
+SETUP = "GEN-SETUP-D8-01-T01"
+STAGING = "/data/local/tmp/tp1-gen"
+APK_RECORD = c.CONFIGS / "apk_gen_T01.json"
+INDEX_RUN = "EXP-P100-D8-01-T02"
+PROFILES = ["LFM25-REF", "QWEN35-OPT", "GEMMA3-REF", "LFM25-OPT", "QWEN35-REF", "GEMMA3-OPT"]  # R01 order
+RECS = ("R01", "R02", "R03")
+SEED, MAX_NEW_TOKENS = 42, 256
+WARMUP = ["QD01", "QD02", "QD03"]
+SAMPLING = {"source": "app profile Lfm25_230M.kt:16-23 (the app's only sampling profile; same for the 6 candidates, as in T1)",
+            "temperature": 0.1, "top_k": 50, "repetition_penalty": 1.05, "repetition_window": 64,
+            "frequency_penalty": 0.0, "presence_penalty": 0.0}
+ANSWERS = x.CORPUS / "respuestas_p100.csv"
+REVIEW = x.CORPUS / "revision_gen_p100.csv"
+ANSWER_COLUMNS = ["query_id", "respondible", "respuesta_referencia", "hechos_esperados", "terminos_clave",
+                  "tratamiento_sin_respuesta", "responsable", "revisor", "estado", "observaciones"]
+
+
+def run_id(profile: str, rec: str) -> str:
+    return f"GEN-{profile}-D8-01-{rec}"
+
+
+def order(rec: str) -> list[str]:
+    shift = 2 * RECS.index(rec)
+    return PROFILES[shift:] + PROFILES[:shift]
+
+
+def artifact(profile: str) -> dict:
+    art = c.artifacts()[profile]
+    assert art.get("role") == "candidate", profile
+    return art
+
+
+def payload_artifact(art: dict) -> dict:
+    return {"file": art["file"], "url": f"https://huggingface.co/{art['repo']}/resolve/{art['revision']}/{art['file']}",
+            "bytes": art["bytes"], "sha256": art["sha256"],
+            "require_single_leading_bos": art["require_single_leading_bos"]}
+
+
+def evaluation_ids(qs: list[dict]) -> list[str]:
+    return [q["query_id"] for q in qs if q["conjunto"] == "evaluacion"]
+
+
+# ---- APKs -----------------------------------------------------------------------------------------------------
+
+def cmd_apks() -> int:
+    if APK_RECORD.exists():
+        raise SystemExit(f"{APK_RECORD.name} already exists")
+    t02 = c.load_json(c.CONFIGS / "apk_ens_T02.json")
+    out = {"recorded": c.now_iso(), "git": c.git_state(), "build": "gradlew clean assembleDebug assembleDebugAndroidTest",
+           **exp_ens.toolchain()}
+    for key, path in exp_ens.APKS.items():
+        out[key] = {"path": path.relative_to(c.REPO).as_posix(), "bytes": path.stat().st_size, "sha256": c.sha256_file(path)}
+        print(key, out[key])
+    if out["git"]["sut_dirty_app_src_main"]:
+        raise SystemExit("app/src/main is modified; refusing to record")
+    out["app_matches_t02"] = out["app"]["sha256"] == t02["app"]["sha256"]
+    print("app APK matches T02 (1449b71d...):", out["app_matches_t02"])
+    c.write_json(APK_RECORD, out)
+    return 0 if out["app_matches_t02"] else 1
+
+
+def cmd_verify_apks() -> int:
+    apks = c.load_json(APK_RECORD)
+    ok = True
+    for package, key in ((d.APP, "app"), (x.TEST_APP, "test")):
+        got = x.installed_sha(package)
+        print(f"{package}: device {got} expected {apks[key]['sha256']}", "OK" if got == apks[key]["sha256"] else "MISMATCH")
+        ok &= got == apks[key]["sha256"]
+    return 0 if ok else 1
+
+
+def cmd_install_test() -> int:
+    apks = c.load_json(APK_RECORD)
+    path = c.REPO / apks["test"]["path"]
+    if c.sha256_file(path) != apks["test"]["sha256"]:
+        raise SystemExit("local test APK differs from the record")
+    print(c.adb("install", "-r", "-t", str(path)).strip())
+    return cmd_verify_apks()
+
+
+# ---- provisioning ---------------------------------------------------------------------------------------------
+
+def cmd_provision(profile: str) -> int:
+    art = artifact(profile)
+    local = c.CACHE / art["repo"].replace("/", "__") / art["revision"] / art["file"]
+    if c.sha256_file(local) != art["sha256"]:
+        raise SystemExit(f"local {art['file']} hash mismatch")
+    run = c.run_dir(SETUP)
+    c.adb("shell", "mkdir", "-p", STAGING)
+    c.adb("push", str(local), f"{STAGING}/{art['file']}")
+    c.adb("shell", "chmod", "644", f"{STAGING}/{art['file']}")
+    c.adb("shell", "run-as", d.APP, "cp", f"{STAGING}/{art['file']}", f"cache/{art['file']}")
+    c.adb("shell", "rm", "-f", f"{STAGING}/{art['file']}")
+    c.adb("shell", "rmdir", STAGING, check=False)
+    ok = x.instrument(run, f"provision_{profile}", f"{SETUP}_{profile}.json",
+                           {"phase": "provision", "run_id": SETUP, "artifact": payload_artifact(art)}, test=TEST)
+    x.pull(SETUP, run)
+    rec = c.load_json(run / "raw" / f"provision_{art['file']}.json")
+    print(profile, rec)
+    left = c.adb("shell", "ls", STAGING, check=False).strip()
+    print("staging dir left:", left or "none")
+    return 0 if ok and rec["verified"] else 1
+
+
+# ---- thermal (one T0 per session) -----------------------------------------------------------------------------
+
+def thermal_path() -> Path:
+    return c.run_dir(SETUP) / "thermal.json"
+
+
+def thermal() -> dict:
+    p = thermal_path()
+    return c.load_json(p) if p.exists() else {"t0_by_session": {}, "events": []}
+
+
+def cmd_thermal_check(label: str) -> int:
+    bat, st = di.battery(), x.thermal_status()
+    th = thermal()
+    th["events"].append({"step": f"check_{label}", "time": c.now_iso(), "battery_c": bat["temperature_c"],
+                         "battery_level_pct": bat["level_pct"], "thermal_status": st})
+    c.write_json(thermal_path(), th)
+    print(f"{label}: battery {bat['temperature_c']} C, level {bat['level_pct']} %, thermal status {st}")
+    return 0
+
+
+def cmd_temp_baseline() -> int:
+    th = thermal()
+    sid = c.session_record()["session_id"]
+    if sid in th["t0_by_session"]:
+        raise SystemExit(f"T0 already recorded for {sid}")
+    bat = di.battery()
+    th["t0_by_session"][sid] = {"session_id": sid, "time": c.now_iso(), "epoch": time.time(), "battery_c": bat["temperature_c"],
+                                "battery_level_pct": bat["level_pct"], "thermal_status": x.thermal_status()}
+    c.write_json(thermal_path(), th)
+    print("T0", th["t0_by_session"][sid])
+    return 0
+
+
+def cmd_wait_temp(profile: str, rec: str) -> int:
+    th = thermal()
+    sid = c.session_record()["session_id"]
+    t0 = th["t0_by_session"].get(sid)
+    if t0 is None:
+        raise SystemExit(f"no T0 for {sid}")
+    last_end = max((e["end_epoch"] for e in th["events"] if e.get("step", "").startswith("gen_")), default=None)
+    start, samples = time.time(), []
+    while True:
+        now, t = time.time(), x.battery_c()
+        samples.append({"t_s": round(now - start), "battery_c": t})
+        rested = last_end is None or now - last_end >= x.REST_MIN_S
+        within = abs(t - t0["battery_c"]) <= x.T_TOLERANCE_C
+        print(f"{c.now_iso()} battery {t} C (T0 {t0['battery_c']}); rested={rested} within={within}", flush=True)
+        if rested and within:
+            result = "reached"
+            break
+        if now - start >= x.T_WAIT_MAX_S:
+            result = "timeout"
+            break
+        time.sleep(x.POLL_S)
+    th["events"].append({"step": f"wait_{profile}_{rec}", "session_id": sid, "result": result, "t0_c": t0["battery_c"],
+                         "final_c": t, "waited_s": round(time.time() - start), "samples": samples, "end": c.now_iso()})
+    c.write_json(thermal_path(), th)
+    if result == "timeout":
+        print("T0 +/- 2 C not reached in 30 min: the run goes ahead; record the temperature and open an incidencia.")
+    return 0
+
+
+# ---- one GEN run ----------------------------------------------------------------------------------------------
+
+def cmd_run(profile: str, rec: str) -> int:
+    if profile not in PROFILES or rec not in RECS:
+        raise SystemExit("unknown --profile or --rec")
+    rid = run_id(profile, rec)
+    run = c.RESULTS / rid
+    if (run / "summary.json").exists():
+        raise SystemExit(f"{rid} already exists")
+    apks = c.load_json(APK_RECORD)
+    git = x.check_sut(apks)
+    qs = x.queries()
+    art = artifact(profile)
+    th = thermal()
+    sid = c.session_record()["session_id"]
+    wait = next((e for e in reversed(th["events"]) if e.get("step") == f"wait_{profile}_{rec}" and e.get("session_id") == sid), None)
+    run = c.run_dir(rid)
+    c.write_json(run / "config.json", {
+        "run_id": rid, "phase": "T5", "profile": profile, "repetition": rec, "device_id": "D8-01", "started": c.now_iso(),
+        "git": git, "session": c.session_record(), "apks": apks, "gguf": {k: art[k] for k in ("code", "model", "file", "bytes", "sha256", "quant")},
+        "embedding_artifact": c.artifacts()["JINA5N"], "index_run_id": INDEX_RUN,
+        "retrieval": "R1, DocumentRetriever k = RAG_CHUNKS (10), selectRagMatches (A2, tau 0.55), unchanged app rule",
+        "generation": {"system_prompt": "com.example.tp1.chat.CHAT_SYSTEM_PROMPT", "sampling": SAMPLING, "seed": SEED,
+                       "seed_note": "fixed seed instead of the app's -1 (random), INC-0023", "max_new_tokens": MAX_NEW_TOKENS,
+                       "context_tokens": 4096, "deadline_ms": 120000, "threads": "availableProcessors().coerceIn(1, 4)",
+                       "per_query": "retrieval -> open SLM -> prepareChatRequest -> generate -> close (as ChatViewModel)"},
+        "queries": {"file": "Corpus/consultas_p100.csv", "sha256": x.QUERIES_SHA256, "measured": evaluation_ids(qs),
+                    "warmup": WARMUP, "meta": x.query_meta(qs)},
+        "thermal": {"t0": th["t0_by_session"].get(sid), "wait": wait, "start_battery_c": x.battery_c(),
+                    "start_thermal_status": x.thermal_status()},
+        "session_order": order(rec)})
+    payload = {"phase": "generate", "rec_run_id": rid, "index_run_id": INDEX_RUN, "seed": SEED, "max_new_tokens": MAX_NEW_TOKENS,
+               "artifact": payload_artifact(art), "sampling": SAMPLING, "warmup_query_ids": WARMUP,
+               "measured_query_ids": evaluation_ids(qs), "queries": [{"query_id": q["query_id"], "texto": q["texto"]} for q in qs]}
+    ok = x.instrument(run, "generate", f"{rid}.json", payload, test=TEST)
+    th = thermal()
+    th["events"].append({"step": f"gen_{profile}_{rec}", "session_id": sid, "end": c.now_iso(), "end_epoch": time.time(),
+                         "end_battery_c": x.battery_c(), "end_thermal_status": x.thermal_status()})
+    c.write_json(thermal_path(), th)
+    x.pull(rid, run)
+    s = summarize(profile, rec)
+    print(rid, "OK" if s["passed"] else "CHECK", s["checks"])
+    return 0 if ok and s["passed"] else 1
+
+
+def _ms(a, b):
+    return None if a is None or b is None else (b - a) / 1e6
+
+
+def _agg(vals):
+    v = [x_ for x_ in vals if x_ is not None]
+    return {"n": len(v), "median": statistics.median(v) if v else None, "p95": exp_ens._pct(v, 95) if v else None,
+            "max": max(v) if v else None}
+
+
+def summarize(profile: str, rec: str) -> dict:
+    rid = run_id(profile, rec)
+    run = c.RESULTS / rid
+    raw = run / "raw"
+    cfg = c.load_json(run / "config.json")
+    gen = c.load_json(raw / "generation.json")
+    recs = [r for r in gen["records"] if not r["warmup"]]
+    # Expected selection: the app rule on the T3 R1 export (deterministic across REC runs).
+    r1 = {r["query_id"]: r["results"] for r in c.load_json(c.RESULTS / "REC-R1-D8-01-R01" / "raw" / "retrieval_r1.json")["records"]
+          if not r["warmup"]}
+    rows, mismatched, errors = [], [], []
+    for r in recs:
+        qid = r["query_id"]
+        expected = [(m["document_id"], m["ordinal"]) for m in ab.select(r1[qid], ab.APP_TAU, True)]
+        got = [(m["document_id"], m["ordinal"]) for m in r.get("selected", [])]
+        if got != expected:
+            mismatched.append(qid)
+        if r.get("error"):
+            errors.append(qid)
+        gen_tokens = r.get("generated_tokens")
+        decode_s = _ms(r.get("t_first_text_ns"), r.get("t_finish_ns"))
+        rows.append({
+            "query_id": qid, "abstention": r.get("abstention"), "selected": len(r.get("selected", [])),
+            "included": r.get("included_count"), "finish_reason": r.get("finish_reason"),
+            "input_tokens": r.get("input_tokens"), "generated_tokens": gen_tokens,
+            "retrieval_ms": _ms(r.get("t0_ns"), r.get("t_retrieval_end_ns")),
+            "load_ms": _ms(r.get("t_retrieval_end_ns"), r.get("t_load_end_ns")),
+            "prepare_ms": _ms(r.get("t_load_end_ns"), r.get("t_prepare_end_ns")),
+            "ttft_ms": _ms(r.get("t_request_ns"), r.get("t_first_text_ns")),
+            "decode_ms": decode_s,
+            "decode_tok_s": (gen_tokens - 1) / (decode_s / 1000) if gen_tokens and gen_tokens > 1 and decode_s else None,
+            "close_ms": (r["t_close_ns"] / 1e6) if r.get("t_close_ns") is not None else None,
+            "total_ms": _ms(r.get("t0_ns"), r.get("t_end_ns")),
+            "vm_hwm_mb": (r.get("memory") or {}).get("vm_hwm_kb", 0) / 1024 if r.get("memory") else None,
+            "battery_before_c": (r.get("thermal_before") or {}).get("battery_c"),
+            "thermal_status_after": (r.get("thermal_after") or {}).get("thermal_status"),
+            "answer_sha256": r.get("answer_sha256"), "prompt_sha256": r.get("prompt_sha256")})
+    identical = None
+    if rec != "R01" and (c.RESULTS / run_id(profile, "R01") / "summary.json").exists():
+        first = {q["query_id"]: q["answer_sha256"] for q in c.load_json(c.RESULTS / run_id(profile, "R01") / "summary.json")["queries"]}
+        identical = {q["query_id"]: first.get(q["query_id"]) == q["answer_sha256"] for q in rows}
+    logs = sorted(run.glob("instrumentation_generate_*.txt"), key=lambda p: int(p.stem.rsplit("_", 1)[1]))
+    setup = c.RESULTS / SETUP / "raw" / f"provision_{cfg['gguf']['file']}.json"
+    checks = {
+        "instrumentation_ok": bool(logs) and d.instrument_ok(logs[-1].read_text(encoding="utf-8")),
+        "all_queries_measured": [r["query_id"] for r in recs] == cfg["queries"]["measured"],
+        "no_errors": not errors,
+        "selected_equal_to_REC_R01": not mismatched,
+        "gguf_sha256_verified": setup.exists() and c.load_json(setup)["verified"] and gen["run"]["gguf_sha256"] == cfg["gguf"]["sha256"],
+    }
+    keys = ("retrieval_ms", "load_ms", "prepare_ms", "ttft_ms", "decode_ms", "decode_tok_s", "close_ms", "total_ms", "vm_hwm_mb")
+    generated = [q for q in rows if q["abstention"] is None and q["finish_reason"]]
+    summary = {"run_id": rid, "checks": checks, "passed": all(checks.values()),
+               "answers_identical_to_R01": identical,
+               "answers_identical_share": (sum(identical.values()) / len(identical)) if identical else None,
+               "abstention": {k: sum(1 for q in rows if q["abstention"] == k) for k in ("threshold", "context_budget")},
+               "generated": len(generated),
+               "finish_reasons": {k: sum(1 for q in generated if q["finish_reason"] == k) for k in ("EOG", "LENGTH", "DEADLINE", "CANCELLED")},
+               "partial_inclusion": [q["query_id"] for q in rows if q["included"] is not None and q["selected"] and q["included"] < q["selected"]],
+               "selection_mismatches": mismatched, "errors": errors,
+               "latency": {k: _agg([q[k] for q in rows if q["abstention"] is None or k == "retrieval_ms"]) for k in keys},
+               "tokens": {"input": _agg([q["input_tokens"] for q in generated]), "output": _agg([q["generated_tokens"] for q in generated])},
+               "thermal": {"start": gen["run"].get("thermal_start"), "end": gen["run"].get("thermal_end")},
+               "queries": rows}
+    kept = x.keep_previous(run)
+    if kept:
+        summary["supersedes"] = kept
+    c.write_json(run / "summary.json", summary)
+    c.write_checksums(run)
+    return summary
+
+
+# ---- reference answers and manual review (local, outside the repo) --------------------------------------------
+
+def cmd_template() -> int:
+    if ANSWERS.exists():
+        raise SystemExit(f"{ANSWERS} already exists; not overwritten")
+    qs = [q for q in x.queries() if q["conjunto"] == "evaluacion"]
+    with open(ANSWERS, "x", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=ANSWER_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        for q in qs:
+            w.writerow({"query_id": q["query_id"], "respondible": q["respondible"]})
+    print(f"wrote {ANSWERS} ({len(qs)} rows: query_id and respondible only); sha256 {c.sha256_file(ANSWERS)}")
+    return 0
+
+
+def cmd_review_sheet() -> int:
+    if REVIEW.exists():
+        raise SystemExit(f"{REVIEW} already exists; not overwritten")
+    cols = ["query_id", "perfil", "abstencion_app", "documentos_incluidos", "respuesta", "afirmaciones_atomicas",
+            "afirmaciones_respaldadas", "citas_emitidas", "citas_que_sustentan", "abstencion", "evaluador_1", "evaluador_2",
+            "acuerdo", "observaciones"]
+    with open(REVIEW, "x", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        for profile in PROFILES:
+            run = c.RESULTS / run_id(profile, "R01")
+            answers = {a["query_id"]: a["answer"] for a in c.load_json(run / "raw" / "answers.json")["answers"]}
+            for q in c.load_json(run / "summary.json")["queries"]:
+                rec = next(r for r in c.load_json(run / "raw" / "generation.json")["records"] if r["query_id"] == q["query_id"] and not r["warmup"])
+                w.writerow({"query_id": q["query_id"], "perfil": profile, "abstencion_app": q["abstention"] or "",
+                            "documentos_incluidos": ";".join(sorted({m["unit_id"] or "" for m in rec.get("included", [])})),
+                            "respuesta": answers.get(q["query_id"], "")})
+    print(f"wrote {REVIEW} (local, not versioned)")
+    return 0
+
+
+if __name__ == "__main__":
+    argv = sys.argv[1:]
+
+    def opt(name):
+        if name in argv:
+            i = argv.index(name); v = argv[i + 1]; del argv[i:i + 2]; return v
+        return None
+
+    profile, rec, label = opt("--profile"), opt("--rec"), opt("--label")
+    cmds = {
+        "apks": cmd_apks, "install-test": cmd_install_test, "verify-apks": cmd_verify_apks,
+        "provision": lambda: cmd_provision(profile), "thermal-check": lambda: cmd_thermal_check(label or ""),
+        "temp-baseline": cmd_temp_baseline, "wait-temp": lambda: cmd_wait_temp(profile, rec),
+        "run": lambda: cmd_run(profile, rec),
+        "summary": lambda: (print(summarize(profile, rec)["checks"]), 0)[1],
+        "template": cmd_template, "review-sheet": cmd_review_sheet,
+        "order": lambda: (print(order(rec)), 0)[1],
+    }
+    if len(argv) != 1 or argv[0] not in cmds:
+        raise SystemExit(__doc__)
+    sys.exit(cmds[argv[0]]())

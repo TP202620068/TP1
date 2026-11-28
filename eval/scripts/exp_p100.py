@@ -211,11 +211,11 @@ def drop_config(name: str) -> None:
     c.adb("shell", "run-as", d.APP, "rm", "-f", f"{DEVICE_CONFIG}/{name}", check=False)
 
 
-def instrument(run: Path, label: str, name: str, payload: dict) -> bool:
+def instrument(run: Path, label: str, name: str, payload: dict, test: str = TEST) -> bool:
     path = push_config(name, payload)
-    c.log_event(run, f"instrument CorpusPhaseTest {label}")
+    c.log_event(run, f"instrument {test.rsplit('.', 1)[-1]} {label}")
     try:
-        out = d.instrument(TEST, {"tp1.configFile": path})
+        out = d.instrument(test, {"tp1.configFile": path})
     finally:
         drop_config(name)
     n = 1

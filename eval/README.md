@@ -88,6 +88,22 @@ python -I eval/scripts/p100_eval.py metrics --trial T02
 python -I eval/scripts/check_no_corpus_text.py --p100 --with-queries eval/results/EXP-P100-D8-01-T02 eval/results/REC-R1-D8-01-R01
 ```
 
+## T5 paso a paso (GEN)
+Run ID: `GEN-<CÓDIGO>-D8-01-R0x` (CÓDIGO: LFM25, QWEN35, GEMMA3 × REF, OPT; R01-R03); la preparación (GGUF y temperatura) va en `GEN-SETUP-D8-01-T01`. Recuperación fijada: R1 con la regla de la app (A2, τ = 0,55), sin cambios en `app/src/main`. `GenerationTest` sigue `ChatViewModel` por consulta: recuperación con Jina, `selectRagMatches` (vacío: abstención por umbral), apertura del SLM, `prepareChatRequest` (sin pasajes: abstención por presupuesto de contexto), generación y cierre. Única desviación: semilla fija 42 (INC-0023); los candidatos se cargan con la costura `ModelManager` (INC-0024). La calidad se mide en R01; R02 y R03 comprueban el texto (SHA-256) y miden latencia y RAM. Una sesión por repetición, con el orden de perfiles rotado (`gen.py order --rec R0x`).
+
+```powershell
+python -I eval/scripts/gen.py apks; python -I eval/scripts/gen.py install-test; python -I eval/scripts/gen.py verify-apks
+python -I eval/scripts/gen.py provision --profile LFM25-REF      # ... los 6 perfiles (S0)
+python -I eval/scripts/gen.py temp-baseline                      # por sesión, tras 15 min de reposo
+python -I eval/scripts/gen.py thermal-check --label pre_lfm25_ref_r01
+python -I eval/scripts/gen.py wait-temp --profile LFM25-REF --rec R01
+python -I eval/scripts/gen.py run --profile LFM25-REF --rec R01
+python -I eval/scripts/gen.py template                           # ../Corpus/respuestas_p100.csv: la rellena el equipo
+python -I eval/scripts/gen.py review-sheet                       # ../Corpus/revision_gen_p100.csv (local)
+```
+
+`answers.json` y `prompts.json` (texto generado y prompts con fragmentos del corpus) quedan solo en local; en el repo van sus SHA-256 por consulta. El F1 por tokens (NFC, minúsculas, tokens `\w+`; provisional hasta confirmar la Propuesta 3.7.1) se calcula cuando las respuestas de referencia estén aprobadas.
+
 Cada `pull` se copia a `../Respaldos/respaldo_raw_<run_id>_<fecha>/` con hashes verificados; un archivo que cambia conserva las copias anteriores. Cada REC guarda en `summary.json` (`index_size`) el número de fragmentos del índice, para relacionar latencia y tamaño.
 
 ## T1 paso a paso
