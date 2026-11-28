@@ -75,15 +75,24 @@ def toolchain() -> dict:
                                         "INC-0008: %USERPROFILE%\\.cargo\\bin prepended to PATH for the gradlew command"]}
 
 
-def cmd_apks() -> int:
-    out = {"recorded": c.now_iso(), "git": c.git_state(), "build": "gradlew clean assembleDebug assembleDebugAndroidTest",
-           **toolchain()}
+def apk_record(trial: str) -> Path:
+    """T01 kept configs/apk_ens.json; later trials record their own clean build."""
+    return c.CONFIGS / ("apk_ens.json" if trial == "T01" else f"apk_ens_{trial}.json")
+
+
+def cmd_apks(trial: str) -> int:
+    target = apk_record(trial)
+    if trial != "T01" and target.exists():
+        raise SystemExit(f"{target.name} already exists")
+    out = {"recorded": c.now_iso(), "trial": trial, "git": c.git_state(),
+           "build": "gradlew clean assembleDebug assembleDebugAndroidTest", **toolchain()}
     for key, path in APKS.items():
         out[key] = {"path": path.relative_to(c.REPO).as_posix(), "bytes": path.stat().st_size, "sha256": c.sha256_file(path)}
         print(key, out[key])
     if out["git"]["sut_dirty_app_src_main"]:
         raise SystemExit("app/src/main is modified; refusing to record")
-    c.write_json(c.CONFIGS / "apk_ens.json", out)
+    print("sut_tree_app_src_main", out["git"]["sut_tree_app_src_main"])
+    c.write_json(target, out)
     return 0
 
 
@@ -133,7 +142,7 @@ def cmd_run(trial: str) -> int:
         raise SystemExit(f"{rid} already exists; use a new --trial")
     session = c.session_record()
     rows, qs = manifest(), queries()
-    apks = c.load_json(c.CONFIGS / "apk_ens.json")
+    apks = c.load_json(apk_record(trial))
     git = c.git_state()
     if git["sut_tree_app_src_main"] != apks["git"]["sut_tree_app_src_main"] or git["sut_dirty_app_src_main"]:
         raise SystemExit("app/src/main differs from the recorded clean build")
@@ -211,6 +220,24 @@ def summarize(rid: str, instrumentation_ok: bool | None = None) -> dict:
         if v is None or abs(sum(x * x for x in v) - 1.0) > 1e-5:
             norm_errors.append(f"{u}#{f['ordinal']}")
 
+    # Plain text must reach the index unaltered: canonical Markdown == file bytes without a leading UTF-8 BOM.
+    text_identity = {}
+    for doc in docs:
+        if doc["file"].lower().endswith(".txt") and doc.get("status") == "indexed":
+            source = (CORPUS / doc["file"]).read_bytes()
+            body = source[3:] if source.startswith(b"\xef\xbb\xbf") else source
+            text_identity[doc["unit_id"]] = (raw / f"canonical_{doc['unit_id']}.md").read_bytes() == body
+
+    # Earlier trials: canonical Markdown of documents indexed there must be unchanged (local_only_sha256.txt).
+    canonical_vs = {}
+    first = c.RESULTS / run_id("T01") / "local_only_sha256.txt"
+    if rid != run_id("T01") and first.exists():
+        before = {Path(rel).name: h for h, rel in (line.split("  ", 1) for line in first.read_text(encoding="utf-8").splitlines())}
+        for name, digest in before.items():
+            if name.startswith("canonical_"):
+                path = raw / name
+                canonical_vs[name.removeprefix("canonical_").removesuffix(".md")] = path.exists() and c.sha256_file(path) == digest
+
     # R1: determinism, exclusions, score reproduction, latency and RAM.
     # Exclusion uses the observed indexing status, not assumptions about formats (INC-0009, INC-0010).
     indexed_units = {doc["unit_id"] for doc in docs if doc.get("status") == "indexed"}
@@ -260,9 +287,14 @@ def summarize(rid: str, instrumentation_ok: bool | None = None) -> dict:
         "only_indexed_documents_in_r1": not excluded_hits,
         "all_queries_complete": all(s == "complete" for q in per_query for s in q["statuses"]),
     }
+    if text_identity:
+        checks["plain_text_canonical_equals_file"] = all(text_identity.values())
+    if canonical_vs:
+        checks["canonical_unchanged_vs_t01"] = all(canonical_vs.values())
     summary = {"run_id": rid, "checks": checks,
                "passed": all(v is True or v == "not rechecked" for v in checks.values()),
                "not_indexed_units": sorted(u["unit_id"] for u in docs if u.get("status") != "indexed"),
+               "plain_text_canonical_equals_file": text_identity, "canonical_unchanged_vs_t01": canonical_vs,
                "documents": doc_rows, "duplicate_groups_by_input_sha256": duplicates, "fragments": len(frags),
                "offset_errors": offset_errors, "norm_errors": norm_errors, "score_errors": score_errors,
                "excluded_hits": excluded_hits, "queries": per_query, "latency_rows": lat_rows,
@@ -292,7 +324,7 @@ if __name__ == "__main__":
         raise SystemExit(f"invalid trial {trial!r}")
     command = argv[0] if argv else ""
     if command == "apks":
-        sys.exit(cmd_apks())
+        sys.exit(cmd_apks(trial))
     if command == "provision-jina":
         sys.exit(cmd_provision_jina())
     if command == "stage":

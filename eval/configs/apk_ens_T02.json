@@ -1,0 +1,46 @@
+{
+  "recorded": "2026-11-28T06:03:16+01:00",
+  "trial": "T02",
+  "git": {
+    "head_commit": "27c635f73c9dac95652a8fc6c90c88862f40549c",
+    "branch": "eval",
+    "sut_tree_app_src_main": "3fe173f1cba61d5e66e191ce28b25fe0b3d1b67e",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "M eval/scripts/exp_ens.py"
+    ]
+  },
+  "build": "gradlew clean assembleDebug assembleDebugAndroidTest",
+  "jdk": {
+    "java_home": "C:\\Program Files\\Android\\Android Studio\\jbr",
+    "java_version_output": [
+      "openjdk version \"25.0.4.1\" 2026-08-18",
+      "OpenJDK Runtime Environment (build 25.0.4.1+-16960414-b635.79)",
+      "OpenJDK 64-Bit Server VM (build 25.0.4.1+-16960414-b635.79, mixed mode)"
+    ],
+    "release": {
+      "JAVA_VERSION": "25.0.4.1",
+      "IMPLEMENTOR": "JetBrains s.r.o.",
+      "JAVA_RUNTIME_VERSION": "25.0.4.1+-16960414-b635.79"
+    },
+    "jlink_present": true
+  },
+  "cargo": {
+    "path": "C:\\Users\\Diego\\.cargo\\bin\\cargo.EXE",
+    "version": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+  },
+  "environment_workarounds": [
+    "INC-0007: JAVA_HOME set for the gradlew command",
+    "INC-0008: %USERPROFILE%\\.cargo\\bin prepended to PATH for the gradlew command"
+  ],
+  "app": {
+    "path": "app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 107278060,
+    "sha256": "1449b71d6811e1cbd07c9526684cea76cbb1230297782ab0b3e572e64e632ad4"
+  },
+  "test": {
+    "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+    "bytes": 4024980,
+    "sha256": "33f62b86b0fe8c82e366eb3229a51b8303260e5260f2a780733a6516b2573370"
+  }
+}
