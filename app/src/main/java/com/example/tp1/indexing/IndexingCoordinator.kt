@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
-internal enum class IndexingProblem { Document, Unsupported, NeedsOcr, OcrEmpty, OcrError, Discovery, Model, Storage, Access }
+internal enum class IndexingProblem { Document, Unsupported, NeedsOcr, OcrEmpty, OcrError, Discovery, Model, Storage, Access, Capacity }
 internal data class IndexingFailure(val name: String, val problem: IndexingProblem)
 internal data class SourceIndexingState(
     val discovering: Boolean = true,
@@ -48,7 +48,8 @@ internal data class IndexingState(
 )
 
 internal class IndexModelFailure(cause: Exception) : IOException("Cannot open indexing model", cause)
-internal class IndexStorageFailure(cause: IOException) : IOException("Cannot open index storage", cause)
+internal class IndexStorageFailure(cause: Exception) : IOException("Index storage failed", cause)
+internal class IndexCapacityFailure(cause: Exception? = null) : IOException("Index capacity exceeded", cause)
 
 /** Process-owned work. Disk membership and completed snapshots are the restart checkpoint. */
 internal class IndexingCoordinator(
@@ -209,6 +210,7 @@ internal class IndexingCoordinator(
             catch (error: Exception) {
                 val problem = when (val failure = recheckFailure(admission, error)) {
                     is IndexModelFailure -> IndexingProblem.Model
+                    is IndexCapacityFailure -> IndexingProblem.Capacity
                     is IndexStorageFailure, is SQLiteException, is org.json.JSONException -> IndexingProblem.Storage
                     is ExtractionFailure -> when (failure.code) {
                         "storage" -> IndexingProblem.Storage

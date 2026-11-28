@@ -269,8 +269,17 @@
     public void close();
 }
 -keep,allowoptimization class com.example.tp1.indexing.IndexStore$Companion {
-    public java.io.File databaseFile(android.content.Context);
+    public java.io.File snapshotFile(android.content.Context);
+    public void closeCatalogForTests(android.content.Context);
+    public void withDatabaseForTests(android.content.Context, kotlin.jvm.functions.Function1);
 }
+-keep,allowoptimization class com.example.tp1.indexing.EncryptedIndexFile {
+    public <init>(java.io.File, java.lang.String);
+    public void read(kotlin.jvm.functions.Function1);
+    public void write(kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1);
+}
+-keep,allowoptimization class com.example.tp1.indexing.IndexStorageFailure
+-keep,allowoptimization class com.example.tp1.indexing.IndexCapacityFailure { public <init>(...); }
 -keep,allowoptimization class com.example.tp1.indexing.IndexStore$Candidate {
     public long getDocumentId();
     public java.lang.String getGeneration();

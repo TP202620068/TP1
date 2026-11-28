@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
-import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.net.Uri
 import android.os.Bundle
@@ -67,7 +66,7 @@ class DocumentRetrievalTest {
     private val directory = File(application.noBackupFilesDir, "retrieval-test-${UUID.randomUUID()}")
     private val context = object : ContextWrapper(application) {
         override fun getApplicationContext(): Context = this
-        override fun getNoBackupFilesDir(): File = directory
+        override fun getNoBackupFilesDir(): File = directory.apply { mkdirs() }
     }
     private val resolver = context.contentResolver
     private val sources = SourceStore(context)
@@ -109,6 +108,7 @@ class DocumentRetrievalTest {
             }
             sources.remove(sources.restore().sources, uri)
         }
+        IndexStore.closeCatalogForTests(context)
         assertTrue(!directory.exists() || directory.deleteRecursively())
     }
 
@@ -150,7 +150,7 @@ class DocumentRetrievalTest {
     }
 
     private fun sql(statement: String, arguments: Array<out Any> = emptyArray()) {
-        SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READWRITE).use {
+        IndexStore.withDatabaseForTests(context) {
             it.execSQL(statement, arguments)
         }
     }
@@ -173,9 +173,11 @@ class DocumentRetrievalTest {
         assertEquals(a.record.uri, result.first().sourceUri)
         assertEquals(a.record.uri, result.first().documentUri)
         assertEquals(a.metadata!!.name, result.first().displayName)
+        IndexStore.closeCatalogForTests(context)
+        assertEquals(result, matches(k = 50))
         assertEquals(result.take(1), matches(k = 1))
-        assertEquals(listOf("  warranty question?  ", "  warranty question?  "), queries)
-        assertEquals(2, opens); assertEquals(opens, closes)
+        assertEquals(List(3) { "  warranty question?  " }, queries)
+        assertEquals(3, opens); assertEquals(opens, closes)
         for (source in listOf(a, b)) assertEquals(0, fixture("fixture-retrieval-info", id(source)).getInt("opens"))
     }
 
@@ -191,12 +193,14 @@ class DocumentRetrievalTest {
         assertEquals(listOf(short.record.uri, long.record.uri), found.map { it.sourceUri })
         assertEquals(listOf("best passage", "long 0"), found.map { it.text })
         assertTrue(found.all { it.endByte - it.startByte == it.text.toByteArray().size })
+        IndexStore.closeCatalogForTests(context)
+        assertEquals(found, (retriever().searchFiles("question", 0.4) as RetrievalResult.Complete).matches)
     }
 
     @Test fun corruptNonWinningRangesFailEvenBelowSearchFloor() = runBlocking<Unit> {
         val source = select()
         seed(source, listOf("winner" to vector(), "low" to vector(-1f)))
-        SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+        IndexStore.withDatabaseForTests(context) { db ->
             db.execSQL("PRAGMA ignore_check_constraints=ON")
             db.execSQL("UPDATE chunks SET end_byte=end_byte+1 WHERE ordinal=1")
         }
@@ -481,14 +485,16 @@ class DocumentRetrievalTest {
         assertTrue(matches().isEmpty())
     }
 
-    @Test fun failedDeletionAfterRemovalFailsClosedAfterReadd() = runBlocking<Unit> {
+    @Test fun failedDeletionAbortsRemovalAndSuccessfulRetrySurvivesReopen() = runBlocking<Unit> {
         val source = select()
         seed(source, listOf("old" to vector()))
         sql("CREATE TRIGGER prevent_delete BEFORE DELETE ON documents BEGIN SELECT RAISE(ABORT, 'fixture'); END")
         try {
-            sources.remove(sources.restore().sources, source.record.uri)
-            failure<SQLiteException> { matches() }
+            failure<SQLiteException> { sources.remove(sources.restore().sources, source.record.uri) }
+            assertEquals("old", matches().single().text)
         } finally { sql("DROP TRIGGER prevent_delete") }
+        sources.remove(sources.restore().sources, source.record.uri)
+        IndexStore.closeCatalogForTests(context)
         select(id(source))
         assertTrue(matches().isEmpty())
     }

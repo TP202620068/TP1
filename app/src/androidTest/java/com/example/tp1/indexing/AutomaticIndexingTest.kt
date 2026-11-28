@@ -28,6 +28,7 @@ import com.example.tp1.inference.NativeWorkHandoff
 import com.example.tp1.inference.FinishReason
 import com.example.tp1.inference.GenerationEvent
 import com.example.tp1.sources.SourceKind
+import com.example.tp1.sources.SourceStore
 import com.example.tp1.sources.SourcesViewModel
 import java.io.File
 import java.security.MessageDigest
@@ -136,6 +137,7 @@ class AutomaticIndexingTest {
     @After fun cleanup() = runBlocking {
         withContext(Dispatchers.Main) { owners.clear() }
         IndexingCoordinator.replaceForTests(null)?.close()
+        IndexStore.closeCatalogForTests(application)
         selected.forEach { uri ->
             try { resolver.releasePersistableUriPermission(uri.toUri(), Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             catch (_: Exception) { }
@@ -157,6 +159,38 @@ class AutomaticIndexingTest {
             model.state.value.sources.forEach { source -> assertNotNull(store.read(source, browser.root(source))) }
         }
         assertNotNull(model.state.value.message)
+    }
+
+    @Test fun upgradeRemovesPlaintextIndexesAndRebuildsUsingSavedGrants() = runBlocking {
+        val uri = document("upgrade")
+        selected += uri
+        val sources = SourceStore(application)
+        val saved = sources.add(sources.restore().sources, listOf(uri), SourceKind.Document, flags).accepted.single()
+        val legacy = listOf("index", "index-v1").map { name ->
+            File(application.noBackupFilesDir, name).apply {
+                assertTrue(mkdir())
+                for (file in listOf("index.db", "index.db-journal", "index.db-wal", "index.db-shm")) {
+                    File(this, file).writeText("Old plaintext index fixture")
+                }
+                File(this, "invalidated").apply { assertTrue(mkdir()) }
+                    .resolve("marker").writeText("1")
+            }
+        }
+        val unrelated = File(application.noBackupFilesDir, "unrelated").apply { writeText("Keep") }
+        IndexStore.closeCatalogForTests(application)
+
+        newOwner()
+        assertTrue(model.state.value.storageReady)
+        assertEquals(saved.record, model.state.value.sources.single().record)
+        assertTrue(resolver.persistedUriPermissions.any { it.isReadPermission && it.uri.toString() == uri })
+        assertEquals(1, finished(uri).sources.getValue(uri).completed)
+        assertTrue(legacy.none { it.exists() })
+        assertEquals("Keep", unrelated.readText())
+        assertTrue(IndexStore.snapshotFile(application).isFile)
+        IndexStore.closeCatalogForTests(application)
+        IndexStore(application).use { store ->
+            assertNotNull(store.read(saved, DocumentBrowser(resolver).root(saved)))
+        }
     }
 
     @Test fun imageOcrFeedsBothRetrievalPathsAndFailuresPreserveTheActiveGeneration() = runBlocking {

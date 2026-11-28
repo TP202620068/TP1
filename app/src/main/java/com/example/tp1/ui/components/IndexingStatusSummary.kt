@@ -46,6 +46,6 @@ internal fun IndexingState.statusSummary(sourceUri: String? = null): IndexingSta
 private fun IndexingFailure.isOmission() = problem == IndexingProblem.Unsupported || problem == IndexingProblem.NeedsOcr
 
 private fun IndexingFailure.isFileFailure() = when (problem) {
-    IndexingProblem.Document, IndexingProblem.OcrEmpty, IndexingProblem.OcrError -> true
+    IndexingProblem.Document, IndexingProblem.OcrEmpty, IndexingProblem.OcrError, IndexingProblem.Capacity -> true
     else -> false
 }

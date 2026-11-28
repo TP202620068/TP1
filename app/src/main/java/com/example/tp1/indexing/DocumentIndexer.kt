@@ -61,9 +61,7 @@ internal class DocumentIndexer(
             })
             diagnostics.start("storage")
             try {
-                val opened = try { IndexStore(context) }
-                catch (error: java.io.IOException) { throw IndexStorageFailure(error) }
-                val result = opened.use { store ->
+                val result = IndexStore(context).use { store ->
                     val coroutine = currentCoroutineContext()
                     val ticket = synchronized(ExtractionWork.sourceLock) {
                         coroutine.ensureActive()

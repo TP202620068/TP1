@@ -94,6 +94,7 @@ internal fun IndexingStatus(
                          IndexingProblem.Access -> R.string.browser_access
                         IndexingProblem.OcrEmpty -> R.string.indexing_ocr_empty
                         IndexingProblem.OcrError -> R.string.indexing_ocr_error
+                        IndexingProblem.Capacity -> R.string.indexing_capacity
                         else -> R.string.indexing_failed
                     })
                     if (summary.failure.name.isBlank()) reason

@@ -147,20 +147,22 @@ class IndexingCoordinatorTest {
         assertTrue(work.state.value.sources.isEmpty())
     }
 
-    @Test fun unsupportedOcrAndPerFileFailuresDoNotBlockLaterHealthyFiles() = runTest {
+    @Test fun perFileFailuresIncludingCapacityDoNotBlockLaterHealthyFiles() = runTest {
         val selected = source(tree = true)
         val work = coordinator(backgroundScope, children = { source, _ ->
-            DirectoryListing(listOf("unknown.extension", "scan", "broken", "healthy").map { entry(source, it) }, false)
+            DirectoryListing(listOf("unknown.extension", "scan", "broken", "too large", "healthy").map { entry(source, it) }, false)
         }, index = { _, document, _ -> when (document.metadata.name) {
             "unknown.extension" -> throw ExtractionFailure("unsupported", "Unsupported")
             "scan" -> throw ExtractionFailure("needsOcr", "Needs OCR")
             "broken" -> throw IOException("Document failure")
+            "too large" -> throw IndexCapacityFailure()
             else -> complete()
         } })
         work.admit(listOf(selected)); runCurrent()
         val state = work.state.value.sources.getValue(selected.record.uri)
         assertEquals(1, state.completed)
-        assertEquals(listOf(IndexingProblem.Unsupported, IndexingProblem.NeedsOcr, IndexingProblem.Document), state.failures.map { it.problem })
+        assertEquals(listOf(IndexingProblem.Unsupported, IndexingProblem.NeedsOcr, IndexingProblem.Document, IndexingProblem.Capacity),
+            state.failures.map { it.problem })
         assertNull(work.state.value.blocked)
     }
 

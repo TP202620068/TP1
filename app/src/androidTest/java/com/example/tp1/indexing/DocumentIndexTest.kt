@@ -1,12 +1,9 @@
 package com.example.tp1.indexing
 
 import android.content.Intent
-import android.content.ContentValues
-import android.content.Context
-import android.content.ContextWrapper
 import android.app.Application
-import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
+import android.database.sqlite.SQLiteFullException
 import android.net.Uri
 import android.os.Bundle
 import android.os.Looper
@@ -44,7 +41,6 @@ import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.security.MessageDigest
-import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -101,8 +97,7 @@ class DocumentIndexTest {
 
     @After fun cleanup() {
         for (uri in selected) sources.remove(sources.restore().sources, uri)
-        // Reopen to exercise durable deletion, without clearing other sources or app data.
-        IndexStore(context).close()
+        IndexStore.closeCatalogForTests(context)
     }
 
     private fun vector() = FloatArray(512).apply { this[0] = 1f }
@@ -134,6 +129,13 @@ class DocumentIndexTest {
 
     @Test fun persistsOnlyChunkTextVectorsAndNeededIdentityAfterReopen() = runBlocking<Unit> {
         val result = complete(indexer().index(source, entry))
+        val file = IndexStore.snapshotFile(context)
+        assertTrue(file.isFile)
+        assertTrue(file.canonicalPath.startsWith(context.noBackupFilesDir.canonicalPath + "/"))
+        assertFalse(file.readBytes().toString(Charsets.ISO_8859_1).contains("A warranty lasts two years."))
+        assertFalse(File(context.noBackupFilesDir, "index").exists())
+        assertFalse(File(file.path + ".new").exists())
+        IndexStore.closeCatalogForTests(context)
         val saved = checkNotNull(read())
         assertEquals(result.documentId, saved.documentId)
         assertEquals(result.generation, saved.generation)
@@ -145,10 +147,14 @@ class DocumentIndexTest {
         assertEquals(1024, saved.identity.maxInputTokens)
         assertEquals("f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29", saved.identity.modelSha256)
         assertEquals(MessageDigest.getInstance("SHA-256").digest(markdown.toByteArray()).hex(), saved.identity.inputSha256)
-        assertTrue(IndexStore.databaseFile(context).canonicalPath.startsWith(context.noBackupFilesDir.canonicalPath + "/"))
         assertTrue(ExtractionWork.operations(context).listFiles().orEmpty().isEmpty())
         assertFalse(File(context.noBackupFilesDir, "extraction-v1").exists())
-        SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+        IndexStore.withDatabaseForTests(context) { db ->
+            db.rawQuery("PRAGMA database_list", null).use {
+                while (it.moveToNext()) assertTrue(it.getString(2).isEmpty())
+            }
+            db.rawQuery("PRAGMA temp_store", null).use { assertTrue(it.moveToFirst()); assertEquals(2, it.getInt(0)) }
+            db.rawQuery("PRAGMA foreign_key_check", null).use { assertFalse(it.moveToFirst()) }
             db.rawQuery("SELECT * FROM documents LIMIT 0", null).use {
                 assertFalse(it.columnNames.any { name -> "recipe" in name || "markdown" in name || "fingerprint" in name })
             }
@@ -187,7 +193,7 @@ class DocumentIndexTest {
 
     @Test fun differentModelChecksumIsNotReused() = runBlocking<Unit> {
         val old = complete(indexer().index(source, entry))
-        SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+        IndexStore.withDatabaseForTests(context) { db ->
             db.execSQL("UPDATE documents SET model_sha256=? WHERE id=?", arrayOf<Any>("a".repeat(64), old.documentId))
         }
         val replaced = complete(indexer().index(source, entry))
@@ -267,8 +273,9 @@ class DocumentIndexTest {
         val candidate = store.stage(store.request(source, entry))
         store.append(candidate, 0, passage("Abandoned candidate"), vector(), 1024)
         store.close()
+        IndexStore.closeCatalogForTests(context)
         assertEquals(old.generation, read()!!.generation)
-        SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+        IndexStore.withDatabaseForTests(context) { db ->
             db.rawQuery("SELECT count(*) FROM chunks WHERE generation=?", arrayOf(candidate.generation)).use {
                 assertTrue(it.moveToFirst()); assertEquals(0, it.getInt(0))
             }
@@ -334,31 +341,27 @@ class DocumentIndexTest {
         assertFalse(complete(indexer().index(source, entry)).unchanged)
     }
 
-    @Test fun durableInvalidationSurvivesFailedDatabaseDeletionAndSameUriReadd() = runBlocking<Unit> {
+    @Test fun durableRemovalSurvivesCatalogReloadAndSameUriReadd() = runBlocking<Unit> {
         indexer().index(source, entry)
-        val db = SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READWRITE)
-        try {
-            db.execSQL("CREATE TRIGGER block_index_delete BEFORE DELETE ON documents BEGIN SELECT RAISE(ABORT, 'fixture'); END")
-            sources.remove(sources.restore().sources, source.record.uri)
-            assertThrows(SQLiteException::class.java) { IndexStore(context) }
-            // The same URI is saved/readable again, but cleanup failure must still fail closed.
-            source = selectWithoutRestore(configure())
-            assertThrows(SQLiteException::class.java) { read() }
-        } finally { db.execSQL("DROP TRIGGER block_index_delete"); db.close() }
+        sources.remove(sources.restore().sources, source.record.uri)
+        IndexStore.closeCatalogForTests(context)
+        source = selectWithoutRestore(configure())
+        entry = DocumentBrowser(resolver).root(source)
         assertNull(read())
     }
 
     @Test fun failedInvalidationKeepsSavedMembershipAndReadGrant() = runBlocking<Unit> {
         val old = complete(indexer().index(source, entry))
-        SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
-            db.execSQL("CREATE TRIGGER fail_invalidation BEFORE UPDATE OF invalidated ON documents BEGIN SELECT RAISE(ABORT, 'fixture'); END")
-            try {
-                assertThrows(SQLiteException::class.java) { sources.remove(sources.restore().sources, source.record.uri) }
-                assertTrue(sources.restore().sources.any { it.record.uri == source.record.uri })
-                assertTrue(resolver.persistedUriPermissions.any { it.isReadPermission && it.uri.toString() == source.record.uri })
-                assertEquals(old.generation, read()!!.generation)
-            } finally { db.execSQL("DROP TRIGGER fail_invalidation") }
-        }
+        val temporary = File(IndexStore.snapshotFile(context).path + ".new")
+        assertTrue(temporary.mkdir())
+        try {
+            assertThrows(IndexStorageFailure::class.java) { sources.remove(sources.restore().sources, source.record.uri) }
+            assertTrue(sources.restore().sources.any { it.record.uri == source.record.uri })
+            assertTrue(resolver.persistedUriPermissions.any { it.isReadPermission && it.uri.toString() == source.record.uri })
+            assertEquals(old.generation, read()!!.generation)
+        } finally { assertTrue(temporary.delete()) }
+        IndexStore.closeCatalogForTests(context)
+        assertEquals(old.generation, read()!!.generation)
     }
 
     @Test fun interruptedRemovalCannotReuseIndexedTextWhenUnknownRecordsSkipRecovery() = runBlocking<Unit> {
@@ -412,8 +415,7 @@ class DocumentIndexTest {
 
     @Test fun schemaConstraintsAndCorruptVectorReadsFail() = runBlocking<Unit> {
         indexer().index(source, entry)
-        SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
-            db.setForeignKeyConstraintsEnabled(true)
+        IndexStore.withDatabaseForTests(context) { db ->
             assertThrows(SQLiteException::class.java) { db.execSQL("INSERT INTO documents(source_uri,document_uri) VALUES(?,?)", arrayOf(source.record.uri, entry.uri)) }
             assertThrows(SQLiteException::class.java) { db.execSQL("INSERT INTO chunks SELECT * FROM chunks LIMIT 1") }
             assertThrows(SQLiteException::class.java) { db.execSQL("UPDATE chunks SET vector=?", arrayOf(byteArrayOf(0))) }
@@ -438,7 +440,7 @@ class DocumentIndexTest {
                 store.publish(candidate, read()!!.identity, 1, cancelled)
             }
             assertEquals(old.generation, read()!!.generation)
-            SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+            IndexStore.withDatabaseForTests(context) { db ->
                 db.execSQL("CREATE TRIGGER fail_publish BEFORE UPDATE OF active_generation ON documents BEGIN SELECT RAISE(ABORT, 'fixture'); END")
                 try {
                     assertThrows(SQLiteException::class.java) { store.publish(candidate, read()!!.identity, 1, kotlin.coroutines.EmptyCoroutineContext) }
@@ -452,135 +454,51 @@ class DocumentIndexTest {
         }
     }
 
-    @Test fun unknownSchemaVersionIsNotDestructivelyRecreated() {
-        val file = File(context.noBackupFilesDir, "index-schema-${UUID.randomUUID()}.db")
-        try {
-            IndexStore(context, file).close()
-            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { it.version = 99 }
-            assertThrows(SQLiteException::class.java) { IndexStore(context, file) }
-            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { assertEquals(99, it.version) }
-        } finally { SQLiteDatabase.deleteDatabase(file) }
-    }
-
-    private fun previousDatabase(file: File, fingerprint: String = "model/123/f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29/details") {
-        check(file.parentFile!!.mkdirs())
-        SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
-            db.setForeignKeyConstraintsEnabled(true)
-            db.execSQL("""CREATE TABLE documents(id INTEGER PRIMARY KEY,source_uri TEXT,document_uri TEXT,
-                active_generation TEXT,display_name TEXT,input_sha256 TEXT,markdown_sha256 TEXT,
-                extraction_recipe TEXT,chunking_recipe TEXT,core_tokens INTEGER,context_tokens INTEGER,
-                max_input_tokens INTEGER,embedding_fingerprint TEXT,chunk_count INTEGER)""".trimIndent())
-            db.execSQL("""CREATE TABLE chunks(document_id INTEGER REFERENCES documents(id) ON DELETE CASCADE,
-                generation TEXT,ordinal INTEGER,text TEXT,start_byte INTEGER,end_byte INTEGER,
-                core_start_byte INTEGER,core_end_byte INTEGER,core_characters INTEGER,input_tokens INTEGER,vector BLOB)""".trimIndent())
-            db.insertOrThrow("documents", null, ContentValues().apply {
-                put("id", 37); put("source_uri", source.record.uri); put("document_uri", entry.uri)
-                put("active_generation", "complete-build"); put("display_name", "Existing document")
-                put("input_sha256", "a".repeat(64)); put("markdown_sha256", "b".repeat(64))
-                put("extraction_recipe", "previous extraction"); put("chunking_recipe", "previous chunking")
-                put("core_tokens", 224); put("context_tokens", 16); put("max_input_tokens", 1024)
-                put("embedding_fingerprint", fingerprint); put("chunk_count", 1)
-            })
-            for (generation in listOf("complete-build", "unfinished-build")) {
-                db.insertOrThrow("chunks", null, ContentValues().apply {
-                    put("document_id", 37); put("generation", generation); put("ordinal", 0)
-                    put("text", markdown); put("start_byte", 0); put("end_byte", markdown.toByteArray().size)
-                    put("core_start_byte", 0); put("core_end_byte", markdown.toByteArray().size)
-                    put("core_characters", markdown.codePointCount(0, markdown.length)); put("input_tokens", 12)
-                    put("vector", ByteBuffer.allocate(2048).order(ByteOrder.LITTLE_ENDIAN).putFloat(1f).array())
-                })
+    @Test fun oversizedSnapshotPreservesPublishedGenerationAndAllowsSmallerReplacement() = runBlocking<Unit> {
+        val old = complete(indexer().index(source, entry))
+        val identity = checkNotNull(read()).identity
+        val file = IndexStore.snapshotFile(context)
+        val original = file.readBytes()
+        val large = passage("x".repeat(60 * 1024))
+        val vector = vector()
+        val coroutine = currentCoroutineContext()
+        IndexStore(context).use { store ->
+            val candidate = store.stage(store.request(source, entry))
+            repeat(540) { store.append(candidate, it, large, vector, identity.maxInputTokens) }
+            assertThrows(IndexCapacityFailure::class.java) {
+                store.publish(candidate, identity, 540, coroutine)
             }
-            db.version = 1
+            store.discard(candidate)
         }
+        assertArrayEquals(original, file.readBytes())
+        assertFalse(File(file.path + ".new").exists())
+        IndexStore.closeCatalogForTests(context)
+        assertEquals(old.generation, checkNotNull(read()).generation)
+
+        markdown = "Replacement that fits"
+        val replacement = complete(indexer().index(source, entry, refresh = true))
+        assertNotEquals(old.generation, replacement.generation)
+        IndexStore.closeCatalogForTests(context)
+        assertEquals(markdown, checkNotNull(read()).chunks.single().text)
     }
 
-    @Test fun supportedLegacyVersionsRecreateOnlyDisposableIndexTables() {
-        for (version in 1..3) {
-            val directory = File(context.noBackupFilesDir, "migration-${UUID.randomUUID()}")
-            val file = File(directory, "index.db")
-            try {
-                if (version == 3) {
-                    IndexStore(context, file).use { store ->
-                        val candidate = store.stage(store.request(source, entry))
-                        store.append(candidate, 0, passage(), vector(), 1024)
-                        store.publish(candidate, IndexIdentity("Existing", "a".repeat(64), "b".repeat(64), 1024),
-                            1, kotlin.coroutines.EmptyCoroutineContext)
-                        store.discard(candidate)
+    @Test fun inMemoryCatalogFullReportsCapacityAndPreservesPublishedGeneration() = runBlocking<Unit> {
+        val old = complete(indexer().index(source, entry))
+        IndexStore(context).use { store ->
+            val candidate = store.stage(store.request(source, entry))
+            IndexStore.withDatabaseForTests(context) { db ->
+                val maximum = db.maximumSize
+                db.setMaximumSize(1)
+                try {
+                    val failure = assertThrows(IndexCapacityFailure::class.java) {
+                        store.append(candidate, 0, passage("x".repeat(60 * 1024)), vector(), 1024)
                     }
-                } else previousDatabase(file)
-                SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { it.version = version }
-                IndexStore(context, file).use { assertNull(it.read(source, entry)) }
-                SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
-                    assertEquals(4, db.version)
-                    for (table in listOf("documents", "chunks")) db.rawQuery("SELECT count(*) FROM $table", null).use {
-                        assertTrue(it.moveToFirst()); assertEquals(0, it.getInt(0))
-                    }
-                    db.rawQuery("SELECT * FROM chunks LIMIT 0", null).use {
-                        assertTrue("start_byte" in it.columnNames && "end_byte" in it.columnNames)
-                    }
-                    db.rawQuery("PRAGMA foreign_key_check", null).use { assertFalse(it.moveToFirst()) }
-                }
-                assertTrue(source.available)
-                assertNotNull(DocumentBrowser(resolver).root(source))
-            } finally { directory.deleteRecursively() }
-        }
-    }
-
-    @Test fun previousChunkingPolicyRebuildsEvenWhenInputAndModelAreUnchanged() = runBlocking<Unit> {
-        val indexer = indexer()
-        var previous = complete(indexer.index(source, entry))
-        for (refresh in listOf(false, true)) {
-            SQLiteDatabase.openDatabase(IndexStore.databaseFile(context).path, null, SQLiteDatabase.OPEN_READWRITE).use {
-                it.version = 3
+                    assertTrue(failure.cause is SQLiteFullException)
+                } finally { db.setMaximumSize(maximum) }
             }
-            val rebuilt = complete(indexer.index(source, entry, refresh))
-            assertFalse(rebuilt.unchanged)
-            assertNotEquals(previous.generation, rebuilt.generation)
-            assertEquals(markdown, read()!!.chunks.single().text)
-            previous = rebuilt
+            store.discard(candidate)
         }
-        assertEquals(3, extractions)
-        assertEquals(3, embeds)
-        assertEquals(3, closes)
-    }
-
-    @Test fun failedMigrationRollsBackWithoutDestroyingExistingData() {
-        val directory = File(context.noBackupFilesDir, "migration-${UUID.randomUUID()}")
-        val file = File(directory, "index.db")
-        try {
-            previousDatabase(file, "unrecognized model")
-            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
-                db.setForeignKeyConstraintsEnabled(true)
-                db.execSQL("CREATE TABLE guard(document_id INTEGER REFERENCES documents(id) ON DELETE RESTRICT)")
-                db.execSQL("INSERT INTO guard VALUES(37)")
-            }
-            assertThrows(SQLiteException::class.java) { IndexStore(context, file) }
-            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
-                assertEquals(1, db.version)
-                db.rawQuery("SELECT embedding_fingerprint FROM documents", null).use {
-                    assertTrue(it.moveToFirst()); assertEquals("unrecognized model", it.getString(0))
-                }
-                db.rawQuery("SELECT count(*) FROM chunks", null).use { assertTrue(it.moveToFirst()); assertEquals(2, it.getInt(0)) }
-            }
-        } finally { directory.deleteRecursively() }
-    }
-
-    @Test fun directoryMigrationImportsPendingInvalidationBeforeAnyRead() {
-        val directory = File(context.noBackupFilesDir, "migration-${UUID.randomUUID()}")
-        val isolated = object : ContextWrapper(context) {
-            override fun getApplicationContext(): Context = this
-            override fun getNoBackupFilesDir(): File = directory
-        }
-        val previous = File(directory, "index-v1")
-        try {
-            previousDatabase(File(previous, "index.db"))
-            val markers = File(previous, "invalidated").apply { mkdirs() }
-            File(markers, MessageDigest.getInstance("SHA-256").digest(source.record.uri.toByteArray()).hex()).writeText("1")
-            IndexStore(isolated).use { assertNull(it.read(source, entry)) }
-            assertFalse(previous.exists())
-            assertTrue(IndexStore.databaseFile(isolated).isFile)
-            assertFalse(File(IndexStore.databaseFile(isolated).parentFile, "invalidated").exists())
-        } finally { directory.deleteRecursively() }
+        assertEquals(old.generation, checkNotNull(read()).generation)
     }
 
     @Test @ManualInference fun authorizedAnyDocRtfThroughProductionChunkerAndPinnedJinaPersistsAfterReopen() = runBlocking<Unit> {
