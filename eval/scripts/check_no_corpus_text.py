@@ -1,7 +1,7 @@
 """Check that no versioned file of a run carries corpus text from its local-only exports.
 
 Usage: python -I eval/scripts/check_no_corpus_text.py EXP-ENS-D8-01-T01 [--queries Corpus/ensayo/ensayo_queries.csv] [--k 24]
-       python -I eval/scripts/check_no_corpus_text.py --p100 [--corpus DIR] [--k 24] FILE...
+       python -I eval/scripts/check_no_corpus_text.py --p100 [--corpus DIR] [--k 24] [--with-queries] FILE|RUN_DIR...
 
 Builds every k-character window of the fragment texts and canonical Markdown (local-only files) and scans the
 string values of each versioned file (checksums.txt) for any of them. Windows inside the queries file's text or
@@ -11,6 +11,10 @@ expected passages are allowed. Prints each hit; exit code 1 if any.
 files, DOCX body text, the PDF text layer (needs pypdf, see requirements.txt) and ocr_referencia/*.txt. Images
 have no text and are not read. A window is skipped only if, after strip(), it lies inside a phrase of
 P100_ALLOWED (README, "Excepciones de check_no_corpus_text"); every other hit is reported.
+A RUN_DIR argument stands for the versioned files listed in its checksums.txt; if it has raw/fragments.json, the
+fragment texts and canonical Markdown exported by the app are added to the corpus texts. --with-queries also adds
+the texts and expected passages of Corpus/consultas_p100.csv (T3: query texts are not versioned either); no
+exception list applies to them. Strings shorter than k cannot be detected and are only counted.
 """
 from __future__ import annotations
 
@@ -96,7 +100,36 @@ def p100_texts(corpus: Path) -> list[tuple[str, str]]:
     return texts
 
 
-def main_p100(files: list[Path], corpus: Path, k: int) -> int:
+def expand(args: list[Path]) -> tuple[list[Path], list[tuple[str, str]]]:
+    """Files to scan, plus app-exported corpus texts of the run directories given."""
+    files, extra = [], []
+    for a in args:
+        if a.is_dir():
+            files += [a / line.split("  ", 1)[1] for line in (a / "checksums.txt").read_text(encoding="utf-8").splitlines()]
+            raw = a / "raw"
+            if (raw / "fragments.json").exists():
+                extra += [(f"{a.name}:{f['unit_id']}#{f['ordinal']}", f["text"])
+                          for f in c.load_json(raw / "fragments.json")["fragments"]]
+                extra += [(f"{a.name}:{p.name}", p.read_text(encoding="utf-8")) for p in sorted(raw.glob("canonical_*.md"))]
+        else:
+            files.append(a)
+    return files, extra
+
+
+def query_texts(path: Path) -> list[tuple[str, str]]:
+    out = []
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            out.append((f"consulta:{row['query_id']}", row["texto"]))
+            out += [(f"pasaje:{row['query_id']}#{i + 1}", p.strip())
+                    for i, p in enumerate(row["pasaje_esperado"].split("|")) if p.strip()]
+    return out
+
+
+def main_p100(files: list[Path], corpus: Path, k: int, with_queries: bool = False) -> int:
+    files, extra = expand(files)
+    protected = query_texts(corpus / "consultas_p100.csv") if with_queries else []
+    short = sum(1 for _, t in protected if len(t) < k)
     windows: dict[str, set[str]] = {}
     allowed = set()
     for f in files:
@@ -109,7 +142,7 @@ def main_p100(files: list[Path], corpus: Path, k: int) -> int:
                 allowed.add(w)
                 continue
             windows.setdefault(w, set()).add(str(f))
-    texts = p100_texts(corpus)
+    texts = p100_texts(corpus) + extra
     hits: dict[tuple[str, str], set[str]] = {}
     for unit, t in texts:
         for i in range(len(t) - k + 1):
@@ -117,6 +150,19 @@ def main_p100(files: list[Path], corpus: Path, k: int) -> int:
             if w in windows:
                 for f in windows[w]:
                     hits.setdefault((f, unit), set()).add(w)
+    # Query texts and passages: no exception list.
+    if protected:
+        raw_windows: dict[str, set[str]] = {}
+        for f in files:
+            s = f.read_text(encoding="utf-8")
+            for i in range(len(s) - k + 1):
+                raw_windows.setdefault(s[i:i + k], set()).add(str(f))
+        for unit, t in protected:
+            for i in range(len(t) - k + 1):
+                for f in raw_windows.get(t[i:i + k], ()):
+                    hits.setdefault((f, unit), set()).add(t[i:i + k])
+        texts = texts + protected
+        print(f"query texts and passages added: {len(protected)} ({short} shorter than {k} chars, not detectable)")
     print(f"{len(files)} versioned files, {len(windows)} windows of {k} chars ({len(allowed)} skipped by "
           f"P100_ALLOWED); {len(texts)} corpus texts ({sum(len(t) for _, t in texts)} chars); hits: {len(hits)}")
     for (f, unit), ws in sorted(hits.items()):
@@ -134,10 +180,13 @@ if __name__ == "__main__":
         i = argv.index("--k"); k = int(argv[i + 1]); del argv[i:i + 2]
     if "--corpus" in argv:
         i = argv.index("--corpus"); corpus = Path(argv[i + 1]); del argv[i:i + 2]
+    with_queries = "--with-queries" in argv
+    if with_queries:
+        argv.remove("--with-queries")
     if argv[:1] == ["--p100"]:
         if len(argv) < 2:
             raise SystemExit(__doc__)
-        sys.exit(main_p100([Path(a) for a in argv[1:]], corpus, k))
+        sys.exit(main_p100([Path(a) for a in argv[1:]], corpus, k, with_queries))
     if len(argv) != 1:
         raise SystemExit(__doc__)
     sys.exit(main(argv[0], qpath, k))

@@ -20,6 +20,22 @@ internal object EvalOutput {
     /** JSON payloads travel base64-encoded to avoid adb shell quoting. */
     fun jsonArgument(name: String): JSONObject = JSONObject(String(Base64.decode(argument(name), Base64.DEFAULT), Charsets.UTF_8))
 
+    /**
+     * Larger payloads (P100: 100 units, 70 queries) travel as a JSON file the eval scripts copy into
+     * files/eval/config/ with run-as; -e tp1.configFile names it. Only that directory is accepted.
+     */
+    fun jsonConfigFile(name: String = "tp1.configFile"): JSONObject {
+        val dir = File(context.filesDir, "eval/config").canonicalFile
+        val file = File(argument(name)).canonicalFile
+        require(file.parentFile == dir && file.name.endsWith(".json")) { "Config file must be in $dir" }
+        return JSONObject(file.readText(Charsets.UTF_8))
+    }
+
+    fun readJson(runId: String, name: String): JSONObject? =
+        File(runDirectory(runId), name).takeIf { it.isFile }?.let { JSONObject(it.readText(Charsets.UTF_8)) }
+
+    fun exists(runId: String, name: String): Boolean = File(runDirectory(runId), name).isFile
+
     fun runDirectory(runId: String): File {
         require(runId.matches(Regex("[A-Z0-9-]+"))) { "Invalid run id" }
         return File(context.filesDir, "eval/$runId").also { it.mkdirs() }

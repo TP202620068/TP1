@@ -4,3 +4,7 @@ results/*/raw/settings_*.txt
 results/EXP-ENS-*/raw/fragments.json
 results/EXP-ENS-*/raw/vectors.json
 results/EXP-ENS-*/raw/canonical_*.md
+results/EXP-P100-*/raw/fragments.json
+results/EXP-P100-*/raw/vectors.json
+results/EXP-P100-*/raw/canonical_*.md
+results/EXP-P100-*/raw/core_*.json
