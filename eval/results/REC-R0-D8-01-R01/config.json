@@ -1,0 +1,473 @@
+{
+  "run_id": "REC-R0-D8-01-R01",
+  "retriever": "R0 BM25",
+  "phase": "T3",
+  "device_id": "D8-01 (fragments exported from the device; computed on the PC)",
+  "index_run_id": "EXP-P100-D8-01-T02",
+  "fragments_sha256": "8501db227dc3a103e09412632eaf116e4b0ed6412ba17f0f3a2ec081b9d018a8",
+  "queries": {
+    "file": "Corpus/consultas_p100.csv",
+    "sha256": "7c4a842174f54f8fd7d400ea6436158d12ee5a5789650c1a00eadf6d478a75f5",
+    "meta": [
+      {
+        "query_id": "QT01",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT02",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT03",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT04",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT05",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT06",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT07",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT08",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT09",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT10",
+        "conjunto": "evaluacion",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT11",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT12",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT13",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT14",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT15",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT16",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT17",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT18",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT19",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT20",
+        "conjunto": "evaluacion",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT21",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT22",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT23",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT24",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT25",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT26",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT27",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT28",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT29",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT30",
+        "conjunto": "evaluacion",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT31",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT32",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT33",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT34",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT35",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT36",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT37",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT38",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT39",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT40",
+        "conjunto": "evaluacion",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QT41",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT42",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT43",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT44",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT45",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT46",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT47",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT48",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT49",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QT50",
+        "conjunto": "evaluacion",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QD01",
+        "conjunto": "desarrollo",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD02",
+        "conjunto": "desarrollo",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD03",
+        "conjunto": "desarrollo",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD04",
+        "conjunto": "desarrollo",
+        "tipo": "Coincidencia exacta",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD05",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD06",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD07",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD08",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD09",
+        "conjunto": "desarrollo",
+        "tipo": "Paráfrasis",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD10",
+        "conjunto": "desarrollo",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD11",
+        "conjunto": "desarrollo",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD12",
+        "conjunto": "desarrollo",
+        "tipo": "Entre archivos",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD13",
+        "conjunto": "desarrollo",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD14",
+        "conjunto": "desarrollo",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD15",
+        "conjunto": "desarrollo",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD16",
+        "conjunto": "desarrollo",
+        "tipo": "OCR",
+        "respondible": "Sí"
+      },
+      {
+        "query_id": "QD17",
+        "conjunto": "desarrollo",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QD18",
+        "conjunto": "desarrollo",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QD19",
+        "conjunto": "desarrollo",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      },
+      {
+        "query_id": "QD20",
+        "conjunto": "desarrollo",
+        "tipo": "Sin respuesta",
+        "respondible": "No"
+      }
+    ]
+  },
+  "git": {
+    "head_commit": "f2ec4256c0d79cef272682234b08e79d9f05c93c",
+    "branch": "eval",
+    "sut_tree_app_src_main": "3fe173f1cba61d5e66e191ce28b25fe0b3d1b67e",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "M eval/incidencias.csv",
+      " M eval/results/EXP-P100-D8-01-T02/checksums.txt",
+      " M eval/results/EXP-P100-D8-01-T02/environment.json",
+      " M eval/results/EXP-P100-D8-01-T02/events.log",
+      " M eval/results/EXP-P100-D8-01-T02/thermal.json",
+      " M eval/scripts/exp_p100.py",
+      " M eval/scripts/p100_eval.py",
+      "?? eval/configs/sessions/SES-D8-01-2026-11-28-P100-S2.json",
+      "?? eval/results/EXP-P100-D8-01-T02/instrumentation_status_session2_1.txt",
+      "?? eval/results/EXP-P100-D8-01-T02/raw/status_session2.json",
+      "?? eval/results/EXP-P100-D8-01-T02/relevance/",
+      "?? eval/results/EXP-P100-D8-01-T02/s2_conditions.txt",
+      "?? eval/results/REC-R1-D8-01-R01/",
+      "?? eval/results/REC-R1-D8-01-R02/",
+      "?? eval/results/REC-R1-D8-01-R03/"
+    ]
+  },
+  "repetitions": {
+    "R01": "ejecutada",
+    "R02": "no ejecutada por D8",
+    "R03": "no ejecutada por D8"
+  },
+  "repetitions_reason": "D8 (adenda): la calidad de recuperación se mide en 1 corrida porque, con la misma configuración, el resultado es determinista. R0 y R2 se calculan en la PC sobre los mismos fragmentos y la misma lista R1, así que R02 y R03 repetirían exactamente R01; la latencia se mide 3 veces solo en R1, en el teléfono.",
+  "bm25": {
+    "engine": "SQLite FTS5 (Python sqlite3)",
+    "sqlite_version": "3.50.4",
+    "tokenize": "unicode61 remove_diacritics 2",
+    "stopwords": null,
+    "query": "OR of the distinct \\w+ tokens of the query, each quoted",
+    "k1_b": "FTS5 bm25() defaults (k1 = 1.2, b = 0.75)",
+    "k": 50,
+    "ties": "bm25 then chunk_id"
+  }
+}

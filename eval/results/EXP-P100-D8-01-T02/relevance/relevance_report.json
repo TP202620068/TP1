@@ -1,0 +1,2202 @@
+{
+  "run_id": "EXP-P100-D8-01-T02",
+  "totals": {
+    "answerable_queries": 56,
+    "evaluation_answerable": 40,
+    "excluded_from_aggregate": [],
+    "passages_not_located": [
+      "QT23#2",
+      "QT28#2",
+      "QD11#1"
+    ],
+    "passages_markup_level": [
+      "QT15#1",
+      "QT16#1"
+    ],
+    "passages_repeated": [
+      "QT21#1:2"
+    ],
+    "passages_split": [],
+    "ocr_passage_not_in_app_ocr": [
+      "QT31#1",
+      "QT32#1",
+      "QT34#1",
+      "QT35#1",
+      "QT36#1",
+      "QT37#1",
+      "QT38#1",
+      "QT40#1",
+      "QD14#1",
+      "QD15#1"
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "QT01",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0007"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0007",
+          "chars": 48,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2920,
+              2968
+            ]
+          ],
+          "fragments": [
+            "D0007#00010"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0007": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT02",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0026"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0026",
+          "chars": 68,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2613,
+              2684
+            ]
+          ],
+          "fragments": [
+            "D0026#00008"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0026": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT03",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0024"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0024",
+          "chars": 60,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3002,
+              3064
+            ]
+          ],
+          "fragments": [
+            "D0024#00011"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0024": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT04",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0058"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0058",
+          "chars": 79,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              498,
+              578
+            ]
+          ],
+          "fragments": [
+            "D0058#00000"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0058": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT05",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0054"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0054",
+          "chars": 9,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              5724,
+              5733
+            ]
+          ],
+          "fragments": [
+            "D0054#00007"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0054": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT06",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0029"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0029",
+          "chars": 77,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              462,
+              541
+            ]
+          ],
+          "fragments": [
+            "D0029#00003"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0029": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT07",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0055"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0055",
+          "chars": 44,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              12923,
+              12968
+            ]
+          ],
+          "fragments": [
+            "D0055#00011"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0055": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT08",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0018"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0018",
+          "chars": 43,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2076,
+              2119
+            ]
+          ],
+          "fragments": [
+            "D0018#00007"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0018": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT09",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0015"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0015",
+          "chars": 56,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2218,
+              2278
+            ]
+          ],
+          "fragments": [
+            "D0015#00007",
+            "D0015#00008"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0015": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QT10",
+      "conjunto": "evaluacion",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0060"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0060",
+          "chars": 27,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              1031,
+              1058
+            ]
+          ],
+          "fragments": [
+            "D0060#00001"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0060": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT11",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0005",
+        "D0006"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0005",
+          "chars": 46,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3029,
+              3075
+            ]
+          ],
+          "fragments": [
+            "D0005#00010"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0006",
+          "chars": 46,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3016,
+              3062
+            ]
+          ],
+          "fragments": [
+            "D0006#00010"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0005": "indexed",
+        "D0006": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QT12",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0017",
+        "D0016"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0017",
+          "chars": 50,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2896,
+              2947
+            ]
+          ],
+          "fragments": [
+            "D0017#00009"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0016",
+          "chars": 125,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              20750,
+              20876
+            ]
+          ],
+          "fragments": [
+            "D0016#00027"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0017": "indexed",
+        "D0016": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QT13",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0022"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0022",
+          "chars": 64,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              8000,
+              8065
+            ]
+          ],
+          "fragments": [
+            "D0022#00013"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0022": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT14",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0027"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0027",
+          "chars": 52,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3857,
+              3909
+            ]
+          ],
+          "fragments": [
+            "D0027#00008"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0027": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT15",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0056"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0056",
+          "chars": 67,
+          "status": "espacios_y_marcado",
+          "occurrences": 1,
+          "ranges": [
+            [
+              45871,
+              45944
+            ]
+          ],
+          "fragments": [
+            "D0056#00056"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0056": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT16",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0051"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0051",
+          "chars": 51,
+          "status": "espacios_y_marcado",
+          "occurrences": 1,
+          "ranges": [
+            [
+              283,
+              337
+            ]
+          ],
+          "fragments": [
+            "D0051#00000"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0051": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT17",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0025"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0025",
+          "chars": 84,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              1840,
+              1925
+            ]
+          ],
+          "fragments": [
+            "D0025#00006"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0025": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT18",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0059"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0059",
+          "chars": 120,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2050,
+              2171
+            ]
+          ],
+          "fragments": [
+            "D0059#00001"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0059": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT19",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0008"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0008",
+          "chars": 80,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2413,
+              2497
+            ]
+          ],
+          "fragments": [
+            "D0008#00010"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0008": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT20",
+      "conjunto": "evaluacion",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0053"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0053",
+          "chars": 103,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3342,
+              3445
+            ]
+          ],
+          "fragments": [
+            "D0053#00003"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0053": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT21",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0001",
+        "D0003"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0001",
+          "chars": 91,
+          "status": "espacios",
+          "occurrences": 2,
+          "ranges": [
+            [
+              16861,
+              16953
+            ],
+            [
+              22271,
+              22363
+            ]
+          ],
+          "fragments": [
+            "D0001#00023",
+            "D0001#00029"
+          ],
+          "split": [
+            false,
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0003",
+          "chars": 91,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              21310,
+              21402
+            ]
+          ],
+          "fragments": [
+            "D0003#00032"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0001": "indexed",
+        "D0003": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 3
+    },
+    {
+      "query_id": "QT22",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0010",
+        "D0012"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0010",
+          "chars": 51,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3258,
+              3310
+            ]
+          ],
+          "fragments": [
+            "D0010#00010"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0012",
+          "chars": 53,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2029,
+              2082
+            ]
+          ],
+          "fragments": [
+            "D0012#00007",
+            "D0012#00008"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0010": "indexed",
+        "D0012": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 3
+    },
+    {
+      "query_id": "QT23",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0020",
+        "D0023"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0020",
+          "chars": 113,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              1291,
+              1410
+            ]
+          ],
+          "fragments": [
+            "D0020#00005"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0023",
+          "chars": 15,
+          "status": "documento_sin_texto",
+          "occurrences": 0
+        }
+      ],
+      "document_status": {
+        "D0020": "indexed",
+        "D0023": "failed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT24",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0025",
+        "D0030"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0025",
+          "chars": 66,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              863,
+              930
+            ]
+          ],
+          "fragments": [
+            "D0025#00004"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0030",
+          "chars": 83,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2271,
+              2358
+            ]
+          ],
+          "fragments": [
+            "D0030#00006"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0025": "indexed",
+        "D0030": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QT25",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0027",
+        "D0028",
+        "D0029"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0027",
+          "chars": 45,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              466,
+              513
+            ]
+          ],
+          "fragments": [
+            "D0027#00003"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0028",
+          "chars": 49,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              441,
+              493
+            ]
+          ],
+          "fragments": [
+            "D0028#00003"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 3,
+          "unit_id": "D0029",
+          "chars": 65,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              474,
+              541
+            ]
+          ],
+          "fragments": [
+            "D0029#00003"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0027": "indexed",
+        "D0028": "indexed",
+        "D0029": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 3
+    },
+    {
+      "query_id": "QT26",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0013",
+        "D0014"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0013",
+          "chars": 43,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              11310,
+              11353
+            ]
+          ],
+          "fragments": [
+            "D0013#00014",
+            "D0013#00015"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0014",
+          "chars": 43,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              6949,
+              6992
+            ]
+          ],
+          "fragments": [
+            "D0014#00010",
+            "D0014#00011"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0013": "indexed",
+        "D0014": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 4
+    },
+    {
+      "query_id": "QT27",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0005",
+        "D0006"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0005",
+          "chars": 38,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2741,
+              2780
+            ]
+          ],
+          "fragments": [
+            "D0005#00008"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0006",
+          "chars": 38,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2729,
+              2768
+            ]
+          ],
+          "fragments": [
+            "D0006#00008"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0005": "indexed",
+        "D0006": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QT28",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0022",
+        "D0023"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0022",
+          "chars": 32,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              1978,
+              2010
+            ]
+          ],
+          "fragments": [
+            "D0022#00006"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0023",
+          "chars": 35,
+          "status": "documento_sin_texto",
+          "occurrences": 0
+        }
+      ],
+      "document_status": {
+        "D0022": "indexed",
+        "D0023": "failed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT29",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0058",
+        "D0059"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0058",
+          "chars": 130,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2163,
+              2295
+            ]
+          ],
+          "fragments": [
+            "D0058#00002"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0059",
+          "chars": 69,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              160,
+              229
+            ]
+          ],
+          "fragments": [
+            "D0059#00000"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0058": "indexed",
+        "D0059": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QT30",
+      "conjunto": "evaluacion",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0007",
+        "D0008"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0007",
+          "chars": 60,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3240,
+              3300
+            ]
+          ],
+          "fragments": [
+            "D0007#00011"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0008",
+          "chars": 59,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2881,
+              2940
+            ]
+          ],
+          "fragments": [
+            "D0008#00012"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0007": "indexed",
+        "D0008": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QT31",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0031"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0031",
+          "chars": 27,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 33,
+            "hyp_words": 33,
+            "edits": 3,
+            "wer": 0.09090909090909091,
+            "accuracy": 0.9090909090909091
+          }
+        }
+      ],
+      "document_status": {
+        "D0031": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT32",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0033"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0033",
+          "chars": 41,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 93,
+            "hyp_words": 96,
+            "edits": 7,
+            "wer": 0.07526881720430108,
+            "accuracy": 0.9247311827956989
+          }
+        }
+      ],
+      "document_status": {
+        "D0033": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT33",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0034"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0034",
+          "chars": 13,
+          "located_in_app_ocr": "espacios",
+          "located_words_casefold": true,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 15,
+            "hyp_words": 15,
+            "edits": 1,
+            "wer": 0.06666666666666667,
+            "accuracy": 0.9333333333333333
+          }
+        }
+      ],
+      "document_status": {
+        "D0034": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT34",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0049"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0049",
+          "chars": 6,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 14,
+            "hyp_words": 11,
+            "edits": 9,
+            "wer": 0.6428571428571429,
+            "accuracy": 0.3571428571428571
+          }
+        }
+      ],
+      "document_status": {
+        "D0049": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT35",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0048"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0048",
+          "chars": 18,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 17,
+            "hyp_words": 14,
+            "edits": 9,
+            "wer": 0.5294117647058824,
+            "accuracy": 0.47058823529411764
+          }
+        }
+      ],
+      "document_status": {
+        "D0048": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT36",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0032"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0032",
+          "chars": 34,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 27,
+            "hyp_words": 22,
+            "edits": 10,
+            "wer": 0.37037037037037035,
+            "accuracy": 0.6296296296296297
+          }
+        }
+      ],
+      "document_status": {
+        "D0032": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT37",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0047"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0047",
+          "chars": 4,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 6,
+            "hyp_words": 5,
+            "edits": 4,
+            "wer": 0.6666666666666666,
+            "accuracy": 0.33333333333333337
+          }
+        }
+      ],
+      "document_status": {
+        "D0047": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT38",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0046"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0046",
+          "chars": 44,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 8,
+            "hyp_words": 5,
+            "edits": 6,
+            "wer": 0.75,
+            "accuracy": 0.25
+          }
+        }
+      ],
+      "document_status": {
+        "D0046": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT39",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0041"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0041",
+          "chars": 23,
+          "located_in_app_ocr": "espacios",
+          "located_words_casefold": true,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 4,
+            "hyp_words": 5,
+            "edits": 1,
+            "wer": 0.25,
+            "accuracy": 0.75
+          }
+        }
+      ],
+      "document_status": {
+        "D0041": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QT40",
+      "conjunto": "evaluacion",
+      "tipo": "OCR",
+      "documents": [
+        "D0050"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0050",
+          "chars": 5,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 10,
+            "hyp_words": 6,
+            "edits": 7,
+            "wer": 0.7,
+            "accuracy": 0.30000000000000004
+          }
+        }
+      ],
+      "document_status": {
+        "D0050": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD01",
+      "conjunto": "desarrollo",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0010"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0010",
+          "chars": 31,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3628,
+              3659
+            ]
+          ],
+          "fragments": [
+            "D0010#00011"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0010": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD02",
+      "conjunto": "desarrollo",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0024"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0024",
+          "chars": 51,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              2946,
+              2999
+            ]
+          ],
+          "fragments": [
+            "D0024#00011"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0024": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD03",
+      "conjunto": "desarrollo",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0057"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0057",
+          "chars": 40,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              3856,
+              3896
+            ]
+          ],
+          "fragments": [
+            "D0057#00004"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0057": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD04",
+      "conjunto": "desarrollo",
+      "tipo": "Coincidencia exacta",
+      "documents": [
+        "D0019"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0019",
+          "chars": 74,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              25547,
+              25624
+            ]
+          ],
+          "fragments": [
+            "D0019#00030"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0019": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD05",
+      "conjunto": "desarrollo",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0017",
+        "D0016"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0017",
+          "chars": 67,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              1450,
+              1519
+            ]
+          ],
+          "fragments": [
+            "D0017#00006"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0016",
+          "chars": 54,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              8844,
+              8899
+            ]
+          ],
+          "fragments": [
+            "D0016#00014"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0017": "indexed",
+        "D0016": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QD06",
+      "conjunto": "desarrollo",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0052"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0052",
+          "chars": 43,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              300,
+              343
+            ]
+          ],
+          "fragments": [
+            "D0052#00000"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0052": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD07",
+      "conjunto": "desarrollo",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0018"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0018",
+          "chars": 38,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              4324,
+              4364
+            ]
+          ],
+          "fragments": [
+            "D0018#00010"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0018": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD08",
+      "conjunto": "desarrollo",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0055"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0055",
+          "chars": 36,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              13775,
+              13811
+            ]
+          ],
+          "fragments": [
+            "D0055#00012"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0055": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD09",
+      "conjunto": "desarrollo",
+      "tipo": "Paráfrasis",
+      "documents": [
+        "D0060"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0060",
+          "chars": 12,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              1331,
+              1343
+            ]
+          ],
+          "fragments": [
+            "D0060#00001"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0060": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD10",
+      "conjunto": "desarrollo",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0002",
+        "D0004"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0002",
+          "chars": 32,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              4547,
+              4580
+            ]
+          ],
+          "fragments": [
+            "D0002#00010",
+            "D0002#00011"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0004",
+          "chars": 32,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              4408,
+              4441
+            ]
+          ],
+          "fragments": [
+            "D0004#00010",
+            "D0004#00011"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0002": "indexed",
+        "D0004": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 4
+    },
+    {
+      "query_id": "QD11",
+      "conjunto": "desarrollo",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0023",
+        "D0029"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0023",
+          "chars": 98,
+          "status": "documento_sin_texto",
+          "occurrences": 0
+        },
+        {
+          "index": 2,
+          "unit_id": "D0029",
+          "chars": 81,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              4562,
+              4646
+            ]
+          ],
+          "fragments": [
+            "D0029#00008"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0023": "failed",
+        "D0029": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD12",
+      "conjunto": "desarrollo",
+      "tipo": "Entre archivos",
+      "documents": [
+        "D0054",
+        "D0056"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0054",
+          "chars": 52,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              5864,
+              5919
+            ]
+          ],
+          "fragments": [
+            "D0054#00008"
+          ],
+          "split": [
+            false
+          ]
+        },
+        {
+          "index": 2,
+          "unit_id": "D0056",
+          "chars": 49,
+          "status": "espacios",
+          "occurrences": 1,
+          "ranges": [
+            [
+              4841,
+              4891
+            ]
+          ],
+          "fragments": [
+            "D0056#00007"
+          ],
+          "split": [
+            false
+          ]
+        }
+      ],
+      "document_status": {
+        "D0054": "indexed",
+        "D0056": "indexed"
+      },
+      "level": "fragmento",
+      "relevant": 2
+    },
+    {
+      "query_id": "QD13",
+      "conjunto": "desarrollo",
+      "tipo": "OCR",
+      "documents": [
+        "D0035"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0035",
+          "chars": 28,
+          "located_in_app_ocr": "espacios",
+          "located_words_casefold": true,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 3,
+            "hyp_words": 4,
+            "edits": 1,
+            "wer": 0.3333333333333333,
+            "accuracy": 0.6666666666666667
+          }
+        }
+      ],
+      "document_status": {
+        "D0035": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD14",
+      "conjunto": "desarrollo",
+      "tipo": "OCR",
+      "documents": [
+        "D0044"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0044",
+          "chars": 20,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 4,
+            "hyp_words": 4,
+            "edits": 1,
+            "wer": 0.25,
+            "accuracy": 0.75
+          }
+        }
+      ],
+      "document_status": {
+        "D0044": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD15",
+      "conjunto": "desarrollo",
+      "tipo": "OCR",
+      "documents": [
+        "D0045"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0045",
+          "chars": 56,
+          "located_in_app_ocr": false,
+          "located_words_casefold": false,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 12,
+            "hyp_words": 12,
+            "edits": 1,
+            "wer": 0.08333333333333333,
+            "accuracy": 0.9166666666666666
+          }
+        }
+      ],
+      "document_status": {
+        "D0045": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    },
+    {
+      "query_id": "QD16",
+      "conjunto": "desarrollo",
+      "tipo": "OCR",
+      "documents": [
+        "D0036"
+      ],
+      "passages": [
+        {
+          "index": 1,
+          "unit_id": "D0036",
+          "chars": 26,
+          "located_in_app_ocr": "espacios",
+          "located_words_casefold": true,
+          "ocr_accuracy_vs_reference": {
+            "ref_words": 4,
+            "hyp_words": 4,
+            "edits": 0,
+            "wer": 0.0,
+            "accuracy": 1.0
+          }
+        }
+      ],
+      "document_status": {
+        "D0036": "indexed"
+      },
+      "level": "documento",
+      "relevant": 1
+    }
+  ]
+}

@@ -1,0 +1,471 @@
+{
+  "run_id": "REC-R2-D8-01-R01",
+  "queries_evaluated": 40,
+  "excluded_from_aggregate": [],
+  "development_queries": "excluded from these metrics (used only to calibrate thresholds, T4)",
+  "no_answer_queries": "excluded (abstention, T4)",
+  "relevance": "binary, grade 2 or 0 (team decision)",
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261128,
+    "unit": "query"
+  },
+  "aggregate": {
+    "recall@5": {
+      "mean": 0.5895833333333333,
+      "ci95_bootstrap": {
+        "low": 0.4416666666666667,
+        "high": 0.7333333333333333
+      }
+    },
+    "precision@5": {
+      "mean": 0.165,
+      "ci95_bootstrap": {
+        "low": 0.12,
+        "high": 0.215
+      }
+    },
+    "mrr@10": {
+      "mean": 0.5161111111111112,
+      "ci95_bootstrap": {
+        "low": 0.37583333333333335,
+        "high": 0.6591666666666667
+      }
+    },
+    "ndcg@10": {
+      "mean": 0.5352379845671338,
+      "ci95_bootstrap": {
+        "low": 0.4000103431192749,
+        "high": 0.6688070549978337
+      }
+    }
+  },
+  "by_type": {
+    "Coincidencia exacta": {
+      "n": 10,
+      "recall@5": {
+        "mean": 0.8,
+        "ci95_bootstrap": {
+          "low": 0.5,
+          "high": 1.0
+        }
+      },
+      "precision@5": {
+        "mean": 0.18,
+        "ci95_bootstrap": {
+          "low": 0.12000000000000002,
+          "high": 0.24000000000000005
+        }
+      },
+      "mrr@10": {
+        "mean": 0.611111111111111,
+        "ci95_bootstrap": {
+          "low": 0.36666666666666664,
+          "high": 0.8666666666666666
+        }
+      },
+      "ndcg@10": {
+        "mean": 0.6801029995663981,
+        "ci95_bootstrap": {
+          "low": 0.46020599913279625,
+          "high": 0.9
+        }
+      }
+    },
+    "Entre archivos": {
+      "n": 10,
+      "recall@5": {
+        "mean": 0.5583333333333333,
+        "ci95_bootstrap": {
+          "low": 0.29166666666666663,
+          "high": 0.8166666666666667
+        }
+      },
+      "precision@5": {
+        "mean": 0.26,
+        "ci95_bootstrap": {
+          "low": 0.14,
+          "high": 0.38
+        }
+      },
+      "mrr@10": {
+        "mean": 0.5033333333333333,
+        "ci95_bootstrap": {
+          "low": 0.24,
+          "high": 0.7733333333333333
+        }
+      },
+      "ndcg@10": {
+        "mean": 0.4752282199913346,
+        "ci95_bootstrap": {
+          "low": 0.23549377072619398,
+          "high": 0.7111754267102404
+        }
+      }
+    },
+    "OCR": {
+      "n": 10,
+      "recall@5": {
+        "mean": 0.6,
+        "ci95_bootstrap": {
+          "low": 0.3,
+          "high": 0.9
+        }
+      },
+      "precision@5": {
+        "mean": 0.12000000000000002,
+        "ci95_bootstrap": {
+          "low": 0.06000000000000001,
+          "high": 0.18
+        }
+      },
+      "mrr@10": {
+        "mean": 0.6,
+        "ci95_bootstrap": {
+          "low": 0.3,
+          "high": 0.9
+        }
+      },
+      "ndcg@10": {
+        "mean": 0.6,
+        "ci95_bootstrap": {
+          "low": 0.3,
+          "high": 0.9
+        }
+      }
+    },
+    "Paráfrasis": {
+      "n": 10,
+      "recall@5": {
+        "mean": 0.4,
+        "ci95_bootstrap": {
+          "low": 0.1,
+          "high": 0.7
+        }
+      },
+      "precision@5": {
+        "mean": 0.1,
+        "ci95_bootstrap": {
+          "low": 0.02,
+          "high": 0.18
+        }
+      },
+      "mrr@10": {
+        "mean": 0.35,
+        "ci95_bootstrap": {
+          "low": 0.1,
+          "high": 0.6333333333333333
+        }
+      },
+      "ndcg@10": {
+        "mean": 0.3856207187108022,
+        "ci95_bootstrap": {
+          "low": 0.13562071871080222,
+          "high": 0.65
+        }
+      }
+    }
+  },
+  "sensitivity_without_d0023_queries": {
+    "excluded": [
+      "QT23",
+      "QT28"
+    ],
+    "queries_evaluated": 38,
+    "reason": "INC-0016: D0023 needsOcr, expected document of QT23 and QT28",
+    "aggregate": {
+      "recall@5": 0.5942982456140351,
+      "precision@5": 0.16842105263157894,
+      "mrr@10": 0.5345029239766081,
+      "ndcg@10": 0.550250510070667
+    }
+  },
+  "per_query": {
+    "QT01": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "relevant": 1
+    },
+    "QT02": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "relevant": 1
+    },
+    "QT03": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT04": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "relevant": 1
+    },
+    "QT05": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT06": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT07": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT08": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.1111111111111111,
+      "ndcg@10": 0.3010299956639812,
+      "relevant": 1
+    },
+    "QT09": {
+      "recall@5": 1.0,
+      "precision@5": 0.4,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 2
+    },
+    "QT10": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT11": {
+      "recall@5": 1.0,
+      "precision@5": 0.4,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 2
+    },
+    "QT12": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 2
+    },
+    "QT13": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT14": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT15": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT16": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT17": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "relevant": 1
+    },
+    "QT18": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT19": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT20": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.16666666666666666,
+      "ndcg@10": 0.3562071871080222,
+      "relevant": 1
+    },
+    "QT21": {
+      "recall@5": 0.6666666666666666,
+      "precision@5": 0.4,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.7039180890341347,
+      "relevant": 3
+    },
+    "QT22": {
+      "recall@5": 0.6666666666666666,
+      "precision@5": 0.4,
+      "mrr@10": 1.0,
+      "ndcg@10": 0.7039180890341347,
+      "relevant": 3
+    },
+    "QT23": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 0.3333333333333333,
+      "ndcg@10": 0.5,
+      "relevant": 1
+    },
+    "QT24": {
+      "recall@5": 1.0,
+      "precision@5": 0.4,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 2
+    },
+    "QT25": {
+      "recall@5": 1.0,
+      "precision@5": 0.6,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 3
+    },
+    "QT26": {
+      "recall@5": 0.25,
+      "precision@5": 0.2,
+      "mrr@10": 0.2,
+      "ndcg@10": 0.15101961822780524,
+      "relevant": 4
+    },
+    "QT27": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 2
+    },
+    "QT28": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT29": {
+      "recall@5": 1.0,
+      "precision@5": 0.4,
+      "mrr@10": 0.5,
+      "ndcg@10": 0.6934264036172708,
+      "relevant": 2
+    },
+    "QT30": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 2
+    },
+    "QT31": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT32": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT33": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT34": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT35": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT36": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT37": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT38": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "mrr@10": 0.0,
+      "ndcg@10": 0.0,
+      "relevant": 1
+    },
+    "QT39": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    },
+    "QT40": {
+      "recall@5": 1.0,
+      "precision@5": 0.2,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "relevant": 1
+    }
+  },
+  "repetitions": {
+    "R01": "ejecutada",
+    "R02": "no ejecutada por D8",
+    "R03": "no ejecutada por D8"
+  },
+  "repetitions_reason": "D8 (adenda): la calidad de recuperación se mide en 1 corrida porque, con la misma configuración, el resultado es determinista. R0 y R2 se calculan en la PC sobre los mismos fragmentos y la misma lista R1, así que R02 y R03 repetirían exactamente R01; la latencia se mide 3 veces solo en R1, en el teléfono."
+}

@@ -1,0 +1,596 @@
+{
+  "run_id": "EXP-P100-D8-01-T02",
+  "grade": 2,
+  "queries_sha256": "7c4a842174f54f8fd7d400ea6436158d12ee5a5789650c1a00eadf6d478a75f5",
+  "rule": "fragment relevant if [start_byte, end_byte) overlaps a located passage; OCR: every fragment of the expected document",
+  "qrels": {
+    "QT01": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0007#00010",
+          "grade": 2
+        }
+      ]
+    },
+    "QT02": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0026#00008",
+          "grade": 2
+        }
+      ]
+    },
+    "QT03": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0024#00011",
+          "grade": 2
+        }
+      ]
+    },
+    "QT04": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0058#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT05": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0054#00007",
+          "grade": 2
+        }
+      ]
+    },
+    "QT06": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0029#00003",
+          "grade": 2
+        }
+      ]
+    },
+    "QT07": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0055#00011",
+          "grade": 2
+        }
+      ]
+    },
+    "QT08": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0018#00007",
+          "grade": 2
+        }
+      ]
+    },
+    "QT09": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0015#00007",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0015#00008",
+          "grade": 2
+        }
+      ]
+    },
+    "QT10": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0060#00001",
+          "grade": 2
+        }
+      ]
+    },
+    "QT11": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0005#00010",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0006#00010",
+          "grade": 2
+        }
+      ]
+    },
+    "QT12": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0016#00027",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0017#00009",
+          "grade": 2
+        }
+      ]
+    },
+    "QT13": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0022#00013",
+          "grade": 2
+        }
+      ]
+    },
+    "QT14": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0027#00008",
+          "grade": 2
+        }
+      ]
+    },
+    "QT15": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0056#00056",
+          "grade": 2
+        }
+      ]
+    },
+    "QT16": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0051#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT17": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0025#00006",
+          "grade": 2
+        }
+      ]
+    },
+    "QT18": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0059#00001",
+          "grade": 2
+        }
+      ]
+    },
+    "QT19": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0008#00010",
+          "grade": 2
+        }
+      ]
+    },
+    "QT20": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0053#00003",
+          "grade": 2
+        }
+      ]
+    },
+    "QT21": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0001#00023",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0001#00029",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0003#00032",
+          "grade": 2
+        }
+      ]
+    },
+    "QT22": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0010#00010",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0012#00007",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0012#00008",
+          "grade": 2
+        }
+      ]
+    },
+    "QT23": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0020#00005",
+          "grade": 2
+        }
+      ]
+    },
+    "QT24": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0025#00004",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0030#00006",
+          "grade": 2
+        }
+      ]
+    },
+    "QT25": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0027#00003",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0028#00003",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0029#00003",
+          "grade": 2
+        }
+      ]
+    },
+    "QT26": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0013#00014",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0013#00015",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0014#00010",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0014#00011",
+          "grade": 2
+        }
+      ]
+    },
+    "QT27": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0005#00008",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0006#00008",
+          "grade": 2
+        }
+      ]
+    },
+    "QT28": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0022#00006",
+          "grade": 2
+        }
+      ]
+    },
+    "QT29": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0058#00002",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0059#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT30": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0007#00011",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0008#00012",
+          "grade": 2
+        }
+      ]
+    },
+    "QT31": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0031#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT32": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0033#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT33": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0034#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT34": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0049#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT35": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0048#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT36": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0032#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT37": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0047#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT38": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0046#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT39": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0041#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QT40": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0050#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QD01": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0010#00011",
+          "grade": 2
+        }
+      ]
+    },
+    "QD02": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0024#00011",
+          "grade": 2
+        }
+      ]
+    },
+    "QD03": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0057#00004",
+          "grade": 2
+        }
+      ]
+    },
+    "QD04": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0019#00030",
+          "grade": 2
+        }
+      ]
+    },
+    "QD05": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0016#00014",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0017#00006",
+          "grade": 2
+        }
+      ]
+    },
+    "QD06": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0052#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QD07": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0018#00010",
+          "grade": 2
+        }
+      ]
+    },
+    "QD08": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0055#00012",
+          "grade": 2
+        }
+      ]
+    },
+    "QD09": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0060#00001",
+          "grade": 2
+        }
+      ]
+    },
+    "QD10": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0002#00010",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0002#00011",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0004#00010",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0004#00011",
+          "grade": 2
+        }
+      ]
+    },
+    "QD11": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0029#00008",
+          "grade": 2
+        }
+      ]
+    },
+    "QD12": {
+      "level": "fragmento",
+      "relevant": [
+        {
+          "chunk_id": "D0054#00008",
+          "grade": 2
+        },
+        {
+          "chunk_id": "D0056#00007",
+          "grade": 2
+        }
+      ]
+    },
+    "QD13": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0035#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QD14": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0044#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QD15": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0045#00000",
+          "grade": 2
+        }
+      ]
+    },
+    "QD16": {
+      "level": "documento",
+      "relevant": [
+        {
+          "chunk_id": "D0036#00000",
+          "grade": 2
+        }
+      ]
+    }
+  }
+}
