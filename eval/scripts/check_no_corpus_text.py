@@ -10,7 +10,8 @@ expected passages are allowed. Prints each hit; exit code 1 if any.
 --p100 scans the given versioned files instead, against the text of the P100 corpus (default ../Corpus): TXT
 files, DOCX body text, the PDF text layer (needs pypdf, see requirements.txt) and ocr_referencia/*.txt. Images
 have no text and are not read. A window is skipped only if, after strip(), it lies inside a phrase of
-P100_ALLOWED (README, "Excepciones de check_no_corpus_text"); every other hit is reported.
+P100_ALLOWED (README, "Excepciones de check_no_corpus_text") or if it has fewer than MIN_ALNUM (3) alphanumeric
+characters (punctuation and indentation, INC-0020); every other hit is reported. Both counts are printed apart.
 A RUN_DIR argument stands for the versioned files listed in its checksums.txt; if it has raw/fragments.json, the
 fragment texts and canonical Markdown exported by the app are added to the corpus texts. --with-queries also adds
 the texts and expected passages of Corpus/consultas_p100.csv (T3: query texts are not versioned either); no
@@ -69,6 +70,9 @@ def main(rid: str, queries: Path, k: int) -> int:
         print("HIT", rel, repr(w))
     return 1 if hits else 0
 
+
+# --p100: a k-character window with fewer alphanumeric characters than this is not checked (INC-0020).
+MIN_ALNUM = 3
 
 # Phrases accepted as false positives for --p100 (documented in eval/README.md). Keep this list explicit and short.
 P100_ALLOWED = [
@@ -131,12 +135,15 @@ def main_p100(files: list[Path], corpus: Path, k: int, with_queries: bool = Fals
     protected = query_texts(corpus / "consultas_p100.csv") if with_queries else []
     short = sum(1 for _, t in protected if len(t) < k)
     windows: dict[str, set[str]] = {}
-    allowed = set()
+    allowed, low_alnum = set(), set()
     for f in files:
         s = f.read_text(encoding="utf-8")
         for i in range(len(s) - k + 1):
             w = s[i:i + k]
             if not w.strip() or len(set(w)) <= 3:
+                continue
+            if sum(ch.isalnum() for ch in w) < MIN_ALNUM:  # INC-0020: punctuation/indentation, not corpus text
+                low_alnum.add(w)
                 continue
             if any(w.strip() in a for a in P100_ALLOWED):
                 allowed.add(w)
@@ -159,12 +166,16 @@ def main_p100(files: list[Path], corpus: Path, k: int, with_queries: bool = Fals
                 raw_windows.setdefault(s[i:i + k], set()).add(str(f))
         for unit, t in protected:
             for i in range(len(t) - k + 1):
+                if sum(ch.isalnum() for ch in t[i:i + k]) < MIN_ALNUM:
+                    low_alnum.add(t[i:i + k])
+                    continue
                 for f in raw_windows.get(t[i:i + k], ()):
                     hits.setdefault((f, unit), set()).add(t[i:i + k])
         texts = texts + protected
         print(f"query texts and passages added: {len(protected)} ({short} shorter than {k} chars, not detectable)")
     print(f"{len(files)} versioned files, {len(windows)} windows of {k} chars ({len(allowed)} skipped by "
-          f"P100_ALLOWED); {len(texts)} corpus texts ({sum(len(t) for _, t in texts)} chars); hits: {len(hits)}")
+          f"P100_ALLOWED; {len(low_alnum)} skipped with fewer than {MIN_ALNUM} alphanumeric characters); "
+          f"{len(texts)} corpus texts ({sum(len(t) for _, t in texts)} chars); hits: {len(hits)}")
     for (f, unit), ws in sorted(hits.items()):
         print("HIT", f, unit, len(ws), "windows, e.g.", repr(sorted(ws)[0]))
     return 1 if hits else 0

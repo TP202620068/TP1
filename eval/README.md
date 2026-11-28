@@ -36,6 +36,8 @@ Los GGUF se descargan en `eval/.cache/` (ignorado por git). Otra ruta: `TP1_EVAL
 
 Cualquier otra coincidencia se reporta y hace fallar la comprobación. Añadir una frase exige una decisión del equipo y una fila en esta tabla.
 
+Regla de ventanas pobres en caracteres alfanuméricos (INC-0020): en `--p100`, una ventana de 24 caracteres con **menos de 3 caracteres alfanuméricos** (`MIN_ALNUM`) no se comprueba, porque solo contiene puntuación, saltos de línea e indentación (por ejemplo `),` seguido de espacios, que coincidía con el código incluido en D0056) y no texto del corpus. Las ventanas con 3 o más se comprueban igual que antes, y la regla también se aplica a los textos y pasajes de las consultas (`--with-queries`). El informe muestra por separado cuántas ventanas se omitieron por `P100_ALLOWED` y cuántas por esta regla. No es una excepción de contenido: `P100_ALLOWED` sigue con una sola frase.
+
 ## Relevancia por solapamiento de offsets (acuerdo del equipo)
 - Los juicios se registran sobre la **unidad** (`unit_id`) y un **pasaje fuente**, expresado como rango de bytes UTF-8 semiabierto `[start, end)` sobre el **Markdown canónico** que produce la extracción de la app. No son bytes del archivo original.
 - Un fragmento exportado (`document_id`, `ordinal`, `start_byte`, `end_byte`) es relevante para la consulta si su rango **se solapa** con algún pasaje juzgado de esa unidad: `chunk.start < passage.end && passage.start < chunk.end`.
