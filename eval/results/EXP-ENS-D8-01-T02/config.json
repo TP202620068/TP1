@@ -1,0 +1,267 @@
+{
+  "run_id": "EXP-ENS-D8-01-T02",
+  "phase": "T2",
+  "device_id": "D8-01",
+  "started": "2026-11-28T06:18:47+01:00",
+  "git": {
+    "head_commit": "d3a70f26d5ecd133e61d6e517f91d3d0b1b09ac8",
+    "branch": "eval",
+    "sut_tree_app_src_main": "3fe173f1cba61d5e66e191ce28b25fe0b3d1b67e",
+    "sut_dirty_app_src_main": false,
+    "dirty_paths": [
+      "?? eval/configs/sessions/SES-D8-01-2026-11-28-B.json",
+      "?? eval/results/EXP-ENS-D8-01-T02/"
+    ]
+  },
+  "session": {
+    "session_id": "SES-D8-01-2026-11-28-B",
+    "file": "eval/configs/sessions/SES-D8-01-2026-11-28-B.json",
+    "sha256": "be500e28a5e8536db707da3f4a401d2ca56511e1fc7e700110fb0cdea8befeb8",
+    "empty_fields": [
+      "environment.ambient_temp_end_c"
+    ],
+    "content": {
+      "session_id": "SES-D8-01-2026-11-28-B",
+      "device_id": "D8-01",
+      "date": "2026-11-28",
+      "operator": "D.H.M.",
+      "one_ui_version": {
+        "value": "9.0",
+        "path": "Settings > About phone > Software information"
+      },
+      "manual_settings": {
+        "performance_profile": {
+          "value": "Standard",
+          "path": "Settings > Device care > Performance profile"
+        },
+        "battery_protection": {
+          "value": "Off",
+          "path": "Settings > Battery > Battery protection"
+        },
+        "fast_charging": {
+          "value": "Off",
+          "path": "Settings > Battery > Charging settings"
+        },
+        "motion_smoothness": {
+          "value": "Adaptive",
+          "path": "Settings > Display > Motion smoothness"
+        },
+        "auto_optimization_restart": {
+          "value": "Off",
+          "path": "Settings > Device care > Auto optimization > Auto restart"
+        },
+        "ram_plus": {
+          "value": "On / 8 GB",
+          "path": "Settings > Device care > Memory > RAM Plus"
+        },
+        "modes_and_routines_active": {
+          "value": "No modes / No routines",
+          "path": "Settings > Modes and Routines"
+        },
+        "auto_sync": {
+          "value": "Off",
+          "path": "Settings > Accounts and backup > Manage accounts"
+        },
+        "play_store_auto_update": {
+          "value": "Don't auto-update apps",
+          "path": "Play Store > Account > Settings > Network preferences > Auto-update apps"
+        },
+        "software_update_auto_download": {
+          "value": "Never",
+          "path": "Settings > Device care > Software update > Auto download"
+        },
+        "brightness_slider_pct": {
+          "value": "25",
+          "path": "Settings > Display (nivel exacto con QuickStar, Good Lock, Show bar levels)"
+        },
+        "screen_timeout": {
+          "value": "10 minutes",
+          "path": "Settings > Display > Screen timeout"
+        }
+      },
+      "environment": {
+        "ambient_temp_start_c": 21,
+        "ambient_temp_end_c": null,
+        "thermometer": "Termómetro de plástico interior/exterior, junto al soporte del teléfono",
+        "case_removed": true,
+        "surface": "Soporte (phone stand) sobre una superficie plana, lejos del sol y de salidas de aire",
+        "usb_cable_and_pc_port": "Cable USB-A a USB-C de 50 cm; puerto USB-A 3.2 Gen 1 de la PC",
+        "rebooted_before_session": true,
+        "background_apps_closed": true
+      },
+      "notes": "Teléfono sin funda, en soporte sobre superficie plana. Motion smoothness en modo adaptativo (se mantiene igual en todas las sesiones)."
+    }
+  },
+  "apks": {
+    "recorded": "2026-11-28T06:03:16+01:00",
+    "trial": "T02",
+    "git": {
+      "head_commit": "27c635f73c9dac95652a8fc6c90c88862f40549c",
+      "branch": "eval",
+      "sut_tree_app_src_main": "3fe173f1cba61d5e66e191ce28b25fe0b3d1b67e",
+      "sut_dirty_app_src_main": false,
+      "dirty_paths": [
+        "M eval/scripts/exp_ens.py"
+      ]
+    },
+    "build": "gradlew clean assembleDebug assembleDebugAndroidTest",
+    "jdk": {
+      "java_home": "C:\\Program Files\\Android\\Android Studio\\jbr",
+      "java_version_output": [
+        "openjdk version \"25.0.4.1\" 2026-08-18",
+        "OpenJDK Runtime Environment (build 25.0.4.1+-16960414-b635.79)",
+        "OpenJDK 64-Bit Server VM (build 25.0.4.1+-16960414-b635.79, mixed mode)"
+      ],
+      "release": {
+        "JAVA_VERSION": "25.0.4.1",
+        "IMPLEMENTOR": "JetBrains s.r.o.",
+        "JAVA_RUNTIME_VERSION": "25.0.4.1+-16960414-b635.79"
+      },
+      "jlink_present": true
+    },
+    "cargo": {
+      "path": "C:\\Users\\Diego\\.cargo\\bin\\cargo.EXE",
+      "version": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+    },
+    "environment_workarounds": [
+      "INC-0007: JAVA_HOME set for the gradlew command",
+      "INC-0008: %USERPROFILE%\\.cargo\\bin prepended to PATH for the gradlew command"
+    ],
+    "app": {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 107278060,
+      "sha256": "1449b71d6811e1cbd07c9526684cea76cbb1230297782ab0b3e572e64e632ad4"
+    },
+    "test": {
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 4024980,
+      "sha256": "33f62b86b0fe8c82e366eb3229a51b8303260e5260f2a780733a6516b2573370"
+    }
+  },
+  "embedding_artifact": {
+    "code": "JINA5N",
+    "role": "embedding (frozen, D1)",
+    "model": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+    "quant": "IQ4_NL",
+    "repo": "jinaai/jina-embeddings-v5-text-nano-retrieval",
+    "revision": "ac5d898c8d382b17167c33e5c8af644a3519b47d",
+    "file": "v5-nano-retrieval-IQ4_NL.gguf",
+    "bytes": 152405056,
+    "sha256": "f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29",
+    "license": "cc-by-nc-4.0"
+  },
+  "corpus": {
+    "folder": "Corpus/ensayo",
+    "manifest_sha256": "3e68d56f5ad3adba900c511dce094d3494b6e5d916e2d8c3b8973d95170c85ec",
+    "queries_sha256": "de3221441c3feb9cd9a369c171182cc8c07fcba16dd39129e4ee8d5a0ad73b5f",
+    "units": 12,
+    "queries": 8
+  },
+  "test_payload": {
+    "run_id": "EXP-ENS-D8-01-T02",
+    "k": 50,
+    "reps": 3,
+    "warmup": 1,
+    "units": [
+      {
+        "unit_id": "ENS01",
+        "file": "ENS01.pdf",
+        "sha256": "510f84eb496a7a990911a073e5370235e9dcac3c61d1dba402e9fdcc315c6fd1"
+      },
+      {
+        "unit_id": "ENS02",
+        "file": "ENS02.pdf",
+        "sha256": "a1a347f0f45ddddbdad20aaf969e178a76090e15d46f0cadc7e425a0609250b7"
+      },
+      {
+        "unit_id": "ENS03",
+        "file": "ENS03.pdf",
+        "sha256": "cec5247daa79d28bb66391c1fe7493487968e2b2b93df2d65e7a0855dd2e1e3c"
+      },
+      {
+        "unit_id": "ENS04",
+        "file": "ENS04.docx",
+        "sha256": "3db89cf03a36879713de3a50e46e1fa6ccd9a8c7e9de296c1659fc6c4fee24c9"
+      },
+      {
+        "unit_id": "ENS05",
+        "file": "ENS05.docx",
+        "sha256": "f911651f874ca4355c000d3ef662919fcbbcbc58c07a76f40c7d396977946785"
+      },
+      {
+        "unit_id": "ENS06",
+        "file": "ENS06.txt",
+        "sha256": "81adb45a1cf6388dbae2e9260f3f3be4fc5d9e2446cf19070729090bef1f16fe"
+      },
+      {
+        "unit_id": "ENS07",
+        "file": "ENS07.txt",
+        "sha256": "60b3fbb68bf090a34525a2a388ece38e90386cb0347b86d5d44e14297234dcfc"
+      },
+      {
+        "unit_id": "ENS08",
+        "file": "ENS08.jpg",
+        "sha256": "6391e9616ad6b7535b8710713717492190a7263d6cd80d3254531a58d8804bbb"
+      },
+      {
+        "unit_id": "ENS09",
+        "file": "ENS09.jpg",
+        "sha256": "d6f53d6cbbc599866e530096f2a7a382571d89c0ad21340d4f1113cc42db9fc6"
+      },
+      {
+        "unit_id": "ENS10",
+        "file": "ENS10.pdf",
+        "sha256": "26ef2bf34804acfe53369e641a51ef8609e42aabf98d6ca3547d10044a545055"
+      },
+      {
+        "unit_id": "ENS11",
+        "file": "ENS11.xlsx",
+        "sha256": "896e8a3683a34b64abea33825f2c952915b17ed2cf07eedfdd66d472546c16f6"
+      },
+      {
+        "unit_id": "ENS12",
+        "file": "ENS12.pdf",
+        "sha256": "510f84eb496a7a990911a073e5370235e9dcac3c61d1dba402e9fdcc315c6fd1"
+      }
+    ],
+    "queries": [
+      {
+        "query_id": "QE01",
+        "texto": "¿Qué dice el artículo 14 sobre la igualdad ante la ley?"
+      },
+      {
+        "query_id": "QE02",
+        "texto": "¿A partir de qué edad una persona es mayor de edad en España?"
+      },
+      {
+        "query_id": "QE03",
+        "texto": "¿Cuánto tiempo duran los huevos frescos en la nevera?"
+      },
+      {
+        "query_id": "QE04",
+        "texto": "¿Qué agencias del gobierno de Estados Unidos se mencionan en los documentos sobre conservación de alimentos y sobre el sargazo?"
+      },
+      {
+        "query_id": "QE05",
+        "texto": "¿Cuál es la hora límite de retorno indicada en la solicitud de permiso para salir por la noche?"
+      },
+      {
+        "query_id": "QE06",
+        "texto": "¿Cómo se clasifican los residuos peligrosos según la guía de residuos?"
+      },
+      {
+        "query_id": "QE07",
+        "texto": "¿Qué actividad tengo programada el martes por la mañana?"
+      },
+      {
+        "query_id": "QE08",
+        "texto": "¿Cuánto cuesta un pasaje de tren de Lima a Cusco?"
+      }
+    ]
+  },
+  "runtime": {
+    "retriever": "DocumentRetriever.retrieve (R1, cosine)",
+    "max_input_tokens": 1024,
+    "backend": "CPU"
+  }
+}

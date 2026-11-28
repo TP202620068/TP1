@@ -1,0 +1,133 @@
+{
+  "run_id": "EXP-ENS-D8-01-T02",
+  "queries_file": "ensayo_queries.csv",
+  "queries_sha256": "de3221441c3feb9cd9a369c171182cc8c07fcba16dd39129e4ee8d5a0ad73b5f",
+  "checks": [
+    {
+      "query_id": "QE01",
+      "passage": "Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna",
+      "unit_id": "ENS02",
+      "status": "en_fragmento",
+      "found_in": {
+        "ENS02": [
+          28
+        ]
+      },
+      "markdown_only_in": [],
+      "ordinals": [
+        28
+      ],
+      "diagnostic": null
+    },
+    {
+      "query_id": "QE02",
+      "passage": "Los españoles son mayores de edad a los dieciocho años",
+      "unit_id": "ENS02",
+      "status": "en_fragmento",
+      "found_in": {
+        "ENS02": [
+          24
+        ]
+      },
+      "markdown_only_in": [],
+      "ordinals": [
+        24
+      ],
+      "diagnostic": null
+    },
+    {
+      "query_id": "QE03",
+      "passage": "3 - 5 semanas",
+      "unit_id": "ENS01;ENS12",
+      "status": "en_fragmento",
+      "found_in": {
+        "ENS01": [
+          0,
+          1
+        ],
+        "ENS12": [
+          0,
+          1
+        ]
+      },
+      "markdown_only_in": [],
+      "ordinals": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "diagnostic": null
+    },
+    {
+      "query_id": "QE04",
+      "passage": "USDA",
+      "unit_id": "ENS01;ENS07",
+      "status": "en_fragmento",
+      "found_in": {
+        "ENS01": [
+          3
+        ]
+      },
+      "markdown_only_in": [],
+      "ordinals": [
+        3
+      ],
+      "diagnostic": null
+    },
+    {
+      "query_id": "QE04",
+      "passage": "NOAA maneja muchas especies de peces",
+      "unit_id": "ENS01;ENS07",
+      "status": "en_fragmento",
+      "found_in": {
+        "ENS07": [
+          0
+        ]
+      },
+      "markdown_only_in": [],
+      "ordinals": [
+        0
+      ],
+      "diagnostic": null
+    },
+    {
+      "query_id": "QE05",
+      "passage": "6 horas",
+      "unit_id": "ENS08",
+      "status": "en_fragmento",
+      "found_in": {
+        "ENS08": [
+          2
+        ]
+      },
+      "markdown_only_in": [],
+      "ordinals": [
+        2
+      ],
+      "diagnostic": null
+    },
+    {
+      "query_id": "QE06",
+      "passage": null,
+      "unit_id": null,
+      "status": "sin_pasaje",
+      "note": "no expected passage"
+    },
+    {
+      "query_id": "QE07",
+      "passage": null,
+      "unit_id": null,
+      "status": "sin_pasaje",
+      "note": "no expected passage"
+    },
+    {
+      "query_id": "QE08",
+      "passage": null,
+      "unit_id": null,
+      "status": "sin_pasaje",
+      "note": "no expected passage"
+    }
+  ],
+  "not_in_fragment": 0
+}

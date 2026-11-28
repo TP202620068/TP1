@@ -1,0 +1,291 @@
+{
+  "run_id": "EXP-ENS-D8-01-T02",
+  "samples": [
+    {
+      "label": "baseline",
+      "t_ns": 617925902107,
+      "vm_hwm_kb": 246164,
+      "vm_rss_kb": 246164,
+      "rss_anon_kb": 45092,
+      "rss_file_kb": 194000,
+      "native_heap_allocated_b": 7536344,
+      "system_avail_mem_b": 4117045248,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS01",
+      "t_ns": 617998090909,
+      "vm_hwm_kb": 248260,
+      "vm_rss_kb": 247884,
+      "rss_anon_kb": 45260,
+      "rss_file_kb": 194776,
+      "native_heap_allocated_b": 7636664,
+      "system_avail_mem_b": 4114997248,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS01",
+      "t_ns": 627854102780,
+      "vm_hwm_kb": 488872,
+      "vm_rss_kb": 317220,
+      "rss_anon_kb": 92376,
+      "rss_file_kb": 215264,
+      "native_heap_allocated_b": 14817368,
+      "system_avail_mem_b": 4079190016,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS02",
+      "t_ns": 627855965228,
+      "vm_hwm_kb": 488872,
+      "vm_rss_kb": 317220,
+      "rss_anon_kb": 92376,
+      "rss_file_kb": 215264,
+      "native_heap_allocated_b": 14823832,
+      "system_avail_mem_b": 4079190016,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS02",
+      "t_ns": 778697116004,
+      "vm_hwm_kb": 514644,
+      "vm_rss_kb": 332840,
+      "rss_anon_kb": 106132,
+      "rss_file_kb": 216608,
+      "native_heap_allocated_b": 21140592,
+      "system_avail_mem_b": 4189044736,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS03",
+      "t_ns": 778709321577,
+      "vm_hwm_kb": 514644,
+      "vm_rss_kb": 333076,
+      "rss_anon_kb": 106368,
+      "rss_file_kb": 216608,
+      "native_heap_allocated_b": 21143920,
+      "system_avail_mem_b": 4189044736,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS03",
+      "t_ns": 811856332241,
+      "vm_hwm_kb": 514644,
+      "vm_rss_kb": 346848,
+      "rss_anon_kb": 120132,
+      "rss_file_kb": 216608,
+      "native_heap_allocated_b": 20574376,
+      "system_avail_mem_b": 4182429696,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS04",
+      "t_ns": 811857886929,
+      "vm_hwm_kb": 514644,
+      "vm_rss_kb": 347100,
+      "rss_anon_kb": 120384,
+      "rss_file_kb": 216608,
+      "native_heap_allocated_b": 20582760,
+      "system_avail_mem_b": 4182429696,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS04",
+      "t_ns": 815999831146,
+      "vm_hwm_kb": 514644,
+      "vm_rss_kb": 344192,
+      "rss_anon_kb": 115940,
+      "rss_file_kb": 218144,
+      "native_heap_allocated_b": 20626656,
+      "system_avail_mem_b": 4171776000,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS05",
+      "t_ns": 816004416146,
+      "vm_hwm_kb": 514644,
+      "vm_rss_kb": 344192,
+      "rss_anon_kb": 115940,
+      "rss_file_kb": 218144,
+      "native_heap_allocated_b": 20663904,
+      "system_avail_mem_b": 4171776000,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS05",
+      "t_ns": 846950997176,
+      "vm_hwm_kb": 525744,
+      "vm_rss_kb": 335376,
+      "rss_anon_kb": 107084,
+      "rss_file_kb": 218176,
+      "native_heap_allocated_b": 21049616,
+      "system_avail_mem_b": 4188975104,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS06",
+      "t_ns": 846964727853,
+      "vm_hwm_kb": 525744,
+      "vm_rss_kb": 335616,
+      "rss_anon_kb": 107324,
+      "rss_file_kb": 218176,
+      "native_heap_allocated_b": 21054672,
+      "system_avail_mem_b": 4188975104,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS06",
+      "t_ns": 1092384178957,
+      "vm_hwm_kb": 525744,
+      "vm_rss_kb": 353528,
+      "rss_anon_kb": 125144,
+      "rss_file_kb": 218176,
+      "native_heap_allocated_b": 21624696,
+      "system_avail_mem_b": 4159295488,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS07",
+      "t_ns": 1092400635520,
+      "vm_hwm_kb": 525744,
+      "vm_rss_kb": 353780,
+      "rss_anon_kb": 125396,
+      "rss_file_kb": 218176,
+      "native_heap_allocated_b": 21628024,
+      "system_avail_mem_b": 4159037440,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS07",
+      "t_ns": 1107070951191,
+      "vm_hwm_kb": 525744,
+      "vm_rss_kb": 329348,
+      "rss_anon_kb": 100964,
+      "rss_file_kb": 218176,
+      "native_heap_allocated_b": 20709176,
+      "system_avail_mem_b": 4180246528,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS08",
+      "t_ns": 1107082273379,
+      "vm_hwm_kb": 525744,
+      "vm_rss_kb": 329348,
+      "rss_anon_kb": 100964,
+      "rss_file_kb": 218176,
+      "native_heap_allocated_b": 20717560,
+      "system_avail_mem_b": 4180246528,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS08",
+      "t_ns": 1112533261189,
+      "vm_hwm_kb": 527284,
+      "vm_rss_kb": 360816,
+      "rss_anon_kb": 118352,
+      "rss_file_kb": 231232,
+      "native_heap_allocated_b": 26371712,
+      "system_avail_mem_b": 4159922176,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS09",
+      "t_ns": 1112539536502,
+      "vm_hwm_kb": 527284,
+      "vm_rss_kb": 361056,
+      "rss_anon_kb": 118592,
+      "rss_file_kb": 231232,
+      "native_heap_allocated_b": 26403840,
+      "system_avail_mem_b": 4159922176,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS09",
+      "t_ns": 1114408633636,
+      "vm_hwm_kb": 531052,
+      "vm_rss_kb": 365588,
+      "rss_anon_kb": 123084,
+      "rss_file_kb": 231268,
+      "native_heap_allocated_b": 29413288,
+      "system_avail_mem_b": 4162928640,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS10",
+      "t_ns": 1114418622178,
+      "vm_hwm_kb": 531052,
+      "vm_rss_kb": 365588,
+      "rss_anon_kb": 123084,
+      "rss_file_kb": 231268,
+      "native_heap_allocated_b": 29418344,
+      "system_avail_mem_b": 4162670592,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS10",
+      "t_ns": 1114962345147,
+      "vm_hwm_kb": 531052,
+      "vm_rss_kb": 350276,
+      "rss_anon_kb": 107764,
+      "rss_file_kb": 231268,
+      "native_heap_allocated_b": 30301208,
+      "system_avail_mem_b": 4180586496,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS11",
+      "t_ns": 1114966151917,
+      "vm_hwm_kb": 531052,
+      "vm_rss_kb": 343468,
+      "rss_anon_kb": 100956,
+      "rss_file_kb": 231268,
+      "native_heap_allocated_b": 30220952,
+      "system_avail_mem_b": 4180586496,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS11",
+      "t_ns": 1120732535769,
+      "vm_hwm_kb": 531052,
+      "vm_rss_kb": 354252,
+      "rss_anon_kb": 111628,
+      "rss_file_kb": 231332,
+      "native_heap_allocated_b": 28609608,
+      "system_avail_mem_b": 4163235840,
+      "system_low_memory": false
+    },
+    {
+      "label": "before_index_ENS12",
+      "t_ns": 1120742199415,
+      "vm_hwm_kb": 531052,
+      "vm_rss_kb": 354480,
+      "rss_anon_kb": 111856,
+      "rss_file_kb": 231332,
+      "native_heap_allocated_b": 28634696,
+      "system_avail_mem_b": 4162981888,
+      "system_low_memory": false
+    },
+    {
+      "label": "after_index_ENS12",
+      "t_ns": 1131527520817,
+      "vm_hwm_kb": 531052,
+      "vm_rss_kb": 355996,
+      "rss_anon_kb": 113372,
+      "rss_file_kb": 231332,
+      "native_heap_allocated_b": 29657416,
+      "system_avail_mem_b": 4165808128,
+      "system_low_memory": false
+    },
+    {
+      "label": "end",
+      "t_ns": 1158478013984,
+      "vm_hwm_kb": 532724,
+      "vm_rss_kb": 366092,
+      "rss_anon_kb": 123040,
+      "rss_file_kb": 231332,
+      "native_heap_allocated_b": 29763560,
+      "system_avail_mem_b": 4086202368,
+      "system_low_memory": false
+    }
+  ]
+}

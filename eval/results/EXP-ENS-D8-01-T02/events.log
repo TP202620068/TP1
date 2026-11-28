@@ -1,0 +1,11 @@
+2026-11-28T06:14:34+01:00 P2 stayon usb (stay_on_while_plugged_in before=0 after=2)
+2026-11-28T06:15:29+01:00 P3 uninstall+install clean APKs app=1449b71d6811e1cbd07c9526684cea76cbb1230297782ab0b3e572e64e632ad4 test=33f62b86b0fe8c82e366eb3229a51b8303260e5260f2a780733a6516b2573370
+2026-11-28T06:16:18+01:00 P0 DocumentExtractorTest plain-text tests ok=True
+2026-11-28T06:16:56+01:00 P4 provision JINA5N via ModelProvisioningTest exit=0
+2026-11-28T06:17:49+01:00 P5 stage corpus into com.example.tp1.test files/ens exit=0; ensayo_manifest.csv sha256 3e68d56f5ad3adba900c511dce094d3494b6e5d916e2d8c3b8973d95170c85ec
+2026-11-28T06:18:35+01:00 pre-P6 battery System.Object[] (tenths of C)
+2026-11-28T06:18:44+01:00 pre-P6 battery temperature: 254 (25.4 C, dumpsys battery); corrects the previous line, which logged a PowerShell object instead of the value
+2026-11-28T06:18:47+01:00 instrument CorpusExportTest
+2026-11-28T06:27:48+01:00 instrumentation ok=True
+2026-11-28T06:27:48+01:00 pulled 17 files
+2026-11-28T06:32:34+01:00 P7 device_info end; svc power stayon false (stay_on_while_plugged_in after=0)

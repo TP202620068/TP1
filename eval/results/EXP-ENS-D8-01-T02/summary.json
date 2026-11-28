@@ -1,0 +1,915 @@
+{
+  "run_id": "EXP-ENS-D8-01-T02",
+  "checks": {
+    "instrumentation_ok": true,
+    "all_indexed_hashes_match_manifest": true,
+    "fragment_offsets_match_canonical": true,
+    "vectors_unit_norm": true,
+    "scores_reproduced_from_vectors": true,
+    "identical_topk_across_reps": true,
+    "only_indexed_documents_in_r1": true,
+    "all_queries_complete": true,
+    "plain_text_canonical_equals_file": true,
+    "canonical_unchanged_vs_t01": true
+  },
+  "passed": true,
+  "not_indexed_units": [
+    "ENS10"
+  ],
+  "plain_text_canonical_equals_file": {
+    "ENS06": true,
+    "ENS07": true
+  },
+  "canonical_unchanged_vs_t01": {
+    "ENS01": true,
+    "ENS02": true,
+    "ENS03": true,
+    "ENS04": true,
+    "ENS05": true,
+    "ENS08": true,
+    "ENS09": true,
+    "ENS11": true,
+    "ENS12": true
+  },
+  "documents": [
+    {
+      "unit_id": "ENS01",
+      "status": "indexed",
+      "document_id": 1,
+      "chunks": 13,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 4402,
+      "extract_ms": 268.856302,
+      "chunking_ms": 51.438542,
+      "embed_total_ms": 8679.771664,
+      "index_total_ms": 9854.420725
+    },
+    {
+      "unit_id": "ENS02",
+      "status": "indexed",
+      "document_id": 2,
+      "chunks": 278,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 121272,
+      "extract_ms": 2392.800572,
+      "chunking_ms": 7183.278018,
+      "embed_total_ms": 136099.479631,
+      "index_total_ms": 150834.279943
+    },
+    {
+      "unit_id": "ENS03",
+      "status": "indexed",
+      "document_id": 3,
+      "chunks": 49,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 18383,
+      "extract_ms": 4722.994113,
+      "chunking_ms": 199.783594,
+      "embed_total_ms": 26880.025306,
+      "index_total_ms": 33145.145665
+    },
+    {
+      "unit_id": "ENS04",
+      "status": "indexed",
+      "document_id": 4,
+      "chunks": 3,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 2649,
+      "extract_ms": 63.755834,
+      "chunking_ms": 83.660469,
+      "embed_total_ms": 3370.38651,
+      "index_total_ms": 4139.539998
+    },
+    {
+      "unit_id": "ENS05",
+      "status": "indexed",
+      "document_id": 5,
+      "chunks": 19,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 21922,
+      "extract_ms": 103.948073,
+      "chunking_ms": 531.584947,
+      "embed_total_ms": 29449.882227,
+      "index_total_ms": 30940.134988
+    },
+    {
+      "unit_id": "ENS06",
+      "status": "indexed",
+      "document_id": 6,
+      "chunks": 206,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 149475,
+      "extract_ms": 11.467344,
+      "chunking_ms": 17281.666973,
+      "embed_total_ms": 224424.783663,
+      "index_total_ms": 245411.797458
+    },
+    {
+      "unit_id": "ENS07",
+      "status": "indexed",
+      "document_id": 7,
+      "chunks": 9,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 8256,
+      "extract_ms": 10.394948,
+      "chunking_ms": 88.627292,
+      "embed_total_ms": 13719.658745,
+      "index_total_ms": 14663.776036
+    },
+    {
+      "unit_id": "ENS08",
+      "status": "indexed",
+      "document_id": 8,
+      "chunks": 4,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 2498,
+      "extract_ms": 878.299947,
+      "chunking_ms": 43.666041,
+      "embed_total_ms": 3829.900051,
+      "index_total_ms": 5445.194789
+    },
+    {
+      "unit_id": "ENS09",
+      "status": "indexed",
+      "document_id": 9,
+      "chunks": 1,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 506,
+      "extract_ms": 256.29151,
+      "chunking_ms": 12.726198,
+      "embed_total_ms": 935.594427,
+      "index_total_ms": 1862.939479
+    },
+    {
+      "unit_id": "ENS10",
+      "status": "failed",
+      "document_id": null,
+      "chunks": null,
+      "failure_code": "needsOcr",
+      "input_sha256_matches_manifest": null,
+      "markdown_bytes": null,
+      "extract_ms": null,
+      "chunking_ms": null,
+      "embed_total_ms": null,
+      "index_total_ms": 538.783124
+    },
+    {
+      "unit_id": "ENS11",
+      "status": "indexed",
+      "document_id": 10,
+      "chunks": 5,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 1917,
+      "extract_ms": 27.798385,
+      "chunking_ms": 14.755781,
+      "embed_total_ms": 5073.966457,
+      "index_total_ms": 5761.054685
+    },
+    {
+      "unit_id": "ENS12",
+      "status": "indexed",
+      "document_id": 11,
+      "chunks": 13,
+      "failure_code": null,
+      "input_sha256_matches_manifest": true,
+      "markdown_bytes": 4402,
+      "extract_ms": 178.191406,
+      "chunking_ms": 29.833177,
+      "embed_total_ms": 9729.683643,
+      "index_total_ms": 10778.354736
+    }
+  ],
+  "duplicate_groups_by_input_sha256": [
+    [
+      "ENS01",
+      "ENS12"
+    ]
+  ],
+  "fragments": 600,
+  "offset_errors": [],
+  "norm_errors": [],
+  "score_errors": [],
+  "excluded_hits": [],
+  "queries": [
+    {
+      "query_id": "QE01",
+      "statuses": [
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ],
+      "identical_topk_across_reps": true,
+      "results": 50,
+      "top5": [
+        {
+          "rank": 1,
+          "unit_id": "ENS02",
+          "ordinal": 28,
+          "score": 0.6781266260936397
+        },
+        {
+          "rank": 2,
+          "unit_id": "ENS02",
+          "ordinal": 41,
+          "score": 0.5019201708346701
+        },
+        {
+          "rank": 3,
+          "unit_id": "ENS02",
+          "ordinal": 172,
+          "score": 0.4909288247155632
+        },
+        {
+          "rank": 4,
+          "unit_id": "ENS02",
+          "ordinal": 17,
+          "score": 0.47311829511684966
+        },
+        {
+          "rank": 5,
+          "unit_id": "ENS02",
+          "ordinal": 169,
+          "score": 0.45111889655997844
+        }
+      ]
+    },
+    {
+      "query_id": "QE02",
+      "statuses": [
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ],
+      "identical_topk_across_reps": true,
+      "results": 50,
+      "top5": [
+        {
+          "rank": 1,
+          "unit_id": "ENS02",
+          "ordinal": 24,
+          "score": 0.8960803862191188
+        },
+        {
+          "rank": 2,
+          "unit_id": "ENS02",
+          "ordinal": 28,
+          "score": 0.5409436717280502
+        },
+        {
+          "rank": 3,
+          "unit_id": "ENS02",
+          "ordinal": 88,
+          "score": 0.5147735495894079
+        },
+        {
+          "rank": 4,
+          "unit_id": "ENS02",
+          "ordinal": 89,
+          "score": 0.5067160421482173
+        },
+        {
+          "rank": 5,
+          "unit_id": "ENS02",
+          "ordinal": 105,
+          "score": 0.49548912899698583
+        }
+      ]
+    },
+    {
+      "query_id": "QE03",
+      "statuses": [
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ],
+      "identical_topk_across_reps": true,
+      "results": 50,
+      "top5": [
+        {
+          "rank": 1,
+          "unit_id": "ENS01",
+          "ordinal": 1,
+          "score": 0.65328346933265
+        },
+        {
+          "rank": 2,
+          "unit_id": "ENS12",
+          "ordinal": 1,
+          "score": 0.65328346933265
+        },
+        {
+          "rank": 3,
+          "unit_id": "ENS01",
+          "ordinal": 2,
+          "score": 0.6413084093626493
+        },
+        {
+          "rank": 4,
+          "unit_id": "ENS12",
+          "ordinal": 2,
+          "score": 0.6413084093626493
+        },
+        {
+          "rank": 5,
+          "unit_id": "ENS01",
+          "ordinal": 0,
+          "score": 0.6315780496391669
+        }
+      ]
+    },
+    {
+      "query_id": "QE04",
+      "statuses": [
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ],
+      "identical_topk_across_reps": true,
+      "results": 50,
+      "top5": [
+        {
+          "rank": 1,
+          "unit_id": "ENS07",
+          "ordinal": 7,
+          "score": 0.5866757710914445
+        },
+        {
+          "rank": 2,
+          "unit_id": "ENS07",
+          "ordinal": 6,
+          "score": 0.5425371346140132
+        },
+        {
+          "rank": 3,
+          "unit_id": "ENS07",
+          "ordinal": 2,
+          "score": 0.5245108152755821
+        },
+        {
+          "rank": 4,
+          "unit_id": "ENS07",
+          "ordinal": 3,
+          "score": 0.5213412529754853
+        },
+        {
+          "rank": 5,
+          "unit_id": "ENS07",
+          "ordinal": 5,
+          "score": 0.5047990795927293
+        }
+      ]
+    },
+    {
+      "query_id": "QE05",
+      "statuses": [
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ],
+      "identical_topk_across_reps": true,
+      "results": 50,
+      "top5": [
+        {
+          "rank": 1,
+          "unit_id": "ENS08",
+          "ordinal": 2,
+          "score": 0.7465250097495546
+        },
+        {
+          "rank": 2,
+          "unit_id": "ENS08",
+          "ordinal": 0,
+          "score": 0.6243159470550834
+        },
+        {
+          "rank": 3,
+          "unit_id": "ENS08",
+          "ordinal": 3,
+          "score": 0.4624488304806503
+        },
+        {
+          "rank": 4,
+          "unit_id": "ENS11",
+          "ordinal": 4,
+          "score": 0.4444071563323999
+        },
+        {
+          "rank": 5,
+          "unit_id": "ENS08",
+          "ordinal": 1,
+          "score": 0.4358795571721506
+        }
+      ]
+    },
+    {
+      "query_id": "QE06",
+      "statuses": [
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ],
+      "identical_topk_across_reps": true,
+      "results": 50,
+      "top5": [
+        {
+          "rank": 1,
+          "unit_id": "ENS07",
+          "ordinal": 4,
+          "score": 0.37427082337122014
+        },
+        {
+          "rank": 2,
+          "unit_id": "ENS02",
+          "ordinal": 67,
+          "score": 0.32005748036110776
+        },
+        {
+          "rank": 3,
+          "unit_id": "ENS07",
+          "ordinal": 8,
+          "score": 0.318183008809916
+        },
+        {
+          "rank": 4,
+          "unit_id": "ENS07",
+          "ordinal": 7,
+          "score": 0.3165401802538681
+        },
+        {
+          "rank": 5,
+          "unit_id": "ENS07",
+          "ordinal": 3,
+          "score": 0.31402219235784223
+        }
+      ]
+    },
+    {
+      "query_id": "QE07",
+      "statuses": [
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ],
+      "identical_topk_across_reps": true,
+      "results": 50,
+      "top5": [
+        {
+          "rank": 1,
+          "unit_id": "ENS11",
+          "ordinal": 0,
+          "score": 0.4440000090064703
+        },
+        {
+          "rank": 2,
+          "unit_id": "ENS11",
+          "ordinal": 1,
+          "score": 0.4401986668627947
+        },
+        {
+          "rank": 3,
+          "unit_id": "ENS11",
+          "ordinal": 4,
+          "score": 0.4256257421553478
+        },
+        {
+          "rank": 4,
+          "unit_id": "ENS11",
+          "ordinal": 2,
+          "score": 0.42082297404830327
+        },
+        {
+          "rank": 5,
+          "unit_id": "ENS11",
+          "ordinal": 3,
+          "score": 0.41805939153341953
+        }
+      ]
+    },
+    {
+      "query_id": "QE08",
+      "statuses": [
+        "complete",
+        "complete",
+        "complete",
+        "complete"
+      ],
+      "identical_topk_across_reps": true,
+      "results": 50,
+      "top5": [
+        {
+          "rank": 1,
+          "unit_id": "ENS06",
+          "ordinal": 164,
+          "score": 0.2514636006085522
+        },
+        {
+          "rank": 2,
+          "unit_id": "ENS06",
+          "ordinal": 139,
+          "score": 0.23221575759644894
+        },
+        {
+          "rank": 3,
+          "unit_id": "ENS06",
+          "ordinal": 13,
+          "score": 0.2307858622807988
+        },
+        {
+          "rank": 4,
+          "unit_id": "ENS06",
+          "ordinal": 144,
+          "score": 0.22830383832826018
+        },
+        {
+          "rank": 5,
+          "unit_id": "ENS06",
+          "ordinal": 124,
+          "score": 0.22687054066672893
+        }
+      ]
+    }
+  ],
+  "latency_rows": [
+    {
+      "query_id": "QE01",
+      "rep": 1,
+      "acquire_ms": 148.508177,
+      "model_open_ms": 386.190521,
+      "embed_ms": 103.259739,
+      "model_close_ms": 42.526823,
+      "search_ms": 153.007552,
+      "total_ms": 835.448437,
+      "vm_hwm_mb": 511.171875,
+      "vm_rss_max_mb": 500.1171875,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE01",
+      "rep": 2,
+      "acquire_ms": 124.914688,
+      "model_open_ms": 350.179531,
+      "embed_ms": 99.541146,
+      "model_close_ms": 44.154166,
+      "search_ms": 139.031615,
+      "total_ms": 759.50625,
+      "vm_hwm_mb": 519.3359375,
+      "vm_rss_max_mb": 513.3984375,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE01",
+      "rep": 3,
+      "acquire_ms": 124.12427,
+      "model_open_ms": 353.773698,
+      "embed_ms": 102.120625,
+      "model_close_ms": 42.167604,
+      "search_ms": 126.910989,
+      "total_ms": 750.693124,
+      "vm_hwm_mb": 508.1328125,
+      "vm_rss_max_mb": 503.6015625,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE02",
+      "rep": 1,
+      "acquire_ms": 125.897917,
+      "model_open_ms": 352.837656,
+      "embed_ms": 97.691927,
+      "model_close_ms": 47.203906,
+      "search_ms": 162.729167,
+      "total_ms": 798.090781,
+      "vm_hwm_mb": 517.1015625,
+      "vm_rss_max_mb": 512.1640625,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE02",
+      "rep": 2,
+      "acquire_ms": 131.486614,
+      "model_open_ms": 353.616771,
+      "embed_ms": 99.446458,
+      "model_close_ms": 46.744531,
+      "search_ms": 127.439479,
+      "total_ms": 760.375312,
+      "vm_hwm_mb": 508.04296875,
+      "vm_rss_max_mb": 502.63671875,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE02",
+      "rep": 3,
+      "acquire_ms": 130.606459,
+      "model_open_ms": 353.577864,
+      "embed_ms": 100.47948,
+      "model_close_ms": 47.846875,
+      "search_ms": 160.042552,
+      "total_ms": 803.746042,
+      "vm_hwm_mb": 515.078125,
+      "vm_rss_max_mb": 510.5078125,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE03",
+      "rep": 1,
+      "acquire_ms": 132.309427,
+      "model_open_ms": 350.249948,
+      "embed_ms": 107.041666,
+      "model_close_ms": 49.560885,
+      "search_ms": 149.789323,
+      "total_ms": 799.922656,
+      "vm_hwm_mb": 507.91015625,
+      "vm_rss_max_mb": 503.8828125,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE03",
+      "rep": 2,
+      "acquire_ms": 131.328906,
+      "model_open_ms": 356.277083,
+      "embed_ms": 104.933125,
+      "model_close_ms": 40.579271,
+      "search_ms": 136.192448,
+      "total_ms": 771.130885,
+      "vm_hwm_mb": 512.39453125,
+      "vm_rss_max_mb": 508.3125,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE03",
+      "rep": 3,
+      "acquire_ms": 131.973802,
+      "model_open_ms": 353.92026,
+      "embed_ms": 105.845885,
+      "model_close_ms": 48.629583,
+      "search_ms": 167.997552,
+      "total_ms": 818.53302,
+      "vm_hwm_mb": 517.62109375,
+      "vm_rss_max_mb": 513.35546875,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE04",
+      "rep": 1,
+      "acquire_ms": 132.927709,
+      "model_open_ms": 340.833645,
+      "embed_ms": 144.589479,
+      "model_close_ms": 47.372657,
+      "search_ms": 166.742291,
+      "total_ms": 843.643854,
+      "vm_hwm_mb": 515.56640625,
+      "vm_rss_max_mb": 511.72265625,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE04",
+      "rep": 2,
+      "acquire_ms": 144.357604,
+      "model_open_ms": 338.513802,
+      "embed_ms": 141.878906,
+      "model_close_ms": 42.427552,
+      "search_ms": 145.243958,
+      "total_ms": 814.269062,
+      "vm_hwm_mb": 520.78125,
+      "vm_rss_max_mb": 515.15625,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE04",
+      "rep": 3,
+      "acquire_ms": 133.332916,
+      "model_open_ms": 335.432761,
+      "embed_ms": 146.7625,
+      "model_close_ms": 41.886719,
+      "search_ms": 136.843593,
+      "total_ms": 796.081874,
+      "vm_hwm_mb": 510.41015625,
+      "vm_rss_max_mb": 506.48046875,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE05",
+      "rep": 1,
+      "acquire_ms": 136.266406,
+      "model_open_ms": 341.768698,
+      "embed_ms": 133.288386,
+      "model_close_ms": 46.015156,
+      "search_ms": 189.292813,
+      "total_ms": 856.871198,
+      "vm_hwm_mb": 506.125,
+      "vm_rss_max_mb": 501.94140625,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE05",
+      "rep": 2,
+      "acquire_ms": 124.495209,
+      "model_open_ms": 349.580468,
+      "embed_ms": 134.399479,
+      "model_close_ms": 46.855417,
+      "search_ms": 156.012396,
+      "total_ms": 822.745938,
+      "vm_hwm_mb": 510.05078125,
+      "vm_rss_max_mb": 506.02734375,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE05",
+      "rep": 3,
+      "acquire_ms": 125.324687,
+      "model_open_ms": 331.273334,
+      "embed_ms": 131.02224,
+      "model_close_ms": 40.786458,
+      "search_ms": 138.237135,
+      "total_ms": 768.482291,
+      "vm_hwm_mb": 515.1171875,
+      "vm_rss_max_mb": 511.25,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE06",
+      "rep": 1,
+      "acquire_ms": 130.562396,
+      "model_open_ms": 348.689427,
+      "embed_ms": 119.3775,
+      "model_close_ms": 50.499375,
+      "search_ms": 179.171511,
+      "total_ms": 839.0825,
+      "vm_hwm_mb": 512.609375,
+      "vm_rss_max_mb": 508.25,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE06",
+      "rep": 2,
+      "acquire_ms": 129.773334,
+      "model_open_ms": 333.049531,
+      "embed_ms": 120.118125,
+      "model_close_ms": 46.520469,
+      "search_ms": 183.075833,
+      "total_ms": 822.763594,
+      "vm_hwm_mb": 518.4453125,
+      "vm_rss_max_mb": 513.1171875,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE06",
+      "rep": 3,
+      "acquire_ms": 139.933333,
+      "model_open_ms": 338.737969,
+      "embed_ms": 120.634011,
+      "model_close_ms": 47.115,
+      "search_ms": 178.363854,
+      "total_ms": 834.973281,
+      "vm_hwm_mb": 508.140625,
+      "vm_rss_max_mb": 502.66015625,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE07",
+      "rep": 1,
+      "acquire_ms": 127.167605,
+      "model_open_ms": 351.430364,
+      "embed_ms": 92.859375,
+      "model_close_ms": 39.462344,
+      "search_ms": 125.203958,
+      "total_ms": 737.813281,
+      "vm_hwm_mb": 519.3671875,
+      "vm_rss_max_mb": 514.65625,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE07",
+      "rep": 2,
+      "acquire_ms": 126.618906,
+      "model_open_ms": 352.886094,
+      "embed_ms": 94.212187,
+      "model_close_ms": 47.228802,
+      "search_ms": 181.531355,
+      "total_ms": 813.227917,
+      "vm_hwm_mb": 509.9375,
+      "vm_rss_max_mb": 504.7265625,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE07",
+      "rep": 3,
+      "acquire_ms": 131.27625,
+      "model_open_ms": 345.021875,
+      "embed_ms": 91.904062,
+      "model_close_ms": 39.127761,
+      "search_ms": 160.234062,
+      "total_ms": 769.201406,
+      "vm_hwm_mb": 512.17578125,
+      "vm_rss_max_mb": 507.33984375,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE08",
+      "rep": 1,
+      "acquire_ms": 130.076354,
+      "model_open_ms": 351.592344,
+      "embed_ms": 111.012969,
+      "model_close_ms": 49.524271,
+      "search_ms": 193.331249,
+      "total_ms": 846.829062,
+      "vm_hwm_mb": 506.4453125,
+      "vm_rss_max_mb": 502.34375,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE08",
+      "rep": 2,
+      "acquire_ms": 132.114167,
+      "model_open_ms": 344.494531,
+      "embed_ms": 109.041927,
+      "model_close_ms": 43.832552,
+      "search_ms": 157.986927,
+      "total_ms": 797.286041,
+      "vm_hwm_mb": 514.19921875,
+      "vm_rss_max_mb": 508.36328125,
+      "peak_reset_error": null
+    },
+    {
+      "query_id": "QE08",
+      "rep": 3,
+      "acquire_ms": 132.446458,
+      "model_open_ms": 339.767969,
+      "embed_ms": 108.001146,
+      "model_close_ms": 49.73026,
+      "search_ms": 164.483229,
+      "total_ms": 805.299843,
+      "vm_hwm_mb": 520.23828125,
+      "vm_rss_max_mb": 515.52734375,
+      "peak_reset_error": null
+    }
+  ],
+  "latency_ms": {
+    "acquire_ms": {
+      "n": 24,
+      "median": 131.30257799999998,
+      "p95": 144.357604,
+      "max": 148.508177
+    },
+    "model_open_ms": {
+      "n": 24,
+      "median": 349.8799995,
+      "p95": 356.277083,
+      "max": 386.190521
+    },
+    "embed_ms": {
+      "n": 24,
+      "median": 107.52140600000001,
+      "p95": 144.589479,
+      "max": 146.7625
+    },
+    "model_close_ms": {
+      "n": 24,
+      "median": 46.6325,
+      "p95": 49.73026,
+      "max": 50.499375
+    },
+    "search_ms": {
+      "n": 24,
+      "median": 159.01473950000002,
+      "p95": 189.292813,
+      "max": 193.331249
+    },
+    "total_ms": {
+      "n": 24,
+      "median": 804.5229425,
+      "p95": 846.829062,
+      "max": 856.871198
+    }
+  },
+  "ram_mb": {
+    "vm_hwm_mb": {
+      "n": 24,
+      "median": 512.501953125,
+      "p95": 520.23828125,
+      "max": 520.78125
+    },
+    "vm_rss_max_mb": {
+      "n": 24,
+      "median": 508.28125,
+      "p95": 515.15625,
+      "max": 515.52734375
+    }
+  }
+}
