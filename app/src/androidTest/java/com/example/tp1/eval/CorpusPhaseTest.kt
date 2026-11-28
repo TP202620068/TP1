@@ -70,6 +70,7 @@ class CorpusPhaseTest {
     @Test fun phase() = runBlocking<Unit> {
         val config = EvalOutput.jsonConfigFile()
         when (val phase = config.getString("phase")) {
+            "preflight" -> preflight(config)
             "index" -> index(config)
             "status" -> status(config)
             "export" -> export(config)
@@ -96,6 +97,9 @@ class CorpusPhaseTest {
                 checkNotNull(context.contentResolver.call(Uri.parse("content://${EvalCorpusProvider.AUTHORITY}"), "eval-corpus-grant", null, null))
             } finally { instrumentation.uiAutomation.dropShellPermissionIdentity() }
             val treeUri = granted.getString("uri")!!
+            // Compare the provider listing before saving anything: a mismatch must not leave a saved source (INC-0015).
+            val offered = granted.getStringArrayList("files").orEmpty()
+            check(offered == units.map { it.getString("file") }) { "Provider files $offered differ from manifest; nothing saved" }
             val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
             sources.add(sources.restore().sources, listOf(treeUri), SourceKind.Tree, flags).sources.single { it.record.uri == treeUri }
         } else {
@@ -114,6 +118,70 @@ class CorpusPhaseTest {
     }
 
     private fun saveState(runId: String, state: JSONObject) = EvalOutput.write(runId, "state.json", state)
+
+    // ---- preflight (no grant, no saved source, real index untouched) ------------------------------------------
+
+    /**
+     * Checks before the first batch, without effects on the app state: the provider listing and SHA-256 against the
+     * manifest (read-only provider call, no URI grant), the provisioned Jina file, a clean app (no saved source, no
+     * index database) and that an empty IndexStore opens. The IndexStore probe uses a throw-away file in cacheDir that
+     * is deleted afterwards; the real database file is never created. Writes preflight_<n>.json and fails if any
+     * check fails.
+     */
+    private suspend fun preflight(config: JSONObject) {
+        val runId = config.getString("index_run_id")
+        val units = objects(config.getJSONArray("units"))
+        val checks = JSONObject()
+        val details = JSONObject()
+
+        instrumentation.uiAutomation.adoptShellPermissionIdentity("android.permission.MANAGE_DOCUMENTS")
+        val listing = try {
+            checkNotNull(context.contentResolver.call(Uri.parse("content://${EvalCorpusProvider.AUTHORITY}"), "eval-corpus-files", null, null))
+        } finally { instrumentation.uiAutomation.dropShellPermissionIdentity() }
+        val names = listing.getStringArrayList("files").orEmpty()
+        val hashes = listing.getStringArrayList("sha256").orEmpty()
+        val expected = units.map { it.getString("file") }
+        val hashMismatch = units.zip(hashes).filter { (u, h) -> u.getString("sha256") != h }.map { it.first.getString("unit_id") }
+        checks.put("provider_lists_manifest_files", names == expected)
+        checks.put("provider_sha256_match_manifest", names == expected && hashMismatch.isEmpty())
+        details.put("provider_files", names.size).put("provider_ignored_entries", listing.getInt("ignored_entries"))
+            .put("sha256_mismatch", JSONArray(hashMismatch))
+            .put("missing", JSONArray(expected - names.toSet())).put("unexpected", JSONArray(names - expected.toSet()))
+
+        val model = Model.JinaV5NanoRetrieval
+        val jina = models.location(model)
+        val jinaSha = if (jina.isFile) jina.inputStream().use { input ->
+            val digest = MessageDigest.getInstance("SHA-256")
+            val buffer = ByteArray(1 shl 16)
+            while (true) { val n = input.read(buffer); if (n <= 0) break; digest.update(buffer, 0, n) }
+            digest.digest().hex()
+        } else null
+        checks.put("jina_present_and_verified", models.isAvailable(model) && jinaSha == models.profile(model).artifact.sha256)
+        details.put("jina_sha256", jinaSha ?: JSONObject.NULL).put("jina_expected_sha256", models.profile(model).artifact.sha256)
+
+        val restored = SourceStore(context).restore()
+        checks.put("no_saved_sources", restored.sources.isEmpty() && !restored.damagedRecords)
+        checks.put("no_index_database", !IndexStore.databaseFile(context).exists())
+        details.put("saved_sources", restored.sources.size)
+
+        val probeDir = java.io.File(context.cacheDir, "eval-preflight")
+        val opened = try {
+            probeDir.mkdirs()
+            IndexStore(context, java.io.File(probeDir, "index.db")).use { true }
+        } catch (error: Throwable) {
+            details.put("index_store_error", describe(error)); false
+        } finally { probeDir.deleteRecursively() }
+        checks.put("index_store_opens_empty", opened)
+        checks.put("probe_removed", !probeDir.exists())
+        checks.put("real_index_untouched", !IndexStore.databaseFile(context).exists())
+
+        val passed = checks.keys().asSequence().all { checks.getBoolean(it) }
+        var n = 1
+        while (EvalOutput.exists(runId, "preflight_$n.json")) n++
+        EvalOutput.write(runId, "preflight_$n.json", JSONObject().put("run_id", runId).put("t_ns", EvalOutput.nanos())
+            .put("passed", passed).put("checks", checks).put("details", details))
+        check(passed) { "Preflight failed: $checks" }
+    }
 
     // ---- index ------------------------------------------------------------------------------------------------
 

@@ -52,7 +52,7 @@ Si R2 gana, se decide cómo implementarlo en la app. El SQLite del sistema Andro
 ## T3 paso a paso (P100)
 Corpus: `../Corpus/P100` y `../Corpus/manifest.csv`; consultas: `../Corpus/consultas_p100.csv` (SHA-256 fijado en `exp_p100.py`). Ninguno se versiona. Los textos de las consultas solo viajan al teléfono: en el repo quedan `query_id`, tipo, conjunto y el hash del CSV.
 
-Run ID: `EXP-P100-D8-01-T01` (indexación y exportación, soporte) y `REC-R1-D8-01-R01..R03` (tres corridas de R1, una por proceso). R0 y R2 se calculan en la PC: `REC-R0-D8-01-R01` y `REC-R2-D8-01-R01`; R02/R03 quedan "no ejecutadas por D8" (deterministas) con su justificación en `config.json` y `metrics.json`.
+Run ID: `EXP-P100-D8-01-T02` (indexación y exportación, soporte; `T01` quedó como intento fallido, INC-0015) y `REC-R1-D8-01-R01..R03` (tres corridas de R1, una por proceso). R0 y R2 se calculan en la PC: `REC-R0-D8-01-R01` y `REC-R2-D8-01-R01`; R02/R03 quedan "no ejecutadas por D8" (deterministas) con su justificación en `config.json` y `metrics.json`.
 
 Decisiones del equipo: relevancia binaria (grado 2 o 0); cuentan todas las apariciones de un pasaje repetido; las consultas OCR se juzgan a nivel de documento (el informe dice si el pasaje está en la salida OCR de la app y su exactitud frente a `ocr_referencia`); un pasaje no localizado se informa y no se corrige, y una consulta de evaluación sin relevantes sale del agregado con aviso.
 
@@ -60,28 +60,30 @@ Decisiones del equipo: relevancia binaria (grado 2 o 0); cuentan todas las apari
 # PC: compilación limpia (INC-0007/0008/0013) y registro de los APK
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
 .\gradlew --stop; .\gradlew clean assembleDebug assembleDebugAndroidTest
-python -I eval/scripts/exp_p100.py apks                 # configs/apk_p100_T01.json; exige el APK de la app de T02
+python -I eval/scripts/exp_p100.py apks --trial T02                 # configs/apk_p100_T02.json; exige el APK de la app de EXP-ENS-T02 (1449b71d...)
 
 # Sesión 1 (un comando por aprobación): instalar, Jina, corpus, reposo, T0, lotes, exportación
-python -I eval/scripts/exp_p100.py install
+python -I eval/scripts/exp_p100.py install --trial T02
 python -I eval/scripts/exp_p100.py provision-jina
 python -I eval/scripts/exp_p100.py stage
-python -I eval/scripts/exp_p100.py temp-baseline        # tras 15 min de reposo
-python -I eval/scripts/exp_p100.py index --batch L01    # ... L02, L03, L04, L05; si un lote cae: status y repetir el mismo lote
-python -I eval/scripts/exp_p100.py status --label after_l01
-python -I eval/scripts/exp_p100.py export               # fragments/vectors + summary.json
+python -I eval/scripts/exp_p100.py preflight --trial T02     # sin efectos: listado y SHA-256 del proveedor, Jina, app limpia, IndexStore
+python -I eval/scripts/exp_p100.py temp-baseline --trial T02        # tras 15 min de reposo
+python -I eval/scripts/exp_p100.py index --trial T02 --batch L01    # ... L02, L03, L04, L05; si un lote cae: status y repetir el mismo lote
+python -I eval/scripts/exp_p100.py status --trial T02 --label after_l01
+python -I eval/scripts/exp_p100.py export --trial T02               # fragments/vectors + summary.json
 
-# Sesión 2 (sin reinstalar): verificar base.apk y el índice antes de consultar
-python -I eval/scripts/exp_p100.py verify-apks
-python -I eval/scripts/exp_p100.py status --label session2
-python -I eval/scripts/exp_p100.py wait-temp --rec R01  # >= 5 min desde la REC anterior y T0 ± 2 °C, máx. 30 min
-python -I eval/scripts/exp_p100.py query --rec R01      # ... R02, R03
+# Sesión 2 (sin reinstalar; hoja de sesión nueva en TP1_SESSION): verificar base.apk y el índice, reposo y T0 propia
+python -I eval/scripts/exp_p100.py verify-apks --trial T02
+python -I eval/scripts/exp_p100.py status --trial T02 --label session2
+python -I eval/scripts/exp_p100.py temp-baseline --trial T02        # T0 de la sesión 2 tras 15 min de reposo; la de la sesión 1 no se usa para ±2 °C
+python -I eval/scripts/exp_p100.py wait-temp --trial T02 --rec R01  # >= 5 min desde la REC anterior y T0 ± 2 °C, máx. 30 min
+python -I eval/scripts/exp_p100.py query --trial T02 --rec R01      # ... R02, R03
 
 # PC: relevancia, R0/R2 y métricas (solo tras revisar relevance_report.md)
-python -I eval/scripts/p100_eval.py relevance
-python -I eval/scripts/p100_eval.py rank
-python -I eval/scripts/p100_eval.py metrics
-python -I eval/scripts/check_no_corpus_text.py --p100 --with-queries eval/results/EXP-P100-D8-01-T01 eval/results/REC-R1-D8-01-R01
+python -I eval/scripts/p100_eval.py relevance --trial T02
+python -I eval/scripts/p100_eval.py rank --trial T02
+python -I eval/scripts/p100_eval.py metrics --trial T02
+python -I eval/scripts/check_no_corpus_text.py --p100 --with-queries eval/results/EXP-P100-D8-01-T02 eval/results/REC-R1-D8-01-R01
 ```
 
 Cada `pull` se copia a `../Respaldos/respaldo_raw_<run_id>_<fecha>/` con hashes verificados; un archivo que cambia conserva las copias anteriores. Cada REC guarda en `summary.json` (`index_size`) el número de fragmentos del índice, para relacionar latencia y tamaño.

@@ -1,19 +1,20 @@
 """T3 on the P100 corpus: EXP-P100-D8-01-<TRIAL> (index + export) and REC-R1-D8-01-R0x (R1 query runs).
 
 Each device step is its own subcommand so it can be approved on its own (CorpusPhaseTest phases):
-  python -I eval/scripts/exp_p100.py apks [--trial T01]          record clean-build APKs -> configs/apk_p100_<trial>.json (PC)
-  python -I eval/scripts/exp_p100.py install [--trial T01]       uninstall both packages, install the recorded APKs, verify
-  python -I eval/scripts/exp_p100.py verify-apks [--trial T01]   SHA-256 of the installed base.apk files vs the record
+  python -I eval/scripts/exp_p100.py apks --trial Tnn          record clean-build APKs -> configs/apk_p100_<trial>.json (PC)
+  python -I eval/scripts/exp_p100.py install --trial Tnn       uninstall both packages, install the recorded APKs, verify
+  python -I eval/scripts/exp_p100.py verify-apks --trial Tnn   SHA-256 of the installed base.apk files vs the record
   python -I eval/scripts/exp_p100.py provision-jina              as in T2 (exp_ens.py)
   python -I eval/scripts/exp_p100.py stage                       push the 100 files flat into the test APK's files/ens/
-  python -I eval/scripts/exp_p100.py temp-baseline [--trial T01] battery temperature T0 after the rest period
-  python -I eval/scripts/exp_p100.py index --batch L01           index one batch (repeat the same batch to resume)
-  python -I eval/scripts/exp_p100.py status --label after_l01    SELECT-only listing of the index database
-  python -I eval/scripts/exp_p100.py export                      fragments.json / vectors.json, then summary
-  python -I eval/scripts/exp_p100.py wait-temp --rec R01         >= 5 min since the last REC and T0 +/- 2 C (max 30 min)
-  python -I eval/scripts/exp_p100.py query --rec R01             one REC-R1-D8-01-R0x run in a fresh process
-  python -I eval/scripts/exp_p100.py summary                     recompute the EXP summary from raw/ (PC)
-  python -I eval/scripts/exp_p100.py summary-rec --rec R01       recompute a REC summary from raw/ (PC)
+  python -I eval/scripts/exp_p100.py preflight --trial Tnn     no-effect checks: provider listing + SHA-256, Jina, clean app, IndexStore
+  python -I eval/scripts/exp_p100.py temp-baseline --trial Tnn battery temperature T0 of the current session (after its rest)
+  python -I eval/scripts/exp_p100.py index --trial Tnn --batch L01         index one batch (repeat the same batch to resume)
+  python -I eval/scripts/exp_p100.py status --trial Tnn --label after_l01    SELECT-only listing of the index database
+  python -I eval/scripts/exp_p100.py export --trial Tnn          fragments.json / vectors.json, then summary
+  python -I eval/scripts/exp_p100.py wait-temp --trial Tnn --rec R01       >= 5 min since the last REC and T0 +/- 2 C (max 30 min)
+  python -I eval/scripts/exp_p100.py query --trial Tnn --rec R01       one REC-R1-D8-01-R0x run in a fresh process
+  python -I eval/scripts/exp_p100.py summary --trial Tnn         recompute the EXP summary from raw/ (PC)
+  python -I eval/scripts/exp_p100.py summary-rec --trial Tnn --rec R01recompute a REC summary from raw/ (PC)
 PC-only relevance, R0/R2 and metrics are in p100_eval.py. Query texts reach the device only: versioned files keep
 query ids, type, set and the SHA-256 of Corpus/consultas_p100.csv.
 """
@@ -268,18 +269,32 @@ def thermal_path(trial: str) -> Path:
 
 
 def thermal(trial: str) -> dict:
+    """T0 is kept per session (t0_by_session): session 1 records it before indexing; session 2 records its own
+    T0 after its rest, and only that one is the reference for the +/- 2 C rule of R01-R03."""
     p = thermal_path(trial)
-    return c.load_json(p) if p.exists() else {"t0": None, "events": []}
+    return c.load_json(p) if p.exists() else {"t0_by_session": {}, "events": []}
+
+
+def current_session() -> str:
+    return c.session_record()["session_id"]
+
+
+def session_t0(th: dict) -> tuple[str, dict | None]:
+    sid = current_session()
+    return sid, th["t0_by_session"].get(sid)
 
 
 def cmd_temp_baseline(trial: str) -> int:
     th = thermal(trial)
-    if th["t0"] is not None:
-        raise SystemExit(f"T0 already recorded: {th['t0']}")
-    th["t0"] = {"time": c.now_iso(), "epoch": time.time(), "battery_c": battery_c(),
-                "note": "after the 15-minute rest, before the first index batch"}
+    sid, t0 = session_t0(th)
+    if t0 is not None:
+        raise SystemExit(f"T0 already recorded for {sid}: {t0}")
+    bat = di.battery()
+    th["t0_by_session"][sid] = {"session_id": sid, "date": time.strftime("%Y-%m-%d"), "time": c.now_iso(),
+                                "epoch": time.time(), "battery_c": bat["temperature_c"], "battery_level_pct": bat["level_pct"],
+                                "usb_powered": bat["usb_powered"], "note": "after the 15-minute rest"}
     c.write_json(thermal_path(trial), th)
-    print("T0", th["t0"])
+    print("T0", th["t0_by_session"][sid])
     return 0
 
 
@@ -301,6 +316,25 @@ def exp_config(trial: str, units: list[dict]) -> dict:
                        "max_input_tokens": 1024, "backend": "CPU"}}
     c.write_json(cfg_path, cfg)
     return cfg
+
+
+def cmd_preflight(trial: str) -> int:
+    """No grant, no saved source, no index database: provider listing and SHA-256, Jina, clean app, empty IndexStore."""
+    units = manifest()
+    run = c.run_dir(exp_id(trial))
+    ok = instrument(run, "preflight", f"{exp_id(trial)}_preflight.json",
+                    {"phase": "preflight", "index_run_id": exp_id(trial), "units": payload_units(units)})
+    pull(exp_id(trial), run)
+    reports = sorted((run / "raw").glob("preflight_*.json"), key=lambda p: int(p.stem.rsplit("_", 1)[1]))
+    if not reports:
+        print("no preflight report pulled")
+        return 1
+    rep = c.load_json(reports[-1])
+    for k, v in rep["checks"].items():
+        print(f"  {k}: {v}")
+    print("  details:", rep["details"])
+    print(f"preflight passed={rep['passed']} ({reports[-1].name})")
+    return 0 if ok and rep["passed"] else 1
 
 
 def cmd_index(trial: str, batch: str) -> int:
@@ -499,9 +533,10 @@ def summarize_exp(trial: str) -> dict:
 def cmd_wait_temp(trial: str, rec: str) -> int:
     """Waits (read-only polling) for >= 5 min since the last REC and battery within T0 +/- 2 C, at most 30 min."""
     th = thermal(trial)
-    if th["t0"] is None:
-        raise SystemExit("no T0; run temp-baseline first")
-    t0 = th["t0"]["battery_c"]
+    sid, t0_rec = session_t0(th)
+    if t0_rec is None:
+        raise SystemExit(f"no T0 for {sid}; after the session's rest run temp-baseline first")
+    t0 = t0_rec["battery_c"]
     last_end = max((e["end_epoch"] for e in th["events"] if e.get("step", "").startswith("query_")), default=None)
     start = time.time()
     samples = []
@@ -519,7 +554,8 @@ def cmd_wait_temp(trial: str, rec: str) -> int:
             result = "timeout"
             break
         time.sleep(POLL_S)
-    th["events"].append({"step": f"wait_{rec}", "result": result, "t0_c": t0, "final_c": t, "waited_s": round(time.time() - start),
+    th["events"].append({"step": f"wait_{rec}", "session_id": sid, "result": result, "t0_c": t0, "final_c": t,
+                         "waited_s": round(time.time() - start),
                          "samples": samples, "end": c.now_iso()})
     c.write_json(thermal_path(trial), th)
     if result == "timeout":
@@ -542,7 +578,10 @@ def cmd_query(trial: str, rec: str) -> int:
     exp_cfg = c.load_json(exp / "config.json")
     git = check_sut(exp_cfg["apks"])
     th = thermal(trial)
-    wait = next((e for e in reversed(th["events"]) if e.get("step") == f"wait_{rec}"), None)
+    sid, t0_rec = session_t0(th)
+    if t0_rec is None:
+        raise SystemExit(f"no T0 for {sid}: the R01-R03 reference is the T0 of the query session")
+    wait = next((e for e in reversed(th["events"]) if e.get("step") == f"wait_{rec}" and e.get("session_id") == sid), None)
     run = c.run_dir(rid)
     c.write_json(run / "config.json", {
         "run_id": rid, "phase": "T3", "retriever": "R1", "repetition": rec, "device_id": "D8-01", "started": c.now_iso(),
@@ -550,7 +589,7 @@ def cmd_query(trial: str, rec: str) -> int:
         "index_run_id": exp_id(trial), "k": K, "warmup_query_ids": WARMUP,
         "queries": {"file": "Corpus/consultas_p100.csv", "sha256": QUERIES_SHA256, "count": len(qs), "meta": query_meta(qs),
                     "note": "query texts are sent to the device only; they are not versioned"},
-        "thermal": {"t0_c": th["t0"]["battery_c"] if th["t0"] else None, "wait": wait, "start_battery_c": battery_c()},
+        "thermal": {"t0": t0_rec, "wait": wait, "start_battery_c": battery_c()},
         "runtime": exp_cfg["runtime"]})
     payload = {"phase": "query", "index_run_id": exp_id(trial), "rec_run_id": rid, "k": K, "warmup_query_ids": WARMUP,
                "queries": [{"query_id": q["query_id"], "texto": q["texto"]} for q in qs]}
@@ -650,9 +689,12 @@ if __name__ == "__main__":
             return value
         return default
 
-    trial = opt("--trial", "T01")
+    # --trial is required: T01 is a failed attempt (INC-0015) and must not receive new data by default.
+    trial = opt("--trial")
     batch, label, rec = opt("--batch"), opt("--label"), opt("--rec")
-    if not (len(trial) == 3 and trial[0] == "T" and trial[1:].isdigit()):
+    if trial is None and argv[:1] != ["provision-jina"] and argv[:1] != ["stage"]:
+        raise SystemExit("--trial is required (e.g. --trial T02)")
+    if trial is not None and not (len(trial) == 3 and trial[0] == "T" and trial[1:].isdigit()):
         raise SystemExit(f"invalid trial {trial!r}")
     command = argv[0] if argv else ""
     commands = {
@@ -662,6 +704,7 @@ if __name__ == "__main__":
         "provision-jina": exp_ens.cmd_provision_jina,
         "stage": cmd_stage,
         "temp-baseline": lambda: cmd_temp_baseline(trial),
+        "preflight": lambda: cmd_preflight(trial),
         "index": lambda: cmd_index(trial, batch or ""),
         "status": lambda: cmd_status(trial, label or ""),
         "export": lambda: cmd_export(trial),

@@ -1,9 +1,9 @@
 """T3 on the PC (no device): relevance from expected passages, R0 (BM25) and R2 (RRF), and the metrics.
 
 Usage:
-  python -I eval/scripts/p100_eval.py relevance [--trial T01]   qrels from pasaje_esperado over the exported fragments
-  python -I eval/scripts/p100_eval.py rank [--trial T01]        REC-R0-D8-01-R01 (BM25) and REC-R2-D8-01-R01 (RRF)
-  python -I eval/scripts/p100_eval.py metrics [--trial T01]     Recall@5, P@5, MRR@10, nDCG@10 (+ bootstrap CI)
+  python -I eval/scripts/p100_eval.py relevance --trial Tnn   qrels from pasaje_esperado over the exported fragments
+  python -I eval/scripts/p100_eval.py rank --trial Tnn        REC-R0-D8-01-R01 (BM25) and REC-R2-D8-01-R01 (RRF)
+  python -I eval/scripts/p100_eval.py metrics --trial Tnn     Recall@5, P@5, MRR@10, nDCG@10 (+ bootstrap CI)
 
 Team decisions (T3 plan): binary relevance with grade 2 or 0; every occurrence of a repeated passage counts; OCR
 queries are judged at document level, with passage location and OCR accuracy vs ocr_referencia reported apart;
@@ -371,9 +371,9 @@ def cmd_metrics(trial: str) -> int:
 
 if __name__ == "__main__":
     argv = sys.argv[1:]
-    trial = "T01"
-    if "--trial" in argv:
-        i = argv.index("--trial"); trial = argv[i + 1]; del argv[i:i + 2]
+    if "--trial" not in argv:
+        raise SystemExit("--trial is required (e.g. --trial T02)")
+    i = argv.index("--trial"); trial = argv[i + 1]; del argv[i:i + 2]
     commands = {"relevance": cmd_relevance, "rank": cmd_rank, "metrics": cmd_metrics}
     if len(argv) != 1 or argv[0] not in commands:
         raise SystemExit(__doc__)
