@@ -1,3 +1,6 @@
 .cache/
 __pycache__/
 results/*/raw/settings_*.txt
+results/EXP-ENS-*/raw/fragments.json
+results/EXP-ENS-*/raw/vectors.json
+results/EXP-ENS-*/raw/canonical_*.md

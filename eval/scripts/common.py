@@ -74,17 +74,31 @@ def log_event(run: Path, message: str) -> None:
         f.write(f"{now_iso()} {message}\n")
 
 
+def corpus_text(p: Path) -> bool:
+    """Local-only exports holding corpus text (see eval/.gitignore); hashes go to local_only_sha256.txt."""
+    return p.parent.name == "raw" and (p.name in ("fragments.json", "vectors.json")
+                                       or (p.name.startswith("canonical_") and p.suffix == ".md"))
+
+
 def unversioned(p: Path) -> bool:
-    """Local-only files (see eval/.gitignore): full settings dumps; their hashes live in environment.json."""
-    return p.parent.name == "raw" and p.name.startswith("settings_") and p.suffix == ".txt"
+    """Local-only files (see eval/.gitignore): full settings dumps (hashes in environment.json) and corpus text."""
+    return (p.parent.name == "raw" and p.name.startswith("settings_") and p.suffix == ".txt") or corpus_text(p)
 
 
 def write_checksums(run: Path) -> None:
-    lines = []
+    """checksums.txt lists versioned files only; local corpus-text exports are hashed in local_only_sha256.txt."""
+    lines, local = [], []
     for p in sorted(run.rglob("*")):
-        if p.is_file() and p.name != "checksums.txt" and not unversioned(p):
-            lines.append(f"{sha256_file(p)}  {p.relative_to(run).as_posix()}")
+        if not p.is_file() or p.name in ("checksums.txt", "local_only_sha256.txt"):
+            continue
+        entry = f"{sha256_file(p)}  {p.relative_to(run).as_posix()}"
+        if corpus_text(p):
+            local.append(entry)
+        elif not unversioned(p):
+            lines.append(entry)
     (run / "checksums.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    if local:
+        (run / "local_only_sha256.txt").write_text("\n".join(local) + "\n", encoding="utf-8", newline="\n")
 
 
 def verify_checksums(run: Path) -> list[str]:

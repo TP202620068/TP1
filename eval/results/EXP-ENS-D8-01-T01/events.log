@@ -1,0 +1,8 @@
+2026-11-28T04:40:39+01:00 stayon usb (stay_on_while_plugged_in before=0 after=2)
+2026-11-28T04:41:54+01:00 P3 uninstall+install clean APKs app=e007a92e13bb709777e1597bf631e2f34d26c90dfdf0b3f7e70af55b733e85bc test=f6a3988788a223b25e3b53880480d334a2d5e15b0eb5879f2b4a0797df2b3be1
+2026-11-28T04:43:20+01:00 P4 provision JINA5N via ModelProvisioningTest OK; device sha256 f243c19458bcd8162632b89bfeaf02b077b24c2d812e5ece1b73bd380732ba29
+2026-11-28T04:45:23+01:00 P5 stage corpus into com.example.tp1.test files/ens: 12/12 sha256 OK against ensayo_manifest.csv sha256 1763a90fab708f17ac5716d66b4572ebf1a4bf0c3da9f593b24de10a35ed1a75
+2026-11-28T04:46:32+01:00 instrument CorpusExportTest
+2026-11-28T04:51:12+01:00 instrumentation ok=True
+2026-11-28T04:51:13+01:00 pulled 15 files
+2026-11-28T05:04:46+01:00 P7 device_info end; svc power stayon false (stay_on_while_plugged_in after=0)
