@@ -9,6 +9,18 @@
       "battery_level_pct": 100,
       "usb_powered": "true",
       "note": "after the 15-minute rest"
+    },
+    "SES-D8-01-2026-11-28-P100-S2": {
+      "session_id": "SES-D8-01-2026-11-28-P100-S2",
+      "date": "2026-11-28",
+      "time": "2026-11-28T19:42:07+01:00",
+      "epoch": 1795891327.0549989,
+      "battery_c": 24.6,
+      "battery_level_pct": 100,
+      "usb_powered": "true",
+      "note": "after the 15-minute rest",
+      "rest_actual_min_s2": 4.0,
+      "rest_actual_ref": "INC-0022: reposo acortado de 15 min a 4,0 min (19:38:00-19:42:01); la nota 'after the 15-minute rest' es el texto fijo del script"
     }
   },
   "events": [
@@ -81,6 +93,110 @@
       "end_battery_c": 35.5,
       "end_thermal_status": 0,
       "end": "2026-11-28T18:42:11+01:00"
+    },
+    {
+      "step": "check_session2_pre_t0",
+      "time": "2026-11-28T19:37:41+01:00",
+      "battery_c": 25.1,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "check_pre_t0_s2",
+      "time": "2026-11-28T19:42:06+01:00",
+      "battery_c": 24.6,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "wait_R01",
+      "session_id": "SES-D8-01-2026-11-28-P100-S2",
+      "result": "reached",
+      "t0_c": 24.6,
+      "final_c": 24.6,
+      "waited_s": 0,
+      "samples": [
+        {
+          "t_s": 0,
+          "battery_c": 24.6
+        }
+      ],
+      "end": "2026-11-28T19:42:07+01:00"
+    },
+    {
+      "step": "check_pre_r01",
+      "time": "2026-11-28T19:42:07+01:00",
+      "battery_c": 24.6,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "query_R01",
+      "session_id": "SES-D8-01-2026-11-28-P100-S2",
+      "end": "2026-11-28T19:45:19+01:00",
+      "end_epoch": 1795891519.3700688,
+      "end_battery_c": 26.7,
+      "end_thermal_status": 0
+    },
+    {
+      "step": "check_pre_r02",
+      "time": "2026-11-28T19:50:20+01:00",
+      "battery_c": 25.2,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "wait_R02",
+      "session_id": "SES-D8-01-2026-11-28-P100-S2",
+      "result": "reached",
+      "t0_c": 24.6,
+      "final_c": 25.2,
+      "waited_s": 0,
+      "samples": [
+        {
+          "t_s": 0,
+          "battery_c": 25.2
+        }
+      ],
+      "end": "2026-11-28T19:50:20+01:00"
+    },
+    {
+      "step": "query_R02",
+      "session_id": "SES-D8-01-2026-11-28-P100-S2",
+      "end": "2026-11-28T19:53:31+01:00",
+      "end_epoch": 1795892011.8992786,
+      "end_battery_c": 27.2,
+      "end_thermal_status": 0
+    },
+    {
+      "step": "check_pre_r03",
+      "time": "2026-11-28T19:58:33+01:00",
+      "battery_c": 25.5,
+      "battery_level_pct": 100,
+      "thermal_status": 0
+    },
+    {
+      "step": "wait_R03",
+      "session_id": "SES-D8-01-2026-11-28-P100-S2",
+      "result": "reached",
+      "t0_c": 24.6,
+      "final_c": 25.5,
+      "waited_s": 0,
+      "samples": [
+        {
+          "t_s": 0,
+          "battery_c": 25.5
+        }
+      ],
+      "end": "2026-11-28T19:58:33+01:00"
+    },
+    {
+      "step": "query_R03",
+      "session_id": "SES-D8-01-2026-11-28-P100-S2",
+      "end": "2026-11-28T20:01:44+01:00",
+      "end_epoch": 1795892504.3553827,
+      "end_battery_c": 27.3,
+      "end_thermal_status": 0
     }
   ],
   "session_sheets": {
@@ -88,6 +204,11 @@
       "final_sha256": "351784d4f66d43b73f1fa2c781d688a79282e0bca515464bf7f206d4b2f66ed5",
       "recorded": "2026-11-28T18:58:05+01:00",
       "note": "hoja final con ambient_temp_end_c; config.json conserva la copia y el hash del inicio de la corrida"
+    },
+    "SES-D8-01-2026-11-28-P100-S2": {
+      "final_sha256": "06ebda598e1cefbf305729207387a264688280094851ab070c6bf46c8ce53af4",
+      "recorded": "2026-11-28T20:06:18+01:00",
+      "note": "hoja final con ambient_temp_end_c; los config.json de REC-R1-R01..R03 conservan la copia y el hash del inicio"
     }
   }
 }

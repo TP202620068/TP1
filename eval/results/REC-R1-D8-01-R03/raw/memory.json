@@ -1,0 +1,27 @@
+{
+  "run_id": "REC-R1-D8-01-R03",
+  "samples": [
+    {
+      "label": "baseline",
+      "t_ns": 1751400053860,
+      "vm_hwm_kb": 247856,
+      "vm_rss_kb": 247856,
+      "rss_anon_kb": 47056,
+      "rss_file_kb": 193816,
+      "native_heap_allocated_b": 7210424,
+      "system_avail_mem_b": 4193980416,
+      "system_low_memory": false
+    },
+    {
+      "label": "end",
+      "t_ns": 1940809326132,
+      "vm_hwm_kb": 525436,
+      "vm_rss_kb": 270380,
+      "rss_anon_kb": 59664,
+      "rss_file_kb": 201608,
+      "native_heap_allocated_b": 12477768,
+      "system_avail_mem_b": 4000129024,
+      "system_low_memory": false
+    }
+  ]
+}

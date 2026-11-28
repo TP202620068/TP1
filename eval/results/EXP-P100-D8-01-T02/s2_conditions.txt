@@ -1,0 +1,10 @@
+﻿2026-11-28T19:36:40.8937316+01:00  airplane_mode_on=1  (cmd connectivity airplane-mode enable)
+2026-11-28T19:36:49.5749918+01:00  zen_mode=1  (settings get global zen_mode; solo lectura)
+2026-11-28T19:37:06.1222965+01:00  screen_brightness=62  screen_brightness_mode=0  Display Brightness=0.24015749  (brillo fijado por el operador al 25 %; solo lectura)
+2026-11-28T19:37:11.7524195+01:00  svc power stayon usb -> stay_on_while_plugged_in=2
+2026-11-28T19:37:41.7074940+01:00  cadena de condiciones S2 terminada
+2026-11-28T19:38:00+01:00  S2 reposo de 15 min iniciado (hora indicada por el operador; sin tocar teléfono ni cable)
+2026-11-28T19:42:06.5737968+01:00  S2 reposo acortado (INC-0022); cadena T0 y R01 iniciada
+2026-11-28T20:05:02.0284332+01:00  device_info session2_end (exit 0)
+2026-11-28T20:05:03.1727111+01:00  svc power stayon false -> stay_on_while_plugged_in=0
+2026-11-28T20:05:03.2997710+01:00  cmd connectivity airplane-mode disable -> airplane_mode_on=0
