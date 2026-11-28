@@ -52,15 +52,15 @@ D0050,A2,jpg,A2_imagenes/D0050.jpg,a0b1fd2afeae4c88ae302cfc84060edb515cb4daa3bd8
 D0051,A1,docx,A1_documentos/docx/D0051.docx,411848a0178df88b5ba6a852c15ddcc7bbefe8712af6c808826c84ed04e1aa9c,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
 D0052,A1,docx,A1_documentos/docx/D0052.docx,13e93ddb891a223e974e361b3766ce2f5cfef5c780d028b856004764c07c0c20,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
 D0053,A1,docx,A1_documentos/docx/D0053.docx,dbcf664f1ca5ac9a3070543db9e9f150af772c4eeaec0a1c156c50b7e922f51a,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
-D0054,A1,docx,A1_documentos/docx/D0054.docx,ffe9da66c6c6f9ce145e8994ab9f9c409fdb9801d79a8e483eb5ca023b4c403f,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
+D0054,A1,docx,A1_documentos/docx/D0054.docx,74274879f82e3dd701ab09204f41776cefacd7def0a595099d6a0ed133fdc817,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
 D0055,A1,docx,A1_documentos/docx/D0055.docx,1f211d537cb40bb18536cc44f4fa4f49c2e82eeecac323375cdb5454514c9098,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
 D0056,A1,docx,A1_documentos/docx/D0056.docx,f4f62d22d5eb23008c50510e37f9c5f1a3ea3bf02b6f85c2e7a7aa2a98ff3ae4,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
-D0057,A1,docx,A1_documentos/docx/D0057.docx,fe86c68df0c85c9a3a5a7bbd50edef2ee66fdd8ed2ea2bd0341e9b643f7fa1ce,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
+D0057,A1,docx,A1_documentos/docx/D0057.docx,07e88d104a2de4571f1faf381b6f1a26996073e72467a95ef6f55551d98452fe,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
 D0058,A1,txt,A1_documentos/txt/D0058.txt,c4aafa77afe0ff91ab8ed64ca9f9f8d83486c54594b8049a3702f3f200a34184,propio,autoría propia,no aplica (material propio),,sí,revisado: sin datos personales
 D0059,A1,txt,A1_documentos/txt/D0059.txt,6263cb069c0d98f0f7ff61b3956aac91de2d2b4246e03bd257f89966709bc985,propio,autoría propia,no aplica (material propio),,sí,revisado: sin datos personales
 D0060,A1,txt,A1_documentos/txt/D0060.txt,18fc1709fe9e02a504fcd113684bd44e8692d0a555d545c0a0d0d1c285a4b2f8,propio,autoría propia,no aplica (material propio),,sí,anonimizado con datos ficticios
 D0061,B,pdf,B_distractores/D0061.pdf,2da6735f91337c38ccfc63011a5267c0497d7568c552fe56541671b15aaf6f35,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; sin datos personales detectados
-D0062,B,png,B_distractores/D0062.png,fa1fa1db902a36bf4b64eed936bd9048e14759a6e1a8f49528daa9a3d85c3501,no disponible,no disponible,no disponible,,no aplica,no revisada para datos personales (sin OCR)
+D0062,B,png,B_distractores/D0062.png,fa1fa1db902a36bf4b64eed936bd9048e14759a6e1a8f49528daa9a3d85c3501,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; revisada a ojo: sin datos personales
 D0063,B,pdf,B_distractores/D0063.pdf,855c366475537e210bc5712c9d0c6562bc1eb51fbb2c76d3c9cd6c3bf46bdb40,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; sin datos personales detectados
 D0064,B,pdf,B_distractores/D0064.pdf,6fef227e2f56a300c96cfc5350aac588c43b669b638476b02afa33e467169e82,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; 1 correo institucional; sin datos personales detectados
 D0065,B,pdf,B_distractores/D0065.pdf,71c49a5243b950e5203c5e613e54b77f52941f92b81af008869fdeb9b7e2763b,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; sin datos personales detectados
@@ -78,7 +78,7 @@ D0076,B,pdf,B_distractores/D0076.pdf,a6059e8be9a0eb2643e8caf87340a335ecf0963d675
 D0077,B,pdf,B_distractores/D0077.pdf,3aaef74fb73d788c0ea6cdae3c1a4d8ecd8e128e51a2cd9a28ec9bb4d834b43d,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; sin datos personales detectados
 D0078,B,pdf,B_distractores/D0078.pdf,9fa896ccb202863e2b8a2f810c6407ac2253af2a8cf1f108d585d06244337b8f,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; sin datos personales detectados
 D0079,B,pdf,B_distractores/D0079.pdf,33cfd5bede5d950773fb3df458a9f0220ba44a1bcdf2a933da59034559a91458,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; sin datos personales detectados
-D0080,B,jpg,B_distractores/D0080.jpg,fd259f5d6e877fca53a2e82de77ea893f3fffd513daac48eaa2d5c6843cc32e7,no disponible,no disponible,no disponible,,no aplica,no revisada para datos personales (sin OCR)
+D0080,B,jpg,B_distractores/D0080.jpg,fd259f5d6e877fca53a2e82de77ea893f3fffd513daac48eaa2d5c6843cc32e7,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; revisada a ojo: sin datos personales
 D0081,B,pdf,B_distractores/D0081.pdf,47f57796c1584c1fa638a57bc51be7d11223cfcea5d806e775d6373b2d4befb2,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; 2 correos institucionales; sin datos personales detectados
 D0082,B,pdf,B_distractores/D0082.pdf,1200d0d40e35cd73e6ef1d56186af3d58302c43a17f052ee60e5aae620e3244f,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; sin datos personales detectados
 D0083,B,pdf,B_distractores/D0083.pdf,a7abc9b8b01464938392b4d2f26db08b48fd6d716530b2ac7372656701b3d8b5,no disponible,no disponible,no disponible,,no aplica,sin ficha en fuentes; sin datos personales detectados
