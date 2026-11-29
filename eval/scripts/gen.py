@@ -349,8 +349,10 @@ def cmd_template() -> int:
 REVIEW_ORDER = ["LFM25-REF", "QWEN35-OPT", "QWEN35-REF", "LFM25-OPT", "GEMMA3-REF", "GEMMA3-OPT"]
 DOUBLE_PROFILES, DOUBLE_PER_PROFILE = ("LFM25-REF", "QWEN35-OPT"), 10
 REVIEW_COLUMNS = ["perfil", "query_id", "respondible", "consulta", "respuesta", "fragmentos_incluidos", "doble",
-                  "afirmaciones", "afirmaciones_respaldadas", "abstencion", "evaluador",
-                  "afirmaciones_2", "afirmaciones_respaldadas_2", "abstencion_2", "evaluador_2", "observaciones"]
+                  "afirmaciones", "afirmaciones_respaldadas", "abstencion", "evaluador", "observaciones"]
+# The team removed the second-annotator columns (_2): single annotation, fully reviewed (INC-0029). "doble" stays only
+# as the sampling mark of the original sheet; no agreement is computed.
+FIDELITY_REQUIRED = ["perfil", "query_id", "afirmaciones", "afirmaciones_respaldadas", "abstencion", "evaluador"]
 
 
 def cmd_review_sheet() -> int:
@@ -435,9 +437,19 @@ def _yes(v):
 
 def cmd_fidelity() -> int:
     """From the filled review sheet: fidelity per profile (supported / claims, answers without claims excluded),
-    manual abstention on unanswerable queries and agreement on double-review rows. Not run until the sheet is filled."""
+    manual abstention on unanswerable queries and rows without evaluator. Single annotation: no _2 columns, no agreement."""
     with open(REVIEW, encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
+        reader = csv.DictReader(f)
+        missing = [k for k in FIDELITY_REQUIRED if k not in (reader.fieldnames or [])]
+        if missing:
+            raise SystemExit(f"{REVIEW}: missing columns {missing}")
+        rows = list(reader)
+    bad = [i for i, r in enumerate(rows) if _int(r["afirmaciones"]) is None or _int(r["afirmaciones_respaldadas"]) is None
+           or _int(r["afirmaciones_respaldadas"]) > _int(r["afirmaciones"])
+           or (r["abstencion"] or "").strip().lower() not in ("sí", "si", "no")]
+    if bad:
+        raise SystemExit(f"{REVIEW}: incomplete or inconsistent rows {bad[:20]}")
+    without_evaluator = sum(1 for r in rows if not (r["evaluador"] or "").strip())
     meta = {m["query_id"]: m for m in x.query_meta(x.queries())}
     unanswerable = [q for q, m in meta.items() if m["conjunto"] == "evaluacion" and m["respondible"] != "Sí"]
     result = {}
@@ -467,24 +479,19 @@ def cmd_fidelity() -> int:
                            "unanswerable_counts": {k: sum(1 for v in detail.values() if v == k)
                                                    for k in ("umbral", "abstención manual", "vacía", "responde")},
                            "unanswerable_detail": detail}
-    double = [r for r in rows if _yes(r["doble"])]
-    pairs = [r for r in double if _int(r["afirmaciones"]) is not None and _int(r["afirmaciones_2"]) is not None]
-    agreement = {"double_rows": len(double), "complete_pairs": len(pairs),
-                 "claims_exact": sum(_int(r["afirmaciones"]) == _int(r["afirmaciones_2"]) for r in pairs) / len(pairs) if pairs else None,
-                 "supported_exact": sum(_int(r["afirmaciones_respaldadas"]) == _int(r["afirmaciones_respaldadas_2"]) for r in pairs) / len(pairs) if pairs else None,
-                 "abstention_agreement": sum(_yes(r["abstencion"]) == _yes(r["abstencion_2"]) for r in pairs) / len(pairs) if pairs else None,
-                 "fidelity_abs_diff_mean": statistics.fmean(
-                     abs(_int(r["afirmaciones_respaldadas"]) / _int(r["afirmaciones"]) - _int(r["afirmaciones_respaldadas_2"]) / _int(r["afirmaciones_2"]))
-                     for r in pairs if _int(r["afirmaciones"]) and _int(r["afirmaciones_2"])) if any(_int(r["afirmaciones"]) and _int(r["afirmaciones_2"]) for r in pairs) else None}
     run = c.run_dir(F1_RUN)
     c.write_json(run / "fidelity.json", {"run_id": F1_RUN, "sheet": "Corpus/revision_gen_p100.csv (local, not versioned)",
-                                         "sheet_sha256": c.sha256_file(REVIEW), "profiles": result, "double_review": agreement})
+                                         "sheet_sha256": c.sha256_file(REVIEW), "rows": len(rows),
+                                         "rows_without_evaluator": without_evaluator,
+                                         "annotation": "single annotation, fully reviewed by the team; no double annotation "
+                                                       "and no agreement measure (INC-0029)",
+                                         "profiles": result})
     c.write_checksums(run)
     for p, v in result.items():
         print(p, {k: v[k] for k in ("answers_in_sheet", "answers_with_claims", "fidelity_macro", "fidelity_micro",
                                     "unanswerable_correct_abstention", "unanswerable_counts")})
-    print("double review:", agreement)
-    return 0
+    print("rows:", len(rows), "rows without evaluator:", without_evaluator)
+    return 0 if without_evaluator == 0 else 1
 
 
 F1_RUN = "GEN-F1-D8-01-R01"

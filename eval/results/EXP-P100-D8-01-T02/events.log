@@ -36,3 +36,7 @@
 2026-11-28T19:33:24+01:00 status_session2 instrumentation ok=True (instrumentation_status_session2_1.txt)
 2026-11-28T19:33:28+01:00 pulled 207 files
 2026-11-28T19:33:29+01:00 backup 2 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28
+2026-11-28T21:36:56+01:00 instrument CorpusPhaseTest status_gen_s0
+2026-11-28T21:36:57+01:00 status_gen_s0 instrumentation ok=True (instrumentation_status_gen_s0_1.txt)
+2026-11-28T21:37:01+01:00 pulled 208 files
+2026-11-28T21:37:03+01:00 backup 2 new file(s) to C:\Users\Diego\Downloads\TEMP\UNI\TP1-2026_02\Respaldos\respaldo_raw_EXP-P100-D8-01-T02_2026-11-28

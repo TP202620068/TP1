@@ -1,0 +1,160 @@
+{
+  "run_id": "GEN-F1-D8-01-R01",
+  "sheet": "Corpus/revision_gen_p100.csv (local, not versioned)",
+  "sheet_sha256": "c65e7e330fb8a1045aea43cc39ceccd2c0d9f92894e5700302b748f1f669f130",
+  "rows": 180,
+  "rows_without_evaluator": 0,
+  "annotation": "single annotation, fully reviewed by the team; no double annotation and no agreement measure (INC-0029)",
+  "profiles": {
+    "LFM25-REF": {
+      "answers_in_sheet": 39,
+      "answers_with_claims": 37,
+      "fidelity_macro": 0.4189189189189189,
+      "fidelity_micro": 0.509090909090909,
+      "unanswerable_correct_abstention": 0.2,
+      "unanswerable_counts": {
+        "umbral": 2,
+        "abstención manual": 0,
+        "vacía": 0,
+        "responde": 8
+      },
+      "unanswerable_detail": {
+        "QT41": "responde",
+        "QT42": "responde",
+        "QT43": "responde",
+        "QT44": "responde",
+        "QT45": "umbral",
+        "QT46": "umbral",
+        "QT47": "responde",
+        "QT48": "responde",
+        "QT49": "responde",
+        "QT50": "responde"
+      }
+    },
+    "QWEN35-OPT": {
+      "answers_in_sheet": 39,
+      "answers_with_claims": 35,
+      "fidelity_macro": 0.5333333333333333,
+      "fidelity_micro": 0.5932203389830508,
+      "unanswerable_correct_abstention": 0.6,
+      "unanswerable_counts": {
+        "umbral": 2,
+        "abstención manual": 4,
+        "vacía": 0,
+        "responde": 4
+      },
+      "unanswerable_detail": {
+        "QT41": "abstención manual",
+        "QT42": "abstención manual",
+        "QT43": "responde",
+        "QT44": "responde",
+        "QT45": "umbral",
+        "QT46": "umbral",
+        "QT47": "abstención manual",
+        "QT48": "responde",
+        "QT49": "responde",
+        "QT50": "abstención manual"
+      }
+    },
+    "QWEN35-REF": {
+      "answers_in_sheet": 39,
+      "answers_with_claims": 34,
+      "fidelity_macro": 0.5441176470588235,
+      "fidelity_micro": 0.58,
+      "unanswerable_correct_abstention": 0.6,
+      "unanswerable_counts": {
+        "umbral": 2,
+        "abstención manual": 4,
+        "vacía": 0,
+        "responde": 4
+      },
+      "unanswerable_detail": {
+        "QT41": "abstención manual",
+        "QT42": "abstención manual",
+        "QT43": "responde",
+        "QT44": "responde",
+        "QT45": "umbral",
+        "QT46": "umbral",
+        "QT47": "abstención manual",
+        "QT48": "responde",
+        "QT49": "responde",
+        "QT50": "abstención manual"
+      }
+    },
+    "LFM25-OPT": {
+      "answers_in_sheet": 39,
+      "answers_with_claims": 33,
+      "fidelity_macro": 0.4090909090909091,
+      "fidelity_micro": 0.5121951219512195,
+      "unanswerable_correct_abstention": 0.2,
+      "unanswerable_counts": {
+        "umbral": 2,
+        "abstención manual": 0,
+        "vacía": 0,
+        "responde": 8
+      },
+      "unanswerable_detail": {
+        "QT41": "responde",
+        "QT42": "responde",
+        "QT43": "responde",
+        "QT44": "responde",
+        "QT45": "umbral",
+        "QT46": "umbral",
+        "QT47": "responde",
+        "QT48": "responde",
+        "QT49": "responde",
+        "QT50": "responde"
+      }
+    },
+    "GEMMA3-REF": {
+      "answers_in_sheet": 17,
+      "answers_with_claims": 12,
+      "fidelity_macro": 0.25,
+      "fidelity_micro": 0.3076923076923077,
+      "unanswerable_correct_abstention": 0.2,
+      "unanswerable_counts": {
+        "umbral": 2,
+        "abstención manual": 0,
+        "vacía": 5,
+        "responde": 3
+      },
+      "unanswerable_detail": {
+        "QT41": "vacía",
+        "QT42": "vacía",
+        "QT43": "responde",
+        "QT44": "responde",
+        "QT45": "umbral",
+        "QT46": "umbral",
+        "QT47": "vacía",
+        "QT48": "vacía",
+        "QT49": "vacía",
+        "QT50": "responde"
+      }
+    },
+    "GEMMA3-OPT": {
+      "answers_in_sheet": 7,
+      "answers_with_claims": 5,
+      "fidelity_macro": 0.4,
+      "fidelity_micro": 0.4,
+      "unanswerable_correct_abstention": 0.2,
+      "unanswerable_counts": {
+        "umbral": 2,
+        "abstención manual": 0,
+        "vacía": 6,
+        "responde": 2
+      },
+      "unanswerable_detail": {
+        "QT41": "vacía",
+        "QT42": "vacía",
+        "QT43": "vacía",
+        "QT44": "responde",
+        "QT45": "umbral",
+        "QT46": "umbral",
+        "QT47": "vacía",
+        "QT48": "vacía",
+        "QT49": "vacía",
+        "QT50": "responde"
+      }
+    }
+  }
+}
